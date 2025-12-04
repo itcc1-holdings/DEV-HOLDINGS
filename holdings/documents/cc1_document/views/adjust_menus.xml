@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record id="xb_document_base.document_workspace_template_menu" model="ir.ui.menu">
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="xb_document_base.document_document_template_menu" model="ir.ui.menu">
+        <field name="sequence">15</field>
+    </record>
+
+    <record id="xb_document_base.document_team_overview_menu" model="ir.ui.menu">
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="xb_document_base.document_action_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="xb_document_base.document_master_data_menu_root"></field>
+        <field name="sequence">80</field>
+    </record>
+
+    <record id="xb_document_base.document_auto_generate_rule_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="xb_document_base.document_master_data_menu_root"></field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- Normal menu now -->
+    <record id="xb_document_base.document_config_menu_root" model="ir.ui.menu">
+        <field name="name">Tracking &amp; Control</field>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"></field>
+    </record>
+
+    <!-- Normal menu now -->
+    <record id="xb_document_base.document_master_data_menu_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('xb_document_base.document_group_user'))]"></field>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="xb_document_base.document_workspace_menu" model="ir.ui.menu">
+        <field name="parent_id" ref="xb_document_base.document_config_menu_root"></field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="xb_office.office_documentary_type_config_menu" model="ir.ui.menu">
+        <field name="active" eval="False"></field>
+    </record>
+
+</odoo>

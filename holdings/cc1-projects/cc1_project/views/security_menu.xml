@@ -1,0 +1,53 @@
+<odoo>
+
+    <record id="project.menu_main_pm" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('cc1_project.group_project_supervisor')), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.menu_project_management" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('cc1_project.group_project_supervisor')), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.menu_projects" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('project.group_project_manager')), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+
+    <record id="project_native.project_resource_menu" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+
+    <record id="project.menu_project_report" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('project.group_project_manager')), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.menu_project_report_task_analysis" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('project.group_project_manager')), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="xb_project.menu_project_report_task_log_analysis" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('project.group_project_manager')), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+
+    <record id="project.menu_project_config" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.project_config_settings_menu_action" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.menu_project_config_project" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.menu_projects_config" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.menu_project_tags_act" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+    <record id="project.project_menu_config_activity_type" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record>
+
+    <!-- <record id="xb_project_task_team.team_menu_act" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5, 0), 
+            (4, ref('project.group_project_manager')), 
+            (4, ref('cc1_project.group_project_administrator'))]"/>
+    </record> -->
+
+
+</odoo>

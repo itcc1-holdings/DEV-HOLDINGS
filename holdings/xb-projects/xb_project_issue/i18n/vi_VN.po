@@ -1,0 +1,994 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_project_issue
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240513\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-30 02:01+0000\n"
+"PO-Revision-Date: 2024-07-30 16:38+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.1\n"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__email
+msgid "# Emails"
+msgstr ""
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__nbr_issues
+msgid "# of Issues"
+msgstr "SL vấn đề "
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_project.py:0
+#, python-format
+msgid "%(name)s"
+msgstr ""
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "%s (Copy)"
+msgstr "%s (Bản sao)"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_kanban_view
+msgid "<b>Project: </b>"
+msgstr "<b>Dự án: </b>"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_kanban_inherited
+msgid ""
+"<span class=\"o_label ms-1\">\n"
+"                        Need Action\n"
+"                    </span>"
+msgstr ""
+"<span class=\"o_label ms-1\">\n"
+"                        Cần hành động\n"
+"                    </span>"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_form_inherited
+msgid ""
+"<span invisible=\"not use_issues\">\n"
+"                            as\n"
+"                        </span>"
+msgstr ""
+"<span invisible=\"not use_issues\">\n"
+"                            như\n"
+"                        </span>"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_needaction
+msgid "Action Needed"
+msgstr "Hành động cần thiết"
+
+#. module: xb_project_issue
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__res_company__module_xb_project_issue_sheet__1
+msgid "Activate timesheets on issues"
+msgstr "Kích hoạt bảng chấm công trên các vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_ids
+msgid "Activities"
+msgstr "Hoạt động"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_mail_activity
+msgid "Activity"
+msgstr "Hoạt động"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Hoạt động ngoại lệ"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_state
+msgid "Activity State"
+msgstr "Trạng thái hoạt động"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Biểu tượng loại hoạt động"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+msgid "Add an internal note..."
+msgstr "Thêm một ghi chú nội bộ..."
+
+#. module: xb_project_issue
+#: model:ir.ui.menu,name:xb_project_issue.menu_project_issue_track
+msgid "All Issues"
+msgstr "Tất cả vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_project__use_issues
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_task__use_issues
+msgid "Allow Issues"
+msgstr "Cho phép tạo vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__kanban_state
+msgid ""
+"An Issue's kanban state indicates special situations affecting it:\n"
+"\n"
+"                                           * Normal is the default situation\n"
+"\n"
+"                                           * Blocked indicates something is preventing the progress of this issue\n"
+"\n"
+"                                           * Ready for next stage indicates the issue is ready to be pulled to the next stage"
+msgstr ""
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__day_open
+msgid "Assign Date"
+msgstr "Ngày giao"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+msgid "Assign On"
+msgstr "Phân công vào"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__date_open
+msgid "Assigned Date"
+msgstr "Ngày giao"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__user_id
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Assigned to"
+msgstr "Phân công cho"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số tệp đính kèm"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__delay_close
+msgid "Avg. Delay to Close"
+msgstr "Trung bình thời gian trì hoãn để đóng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__delay_open
+msgid "Avg. Delay to Open"
+msgstr "Trung bình thời gian trì hoãn để mở"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__working_hours_close
+msgid "Avg. Working Hours to Close"
+msgstr "Trung bình số giờ làm việc để đóng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__working_hours_open
+msgid "Avg. Working Hours to Open"
+msgstr "Trung bình số giờ làm việc để mở"
+
+#. module: xb_project_issue
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue__kanban_state__blocked
+msgid "Blocked"
+msgstr "Đã bị chặn"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__channel
+msgid "Channel"
+msgstr "Kênh"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_project__use_issues
+#: model:ir.model.fields,help:xb_project_issue.field_project_task__use_issues
+msgid "Check this box to manage customer activities through this project"
+msgstr "Chọn ô này để quản lý các hoạt động của khách hàng thông qua dự án này"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__day_close
+msgid "Close Date"
+msgstr "Ngày đóng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__date_closed
+msgid "Closed Date"
+msgstr "Ngày đóng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__color
+msgid "Color Index"
+msgstr "Mã màu"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__channel
+msgid "Communication channel."
+msgstr "Kênh giao tiếp."
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__company_id
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__company_id
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Company"
+msgstr "Công ty"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_res_partner
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__partner_id
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__partner_id
+msgid "Contact"
+msgstr "Liên hệ"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__count_issue_solving_task
+msgid "Count Issue Solving Tasks"
+msgstr "Đếm số nhiệm vụ giải quyết vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_task__count_project_issues
+msgid "Count Issues"
+msgstr "Đếm số vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__create_date
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Create Date"
+msgstr "Tạo ngày"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Create Day"
+msgstr "Ngày tạo"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "Customer"
+msgstr "Khách hàng"
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "Customer Email"
+msgstr "Email khách hàng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_project__label_issues
+msgid "Customize the issues label, for example to call them cases."
+msgstr "Tùy chỉnh nhãn vấn đề, ví dụ để gọi chúng là các trường hợp."
+
+#. module: xb_project_issue
+#: model:project.project,name:xb_project_issue.project_project_5
+msgid "Data Import/Export Plugin"
+msgstr "Tiện ích nhập/xuất dữ liệu"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__date
+msgid "Date"
+msgstr "Ngày"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__date_closed
+msgid "Date of Closing"
+msgstr "Ngày đóng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__opening_date
+msgid "Date of Opening"
+msgstr "Ngày mở"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__days_since_creation
+msgid "Days since creation date"
+msgstr "Số ngày kể từ ngày tạo"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__inactivity_days
+msgid "Days since last action"
+msgstr "Số ngày kể từ hành động cuối cùng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__date_deadline
+msgid "Deadline"
+msgstr "Hạn chót"
+
+#. module: xb_project_issue
+#: model:project.tags,name:xb_project_issue.project_issue_tags_02
+msgid "Deadly bug"
+msgstr "Lỗi nghiêm trọng"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_kanban_view
+msgid "Delete"
+msgstr "Xoá"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__days_since_creation
+msgid "Difference in days between creation date and current date"
+msgstr "Sự chênh lệch tính bằng ngày giữa ngày tạo và ngày hiện tại"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__inactivity_days
+msgid "Difference in days between last action and current date"
+msgstr "Sự chênh lệch tính bằng ngày giữa ngày hành động cuối cùng và ngày hiện tại"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__display_name
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: xb_project_issue
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__res_company__module_xb_project_issue_sheet__0
+msgid "Do not track working hours on issues"
+msgstr "Không theo dõi giờ làm việc trên các vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__duration
+msgid "Duration"
+msgstr "Thời hạn"
+
+#. module: xb_project_issue
+#: model:project.project,name:xb_project_issue.project_project_3
+msgid "E-Learning Integration"
+msgstr "Tích hợp E-learning"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_kanban_view
+msgid "Edit"
+msgstr "Chỉnh sửa"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__email_from
+msgid "Email"
+msgstr "Email"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_task_type__mail_template_id
+msgid "Email Template"
+msgstr "Mẫu email"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+msgid "Extra Info"
+msgstr "Thông tin bổ sung"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_feature_tree_view
+msgid "Feature Tracker Tree"
+msgstr "Cây theo dõi tính năng"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_feature_tree_view
+msgid "Feature description"
+msgstr "Mô tả tính năng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font biểu tượng, ví dụ: fa-tasks"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: xb_project_issue
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue_report__priority__2
+msgid "High"
+msgstr "Cao"
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "I take it"
+msgstr "Tôi nhận lấy."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__id
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_exception_icon
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Biểu tượng cho thấy một hoạt động ngoại lệ."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu chọn, bạn cần chú ý tới các tin nhắn mới."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__message_has_error
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu chọn, một số tin nhắn sẽ có lỗi gửi."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_task_type__mail_template_id
+msgid "If set, an email will be automatically sent to the customer when the task reaches this stage."
+msgstr "Nếu thiết lập, một email sẽ tự động được gửi đến khách hàng khi nhiệm vụ đạt đến giai đoạn này."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__name
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+msgid "Issue"
+msgstr "Phát sinh"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,name:xb_project_issue.mt_issue_blocked
+#: model:mail.message.subtype,name:xb_project_issue.mt_project_issue_blocked
+msgid "Issue Blocked"
+msgstr "Vấn đề bị chặn"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,name:xb_project_issue.mt_issue_new
+#: model:mail.message.subtype,name:xb_project_issue.mt_project_issue_new
+msgid "Issue Opened"
+msgstr "Vấn đề đã mở"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,name:xb_project_issue.mt_issue_ready
+#: model:mail.message.subtype,name:xb_project_issue.mt_project_issue_ready
+msgid "Issue Ready"
+msgstr "Vấn đề sẵn sàng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__task_ids
+#: model:res.groups,name:xb_project_issue.group_issue_solving_tasks
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+msgid "Issue Solving Tasks"
+msgstr "Vấn đề đang giải quyết"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,name:xb_project_issue.mt_project_issue_stage
+msgid "Issue Stage Changed"
+msgstr "Giai đoạn vấn đề đã thay đổi"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.quick_create_project_issue_form
+msgid "Issue Title"
+msgstr "Tiêu đề vấn đề"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_form_view
+msgid "Issue Title..."
+msgstr "Tiêu đề vấn đề..."
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+msgid "Issue Tracker Search"
+msgstr "Tìm kiếm theo dõi vấn đề"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_tree_view
+msgid "Issue Tracker Tree"
+msgstr "Cây theo dõi vấn đề"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,description:xb_project_issue.mt_issue_blocked
+msgid "Issue blocked"
+msgstr "Vấn đề bị chặn"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,description:xb_project_issue.mt_issue_new
+msgid "Issue opened"
+msgstr "Vấn đề đã mở"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,description:xb_project_issue.mt_issue_ready
+msgid "Issue ready for next stage"
+msgstr "Vấn đề sẵn sàng cho giai đoạn tiếp theo"
+
+#. module: xb_project_issue
+#: model:ir.actions.act_window,name:xb_project_issue.act_project_project_2_project_issue_all
+#: model:ir.actions.act_window,name:xb_project_issue.action_view_issues
+#: model:ir.actions.act_window,name:xb_project_issue.project_issue_categ_act0
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_project__issue_count
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_project__issue_ids
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_project__issue_needaction_count
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_calendar_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_task_view_form_inherit
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.res_partner_issues_button_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_form_inherited
+msgid "Issues"
+msgstr "Vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.actions.act_window,name:xb_project_issue.action_project_issue_report
+#: model:ir.actions.act_window,name:xb_project_issue.action_project_issue_report_filtered
+#: model:ir.ui.menu,name:xb_project_issue.menu_project_issue_report_tree
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_kanban_inherited
+msgid "Issues Analysis"
+msgstr "Phân tích vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__kanban_state
+msgid "Kanban State"
+msgstr "Trạng thái kanban"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__date_action_last
+msgid "Last Action"
+msgstr "Hành động cuối cùng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__date_last_stage_update
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__date_last_stage_update
+msgid "Last Stage Update"
+msgstr "Cập nhật giai đoạn lần cuối"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: xb_project_issue
+#: model:project.tags,name:xb_project_issue.project_issue_tags_00
+msgid "Little problem"
+msgstr "Vấn đề nhỏ"
+
+#. module: xb_project_issue
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue__priority__0
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue_report__priority__0
+msgid "Low"
+msgstr "Thấp"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Hạn chót hoạt động của tôi"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+msgid "My Issues"
+msgstr "Vấn đề của tôi"
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "New Issue"
+msgstr "Vấn đề mới"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__date_action_next
+msgid "Next Action Date"
+msgstr "Ngày hành động tiếp theo"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện theo lịch cho hoạt động tiếp theo"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Hạn chót cho hoạt động tiếp theo"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_summary
+msgid "Next Activity Summary"
+msgstr "Tóm tắt hoạt động tiếp theo"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_type_id
+msgid "Next Activity Type"
+msgstr "Loại hoạt động tiếp theo"
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "No Subject"
+msgstr "Không tựa đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue__kanban_state__normal
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue__priority__1
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue_report__priority__1
+msgid "Normal"
+msgstr "Bình thường"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng hành động"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue_report__delay_close
+msgid "Number of Days to close the project issue"
+msgstr "Số ngày để đóng vấn đề của dự án"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue_report__delay_open
+msgid "Number of Days to open the project issue."
+msgstr "Số ngày để mở vấn đề của dự án"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lượng lỗi"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn cần xử lý"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn bị gửi lỗi"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__task_id
+msgid "Original Task"
+msgstr "Nhiệm vụ ban đầu"
+
+#. module: xb_project_issue
+#: model:project.tags,name:xb_project_issue.project_issue_tags_01
+msgid "PBCK"
+msgstr ""
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__priority
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__priority
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_feature_tree_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Priority"
+msgstr "Mức độ ưu tiên"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__description
+msgid "Private Note"
+msgstr "Ghi chú riêng"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_project_project
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__project_id
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__project_id
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Project"
+msgstr "Dự án"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_task__project_issue_id
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_config_settings_view_form_inherit
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_graph
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_pivot
+msgid "Project Issue"
+msgstr "Vấn đề dự án"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_project_issue_report
+msgid "Project Issue Statistics"
+msgstr "Thống kê vấn đề dự án"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_res_partner__issue_count
+#: model:ir.model.fields,field_description:xb_project_issue.field_res_users__issue_count
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_graph_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_pivot_view
+msgid "Project Issues"
+msgstr "Các vấn đề dự án"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: xb_project_issue
+#: model:ir.model.fields.selection,name:xb_project_issue.selection__project_issue__kanban_state__done
+msgid "Ready for next stage"
+msgstr "Sẵn sàng cho giai đoạn kế tiếp"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__user_id
+msgid "Receiver"
+msgstr "Người nhận"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__activity_user_id
+msgid "Responsible User"
+msgstr "Người phụ trách"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_kanban_view
+msgid "Seperator"
+msgstr ""
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__stage_id
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue_report__stage_id
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,name:xb_project_issue.mt_issue_stage
+msgid "Stage Changed"
+msgstr "Giai đoạn đã thay đổi"
+
+#. module: xb_project_issue
+#: model:mail.message.subtype,description:xb_project_issue.mt_issue_stage
+#: model:mail.message.subtype,description:xb_project_issue.mt_project_issue_stage
+msgid "Stage changed"
+msgstr "Giai đoạn đã thay đổi"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Trạng thái dựa trên hoạt động\n"
+"Quá hạn: Hạn chót hạn đã qua\n"
+"Hôm nay: Hôm nay là ngày phải thực hiện\n"
+"Kế hoạch: Cần thực hiện trong tương lai."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__tag_ids
+msgid "Tags"
+msgstr "Thẻ"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_project_task
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+msgid "Task"
+msgstr "Nhiệm vụ"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_project_task_type
+msgid "Task Stage"
+msgstr "Giai đoạn trạng thái"
+
+#. module: xb_project_issue
+#: model:project.project,label_tasks:xb_project_issue.project_project_3
+#: model:project.project,label_tasks:xb_project_issue.project_project_4
+#: model:project.project,label_tasks:xb_project_issue.project_project_5
+msgid "Tasks"
+msgstr ""
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__task_ids
+msgid "Tasks for fixing issue of project tasks"
+msgstr "Các nhiệm vụ để sửa vấn đề của nhiệm vụ dự án"
+
+#. module: xb_project_issue
+#: model_terms:ir.actions.act_window,help:xb_project_issue.act_project_project_2_project_issue_all
+#: model_terms:ir.actions.act_window,help:xb_project_issue.action_view_issues
+#: model_terms:ir.actions.act_window,help:xb_project_issue.project_issue_categ_act0
+msgid ""
+"The Odoo issues tracker allows you to efficiently manage things\n"
+"                    like internal requests, software development bugs, customer\n"
+"                    complaints, project troubles, material breakdowns, etc."
+msgstr ""
+"Trình theo dõi vấn đề của Xboss cho phép bạn quản lý hiệu quả\n"
+"                   các vấn đề như yêu cầu nội bộ, lỗi phần mềm, khiếu nại của khách hàng,\n"
+"                   sự cố dự án, sự hỏng hóc vật liệu, v.v."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__email_cc
+msgid ""
+"These email addresses will be added to the CC field of all inbound\n"
+"        and outbound emails for this record before being sent. Separate multiple email addresses with a comma"
+msgstr ""
+"Các địa chỉ email này sẽ được thêm vào trường CC của tất cả các email đến\n"
+"        và đi cho bản ghi này trước khi được gửi. Phân tách các địa chỉ email bằng dấu phẩy."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__email_from
+msgid "These people will receive email."
+msgstr "Những người này sẽ nhận được email."
+
+#. module: xb_project_issue
+#: model_terms:ir.actions.act_window,help:xb_project_issue.action_project_issue_report
+#: model_terms:ir.actions.act_window,help:xb_project_issue.action_project_issue_report_filtered
+msgid ""
+"This report on the project issues allows you to analyse the quality of your support or after-sales services. You can track "
+"the issues per age. You can analyse the time required to open or close an issue, the number of email to exchange and the "
+"time spent on average by issues."
+msgstr ""
+"Báo cáo này về các vấn đề dự án cho phép bạn phân tích chất lượng hỗ trợ hoặc dịch vụ hậu mãi của bạn. Bạn có thể theo dõi "
+"các vấn đề theo độ tuổi. Bạn có thể phân tích thời gian cần thiết để mở hoặc đóng một vấn đề, số lượng email trao đổi và "
+"thời gian trung bình dành cho các vấn đề."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_res_company__module_xb_project_issue_sheet
+#: model:ir.model.fields,field_description:xb_project_issue.field_res_config_settings__module_xb_project_issue_sheet
+msgid "Timesheets On Issues"
+msgstr "Bảng chấm công trên vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Loại hoạt động ngoại lệ trong tập dữ liệu."
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_report_filter
+msgid "Unassigned"
+msgstr "Chưa phân công"
+
+#. module: xb_project_issue
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.project_issue_kanban_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+msgid "Unread Messages"
+msgstr "Tin nhắn chưa đọc"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_project__label_issues
+msgid "Use Issues as"
+msgstr "Sử dụng vấn đề như"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__user_email
+msgid "User Email"
+msgstr "Email người dùng"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__email_cc
+msgid "Watchers Emails"
+msgstr "Email của người theo dõi"
+
+#. module: xb_project_issue
+#: model:project.project,name:xb_project_issue.project_project_4
+msgid "Website Design Templates"
+msgstr ""
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__website_message_ids
+msgid "Website Messages"
+msgstr "Thông báo trên trang web"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__website_message_ids
+msgid "Website communication history"
+msgstr "Lịch sử trao đổi qua trang web"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__working_hours_open
+msgid "Working Hours to assign the Issue"
+msgstr "Số giờ làm việc để phân công vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__working_hours_close
+msgid "Working Hours to close the Issue"
+msgstr "Số giờ làm việc để kết thúc vấn đề"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__task_id
+msgid "You can link this issue to an existing task or directly create a new one from here"
+msgstr "Bạn có thể liên kết vấn đề này với một nhiệm vụ hiện có hoặc trực tiếp tạo một nhiệm vụ mới từ đây."
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "You can not delete records which have issue solving tasks - '%s'. Please delete or archive theme!"
+msgstr "Bạn không thể xóa các bản ghi có nhiệm vụ giải quyết vấn đề - '%s'. Vui lòng xóa hoặc lưu trữ chúng!"
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_task.py:0
+#, python-format
+msgid "You can not delete records which have issues - '%s'. Please delete or archive theme!"
+msgstr "Bạn không thể xóa các bản ghi có các vấn đề - '%s'. Vui lòng xóa hoặc lưu trữ chúng!"
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "issues"
+msgstr "vấn đề"

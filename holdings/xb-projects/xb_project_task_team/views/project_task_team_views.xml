@@ -1,0 +1,54 @@
+<odoo>
+
+    <record id="project_task_team_view_tree" model="ir.ui.view">
+        <field name="name">project.task.team.view.tree</field>
+        <field name="model">project.task.team</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="manager_id"/>
+                <field name="member_ids"/>
+                <field name="active" />
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="project_task_team_view_form" model="ir.ui.view">
+        <field name="name">project.task.team.view.form</field>
+        <field name="model">project.task.team</field>
+        <field name="arch" type="xml">
+            <form string="Team">
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Title"/>
+                        <h1>
+                            <field class="text-break" options="{'line_breaks': False}" widget="text" name="name" placeholder="e.g. Customer Team"/>
+                        </h1>
+                    </div>
+                    <group name="gr_infor_team">
+                        <group>
+                            <field name="manager_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="extra_members" string="Members">
+                            <field name="member_ids" mode="kanban" nolabel="1" context="{'kanban_view_ref': 'base.view_res_users_kanban'}" options="{'no_create_edit': True, 'no_open': True}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="project_task_team_action" model="ir.actions.act_window">
+        <field name="name">Teams</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">project.task.team</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="team_menu_act" name="Teams" parent="project.menu_project_config" groups="project.group_project_manager" action="project_task_team_action" sequence="50"/>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_chatbot_config_manager,chatbot.config.manager,model_chatbot_config,odoo_copilot_chat.group_chatbot_manager,1,1,1,1
+access_chatbot_config_user,chatbot.config.user,model_chatbot_config,im_livechat.im_livechat_group_user,1,0,0,0
+access_chatbot_log_manager,chatbot.log.manager,model_chatbot_log,odoo_copilot_chat.group_chatbot_manager,1,1,1,1
+access_chatbot_log_user,chatbot.log.user,model_chatbot_log,im_livechat.im_livechat_group_user,1,0,0,0

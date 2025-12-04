@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_office_documentary_user,access.office.documentary.user,xb_office.model_office_documentary,xb_document_base.document_group_user,1,1,1,0
+access_office_documentary_internal_user,access.office.documentary.internal.user,xb_office.model_office_documentary,base.group_user,1,1,1,0
+access_office_documentary_manager,access.office.documentary.manager,xb_office.model_office_documentary,xb_document_base.document_group_manager,1,1,1,1
+access_office_documentary_type_user,access.office.documentary.type.user,xb_office.model_office_documentary_type,xb_document_base.document_group_user,1,0,0,0
+access_office_documentary_type_manager,access.office.documentary.type.manager,xb_office.model_office_documentary_type,xb_document_base.document_group_manager,1,1,1,1

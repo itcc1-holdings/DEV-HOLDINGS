@@ -1,0 +1,1338 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cc1_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20250115\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-05-05 03:29+0000\n"
+"PO-Revision-Date: 2025-05-05 03:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_update.py:0
+#, python-format
+msgid ""
+"\n"
+"            <div style=\"border: 1px solid;padding: 10px;\">\n"
+"                <table style=\"width:100%;display: inline-table;font-size:1.08333333rem;\">\n"
+"                    <tbody>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>Followers:</b></td>\n"
+"                            <td><span>{0}</span></td>\n"
+"                        </tr>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>Project:</b></td>\n"
+"                            <td><span>{1}</span></td>\n"
+"                        </tr>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>Author:</b></td>\n"
+"                            <td><span>{2}</span></td>\n"
+"                        </tr>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>Type:</b></td>\n"
+"                            <td><span>{3}</span></td>\n"
+"                        </tr>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>Date Start:</b></td>\n"
+"                            <td><span>{4}</span></td>\n"
+"                        </tr>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>Date End:</b></td>\n"
+"                            <td><span>{5}</span></td>\n"
+"                        </tr>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>State:</b></td>\n"
+"                            <td><span>{6}</span></td>\n"
+"                        </tr>\n"
+"                        <tr>\n"
+"                            <td style=\"width:170px;\"><b>Date Implement:</b></td>\n"
+"                            <td><span>{7}</span></td>\n"
+"                        </tr>\n"
+"                    </tbody>\n"
+"                </table>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "   + Assigned to is required!<br/>"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid ""
+"   + Assigned to not valid! You must be a team member or project member<br/>"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "   + Date Start cannot be greater than Date Done!<br/>"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "   + Date Start cannot be greater than Date End!<br/>"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "   + Date Start cannot be greater than Deadline!<br/>"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid " Days"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task___domain_partner_as_internal_user
+msgid " Domain Partner As Internal User"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "(incl."
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "1. Khối lượng hoàn thành (Tác vụ)"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "2. Tiến độ dự án (Tác vụ)"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "3. Thời gian thực hiện theo tiến độ (Ngày)"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "4. Số lượng vấn đề tồn đọng"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid ""
+"<b>Chú thích:</b><br/>\n"
+"                            <i>(1) Khối lượng hoàn thành = Số lượng tác vụ hoàn thành / Tổng tác vụ</i><br/>\n"
+"                            <i>(2) Tiến độ dự án = Số lượng tác vụ hoàn thành / Số lượng tác dự kiến hoàn thành đến ngày báo cáo</i><br/>\n"
+"                            <i>(3) Thời gian thực hiện theo tiến độ = Tổng số ngày thực hiện / Tổng số ngày dự kiến hoàn thành</i><br/>\n"
+"                            <i>* Tổng số ngày thực hiện = Tác vụ hoàn thành + Tác vụ chưa hoàn thành</i><br/>\n"
+"                            <i style=\"padding-left:15px\">- Tác vụ hoàn thành = Ngày hoàn thành - Ngày bắt đầu</i><br/>\n"
+"                            <i style=\"padding-left:15px\">- Tác vụ chưa hoàn thành = Ngày hiện tại - Ngày bắt đầu</i><br/>\n"
+"                            <i>(4) Số lượng vấn đề tồn đọng = Số lượng vấn đề tồn đọng / Tổng số vấn đề</i>"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_project.py:0
+#, python-format
+msgid "<b>Task: </b><br/><br/>"
+msgstr ""
+
+#. module: cc1_project
+#: model:mail.template,body_html:cc1_project.mail_template_project_update
+msgid ""
+"<div>\n"
+"                Confirmed Project Update<br>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.kanban_issue_inherit
+msgid "<span class=\"fa fa-paper-plane fa-lg fa-fw\" title=\"Next stage\"/>"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid ""
+"<span class=\"o_stat_text\">\n"
+"                                    Issues\n"
+"                                </span>"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid ""
+"<span class=\"o_stat_text\">\n"
+"                                    Sub-tasks\n"
+"                                </span>"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid ""
+"<span class=\"text-nowrap\" invisible=\"encode_uom_in_days\">Hours Spent on Sub-tasks:</span>\n"
+"                                    <span class=\"text-nowrap\" invisible=\"not encode_uom_in_days\">Days Spent on Sub-tasks:</span>"
+msgstr ""
+
+#. module: cc1_project
+#: model:mail.template,body_html:cc1_project.mau_mail_thong_bao_nhien_vu
+msgid ""
+"<table width=\"100%\" style=\"border-collapse: collapse; font-size: 13px;\">\n"
+"    <tr>\n"
+"        <td style=\"padding: 10px 8px; font-weight: bold; color: #fff; font-size: 22px; background-color: #0D4C22; border-bottom: 12px solid #2AB050;\">\n"
+"            Nhiệm vụ\n"
+"        </td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td style=\"padding: 10px 5px;\">\n"
+"            <span style=\"font-weight: bold; font-size: 16px; color: blue;\" t-out=\"object.name\">N/A</span>\n"
+"            <br/>\n"
+"            <span style=\"color: red;\">\n"
+"                Ngày hết hạn: <t t-out=\"format_datetime(object.date_deadline)\">N/A</t>\n"
+"            </span>\n"
+"        </td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td style=\"padding: 5px;\">\n"
+"            <table width=\"100%\" cellpadding=\"8\">\n"
+"                <tr>\n"
+"                    <td style=\"background-color: #ddd; font-weight: bold; font-size: 14px;\">Thông tin đến</td>\n"
+"                </tr>\n"
+"                <tr t-if=\"object.creator_id\" style=\"background-color: #f2f2f2; border-bottom: 1px solid #ddd;\">\n"
+"                    <td>\n"
+"                        <t t-out=\"object.creator_id.name\">N/A</t>\n"
+"                        <span style=\"font-style: italic; color: gray;\">(Người giao nhiệm vụ)</span>\n"
+"                    </td>\n"
+"                </tr>\n"
+"                <tr t-if=\"object.user_ids\" style=\"background-color: #f2f2f2; border-bottom: 1px solid #ddd;\">\n"
+"                    <td>\n"
+"                        <t t-foreach=\"object.user_ids\" t-as=\"user\" t-key=\"user.id\">\n"
+"                            <t t-out=\"user.name\">N/A</t>\n"
+"                            <span style=\"font-style: italic; color: gray;\">(Người thực hiện)</span>\n"
+"                            <br t-if=\"not user_last\"/>\n"
+"                        </t>\n"
+"                    </td>\n"
+"                </tr>\n"
+"                <tr t-if=\"object.report_to_ids\" style=\"background-color: #f2f2f2; border-bottom: 1px solid #ddd;\">\n"
+"                    <td>\n"
+"                        <t t-foreach=\"object.report_to_ids\" t-as=\"report\" t-key=\"report.id\">\n"
+"                            <t t-out=\"report.name\">N/A</t>\n"
+"                            <span style=\"font-style: italic; color: gray;\">(Người nhận thông tin)</span>\n"
+"                            <br t-if=\"not report_last\"/>\n"
+"                        </t>\n"
+"                    </td>\n"
+"                </tr>\n"
+"                <tr t-if=\"object.supporter_ids\" style=\"background-color: #f2f2f2; border-bottom: 1px solid #ddd;\">\n"
+"                    <td>\n"
+"                        <t t-foreach=\"object.supporter_ids\" t-as=\"supporter\" t-key=\"supporter.id\">\n"
+"                            <t t-out=\"supporter.name\">N/A</t>\n"
+"                            <span style=\"font-style: italic; color: gray;\">(Người hỗ trợ)</span>\n"
+"                            <br t-if=\" not supporter_last\"/>\n"
+"                        </t>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        </td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td style=\"padding: 5px;\">\n"
+"            <table width=\"100%\" cellpadding=\"8\">\n"
+"                <tr>\n"
+"                    <td style=\"background-color: #ddd; font-weight: bold; font-size: 14px;\">Mô tả</td>\n"
+"                </tr>\n"
+"                <tr style=\"background-color: #f2f2f2;\">\n"
+"                    <td>\n"
+"                        <t t-esc=\"object.description\"></t>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        </td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td style=\"padding: 10px 5px;\">\n"
+"            Để xem chi tiết anh/chị vui lòng truy cập vào từng nội dung trong email hoặc vào \n"
+"            <a t-att-href=\"'/web#view_type=form&amp;model=project.task&amp;id=%s' % (object.id)\" target=\"_blank\" style=\"color: blue; text-decoration: underline;\">xem nhiệm vụ</a>.\n"
+"        </td>\n"
+"    </tr>\n"
+"    <tr>\n"
+"        <td style=\"padding: 16px 5px;\">Xin cảm ơn</td>\n"
+"    </tr>\n"
+"\n"
+"    <t t-set=\"Company\" t-value=\"object.company_id or env.company\"></t>\n"
+"    <tr t-if=\"Company\">\n"
+"        <td style=\"border-top: 1px solid #ddd; padding-top: 10px;\">\n"
+"            <b style=\"color: #0D4C22\" t-out=\"Company.name\">N/A</b>\n"
+"            <br/>\n"
+"            <span>ĐC: <t t-out=\"Company.street\">N/A</t></span>\n"
+"            <br/>\n"
+"            <span>ĐT: <t t-out=\"Company.phone\">N/A</t></span>\n"
+"            <t t-set=\"CompanyContact\" t-value=\"Company.partner_id.sudo()\"/>\n"
+"            <br t-if=\"CompanyContact.fax\"/>\n"
+"            <span t-if=\"CompanyContact.fax\">Fax: <t t-out=\"CompanyContact.fax\">N/A</t></span>\n"
+"        </td>\n"
+"    </tr>\n"
+"</table>"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_issue_inherit_view_form
+msgid "Additional Attachments"
+msgstr ""
+
+#. module: cc1_project
+#: model:res.groups,name:cc1_project.group_project_administrator
+msgid "Administrator"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_issue_inherit_view_form
+msgid "All Attachments"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.actions.act_window,name:cc1_project.action_view_project_task
+msgid "All Project Tasks"
+msgstr ""
+
+#. module: cc1_project
+#: model:res.groups,name:cc1_project.group_allow_create_project_update
+msgid "Allow Create Project Update"
+msgstr ""
+
+#. module: cc1_project
+#: model:res.groups,name:cc1_project.group_allow_edit_project_member
+msgid "Allow Edit Project Members"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__allow_next_stage_user
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__allow_next_stage_user_ids
+msgid "Allow Next Stage User"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_project__apply_default_task_analytic_from_project
+msgid "Apply Default Task Analytic From Project?"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Archived"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Are you sure you want to resend the email?"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__creator_id
+msgid "Assigned By"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__date_open
+msgid "Assigned Date"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Assigned to"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task_type__attach_report
+msgid "Attach Report"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_issue_next_stage__attach_report
+#: model:ir.model.fields,field_description:cc1_project.field_task_next_stage__attach_report
+msgid "Attach report"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__attachment_ids
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_issue_inherit_view_form
+msgid "Attachments"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Blocked By"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__can_see_next_stage
+msgid "Can see next stage"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task_type__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Checklist"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-javascript
+#: code:addons/cc1_project/static/src/js/gantt_item_action.js:0
+#, python-format
+msgid "Checklist: "
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,help:cc1_project.field_project_project__stage_sequence_create
+msgid "Choose sequence number of task that is noted \"Created\""
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Chỉ tiêu"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-javascript
+#: code:addons/cc1_project/static/src/js/gantt_item_ztree.js:0
+#, python-format
+msgid "Close"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_issue_next_stage__comment
+#: model:ir.model.fields,field_description:cc1_project.field_task_next_stage__comment
+msgid "Comment"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__company_id
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Company"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Complete"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_update__state__confirm
+msgid "Confirm"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_view_task_kanban
+msgid "Copy"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_project__stage_sequence_create
+msgid "Created Sequence"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_update__type__custom
+msgid "Custom"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Danh sách tác vụ và vấn đề tồn đọng:"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Date End"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Date Finished"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__date_implement
+msgid "Date Implement"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__date
+msgid "Date end"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__date_start
+msgid "Date start"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "Day"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Days"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Days Spent"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__date_deadline
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Deadline"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-javascript
+#: code:addons/cc1_project/static/src/js/gantt_item_ztree.js:0
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_view_task_kanban
+#, python-format
+msgid "Delete"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Description"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__display_issue
+msgid "Display issue"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task_type__state__done
+msgid "Done"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__display_solving
+msgid "Done / Total"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_report_project_task_user__date_finished
+msgid "Done Date"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__count_done_issues
+msgid "Done Issues"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_update__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_project__due_warning
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__due_warning
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Due Warning"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Duration"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_view_task_kanban
+msgid "Edit"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__mail_template_id
+msgid "Email Template"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__date_end
+msgid "Ending Date"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task_type__state__exception
+msgid "Exception"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Extra Info"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_issue_next_stage__file_ids
+#: model:ir.model.fields,field_description:cc1_project.field_task_next_stage__file_ids
+msgid "Files"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_task_view_form
+msgid "Forward"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Forward a new task"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Future Activities"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "Fwd: %s"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Group By"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_issue_inherit
+msgid "Has solving isse"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Hiện hành"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Hours"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Hours Spent"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,help:cc1_project.field_project_task__mail_template_id
+msgid ""
+"If set, an email will be automatically sent to the customer when the task "
+"reaches this stage."
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_report_project_task_user__implement
+msgid "Implement"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task_type__state__open
+msgid "In Progress"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_project__is_internal_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__is_internal_project
+msgid "Internal Project?"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__is_error
+msgid "Is Error"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_task_searchview2
+msgid "Is Late"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Issue"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_issue_next_stage
+msgid "Issue Next Stage"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__issue_ids
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_tree_view
+msgid "Issues"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-javascript
+#: code:addons/cc1_project/static/src/js/gantt_item_action.js:0
+#, python-format
+msgid "Issues: "
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Kì báo cáo trước"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__report_project_task_user__check_late__late
+msgid "Late"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Late Activities"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__level_tree
+msgid "Level"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_update__type__month
+msgid "Month"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "My Activities"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "My Deadline"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "My Followed Tasks"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.actions.act_window,name:cc1_project.action_view_my_related_task
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_task_searchview2
+msgid "My Related Tasks"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.actions.act_window,name:cc1_project.action_view_my_task
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "My Tasks"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "Need to move issues to Review, Completed or Cancel status"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "Need to move sub-tasks to Review, Completed or Cancel status"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_issue.py:0
+#, python-format
+msgid "Need to move task solving issue to Completed or Cancel status"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_issue.py:0
+#, python-format
+msgid "Need to move task solving issue to Review, Completed or Cancel status"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task_type__state__draft
+msgid "New"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Next Activity"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,help:cc1_project.field_project_update__report_data
+msgid "Next Project Update Will Call Previous Data For Report"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Next Stage"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_view_task_kanban
+msgid "Next stage"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Ngày đến hạn"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Người giao việc / Người nêu vấn đề"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Người thực hiện / Người nhận vấn đề"
+msgstr ""
+
+#. module: cc1_project
+#: model:project.project,label_tasks:cc1_project.other_project
+msgid "Nhiệm vụ"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "No email template found"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_issue_inherit
+msgid "No solving issue"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__report_project_task_user__check_late__not_late
+msgid "Not Late"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "Not found project with other task type!"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-javascript
+#: code:addons/cc1_project/static/src/js/gantt_item_ztree.js:0
+#, python-format
+msgid "Open in Form View"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__other_attachment_ids
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__other_attachment_ids
+msgid "Orther Attachments"
+msgstr ""
+
+#. module: cc1_project
+#: model:project.project,name:cc1_project.other_project
+msgid "Other Project"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_project__project_type__other_task
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task__project_type__other_task
+msgid "Other Task"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task__due_warning__overdue
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "OverDue"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__is_late
+#: model:ir.model.fields,field_description:cc1_project.field_report_project_task_user__check_late
+msgid "Overdue"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__parent_path
+msgid "Parent Path"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task_type__state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Phòng Ban"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_report_project_task_user__planned
+msgid "Planned"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__progress_checklist
+msgid "Progress Checklist"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_project_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Project"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_project_issue
+msgid "Project Issue"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_project__project_type__project_task
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task__project_type__project_task
+msgid "Project Task"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_project__project_type
+msgid "Project Type"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_project_update
+msgid "Project Update"
+msgstr ""
+
+#. module: cc1_project
+#: model:mail.template,name:cc1_project.mail_template_project_update
+#: model:mail.template,subject:cc1_project.mail_template_project_update
+msgid "Project Update: Confirmed Report"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_update.py:0
+#, python-format
+msgid "Project update report on "
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Project/Case Number"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_update__type__quarter
+msgid "Quarter"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_issue_inherit
+msgid "Raise issues by me"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__creator_id
+msgid "Raised by"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Rated tasks"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Rating"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__is_readonly_done_date
+msgid "Readonly Done Date"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__user_id
+msgid "Receiver"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Remaining Days"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Remaining Hours"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__remaning_duration
+#: model:ir.model.fields,field_description:cc1_project.field_report_project_task_user__remaning_duration
+msgid "Remaning Duration"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__report_data
+msgid "Report Data"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__report_to_ids
+msgid "Report To"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__report_to_ids
+msgid "Report to"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Resend Email"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task_type__state__review
+msgid "Review"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "STT"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-javascript
+#: code:addons/cc1_project/static/src/js/gantt_item_ztree.js:0
+#, python-format
+msgid "Save"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Show all records which has next action date is before today"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__solver_ids
+msgid "Solvers"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Solving Issues"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_task__due_warning__soon_due
+msgid "Soon Due"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_issue__stage_id
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Stage"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Starred"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__date_start
+msgid "Starting Date"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task_type__state
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__state
+msgid "State"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__status
+msgid "Status"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__subtask_done_count
+msgid "Sub-task Done Count"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Sub-tasks"
+msgstr ""
+
+#. module: cc1_project
+#: model:res.groups,name:cc1_project.group_project_supervisor
+msgid "Supervisor"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_project_task
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Task"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_task_next_stage
+msgid "Task Next Stage"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_project_task_type
+msgid "Task Stage"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Task Title..."
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__project_type
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_task_searchview2
+msgid "Task Type"
+msgstr ""
+
+#. module: cc1_project
+#: model:mail.message.subtype,description:cc1_project.mt_task_update
+#: model:mail.message.subtype,name:cc1_project.mt_project_task_update
+#: model:mail.message.subtype,name:cc1_project.mt_task_update
+msgid "Task Updated"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "Task already have parent task"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Tasks"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model,name:cc1_project.model_report_project_task_user
+msgid "Tasks Analysis"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,help:cc1_project.field_project_task__rel_stage_closed
+msgid "Tasks in this stage are considered as closed."
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_task_searchview2
+msgid "Team"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_project__text_error
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__text_error
+msgid "Text Error"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Timesheet Activities"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Timesheets"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__name
+msgid "Title"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Tiêu đề"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "To Do"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Today Activities"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Total Days"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Total Hours"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "Trễ hạn(ngày)"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_update__type
+msgid "Type Report"
+msgstr ""
+
+#. module: cc1_project
+#: model:mail.template,name:cc1_project.mau_mail_thong_bao_nhien_vu
+msgid "Tác vụ: Thông báo nhiệm vụ"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_update_default_description
+msgid "TỔNG QUAN:"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Unassigned"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_search_view
+msgid "Unread Messages"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__wbs_number
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "WBS Number"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid "Warning"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_update__type__week
+msgid "Week"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Working Time to Assign"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Working Time to Close"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields.selection,name:cc1_project.selection__project_update__type__year
+msgid "Year"
+msgstr ""
+
+#. module: cc1_project
+#. odoo-python
+#: code:addons/cc1_project/models/project_task.py:0
+#, python-format
+msgid ""
+"You can not change a Project type.\n"
+"Please Delete or Remove - sub tasks first"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid ""
+"You cannot log timesheets on this project since it is linked to an inactive "
+"analytic account. Please change this account, or reactivate the current one "
+"to timesheet on the project."
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.project_task_searchview2
+msgid ""
+"['|', '|', '|', '|', ('name', 'ilike', self), ('user_ids', 'ilike', self), "
+"('supporter_ids', 'ilike', self), ('creator_id', 'ilike', self), "
+"('description', 'ilike', self)]"
+msgstr ""
+
+#. module: cc1_project
+#: model:mail.template,subject:cc1_project.mau_mail_thong_bao_nhien_vu
+msgid "[TB] Nhiệm vụ: {{ object.name }}"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "e.g. Product Launch"
+msgstr ""
+
+#. module: cc1_project
+#: model:ir.model.fields,field_description:cc1_project.field_project_task__rel_stage_closed
+msgid "is_closed_stage"
+msgstr ""
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid ""
+"on\n"
+"                                    <span class=\"fw-bold text-dark\"> Sub-tasks</span>)"
+msgstr ""

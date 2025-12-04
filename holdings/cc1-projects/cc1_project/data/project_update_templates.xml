@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <!-- Backup codes header
+            <table class="table cc1_project_update_table" style="border: 1px solid white; width: 100%; table-layout: fixed;">
+                <tbody>
+                    <tr>
+                        <td style="text-align:center; vertical-align: middle; width: 15%; border-top: none;" rowspan="3">
+                            <img src="https://i.imgur.com/WyyjO7u.png" style="padding:0px;margin: 0px; height: auto; width: 120px;" alt="XBOSS"/>
+                        </td>
+                        <td style="text-align:center; vertical-align: middle; padding-top: 40px; padding-bottom: 40px; width: 70%; border-top: none;" rowspan="3">
+                            <span style="font-weight: bold; font-size: 1.08333333rem;">TỔNG CÔNG TY XÂY DỰNG SỐ 1 – CTCP</span><br></br>
+                            <span style="font-weight: normal; font-size: 1.08333333rem;">111A Pasteur, P. Bến Nghé, Q.1, TP. Hồ Chí Minh</span><br></br>
+        
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 50%; border-top: none; text-align: right;">
+                                        <span style="font-size: 1.08333333rem; padding-right: 10px;">ĐT: (028) 38222 059</span>
+                                    </td>
+                                    <td style="width: 50%; border-top: none; text-align: left;">
+                                        <span style="font-size: 1.08333333rem; padding-left: 10px;">Fax: (028) 38290 500</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 50%; border-top: none; text-align: right;">
+                                        <span style="font-size: 1.08333333rem; padding-right: 10px;">Website: www.cc1jsc.com.vn</span>
+                                    </td>
+                                    <td style="width: 50%; border-top: none; text-align: left;">
+                                        <span style="font-size: 1.08333333rem; padding-left: 10px;">Email: info@cc1jsc.com.vn</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="text-align:left; padding-top: 13px; width: 15%; border-top: none;"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <tr>
+                <td style="width: 100%; padding-left: 40px; text-align:left; vertical-align: middle; border-top: none; font-size: 1.08333333rem;">
+                    Tên dự án: <t t-esc="cc1['project_name']"/><br></br>
+                    Ngày lập báo cáo:  <t t-esc="cc1['report_date']"/><br></br>
+                    Người lập báo cáo:  <t t-esc="cc1['author']"/><br></br>
+                </td>
+            </tr>
+        -->
+    <template id="project_update_default_description" name="Project Update Description">
+    
+        <div class="page">
+            <style>
+                .page > cc1_project_update_table {
+                    font-family: Arial !important;
+                    margin-bottom: 0px;
+                }
+                .page > cc1_project_update_table td {
+                    padding: 0px;
+                }
+                .page > table.cc1_project_update_table_summary tr td {
+                    border-right: 1px solid black;
+                    border-bottom: 1px solid black;
+                    margin-bottom: 0px;
+                }
+            </style>
+        
+            <!-- Set Current Lang For This Report -->
+
+            <table class="table cc1_project_update_table" style="border: 1px solid white; width: 100%; table-layout: fixed; margin-top: 5px;">
+                <tbody>
+                    <tr>
+                        <td style="width: 100%; padding-left: 80px; text-align:left; vertical-align: middle; border-top: none; font-size: 1.08333333rem; font-weight: bold; text-decoration: underline;">
+                            TỔNG QUAN:
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="cc1_project_update_table_summary" style="border: 1px solid black; width: 100%; table-layout: fixed">
+                <tbody>
+                    <tr>
+                        <td style="width: 35%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            Chỉ tiêu
+                        </td>
+                        <td style="width: 45%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            Hiện hành
+                        </td>
+                        <td style="width: 30%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            Kì báo cáo trước
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            1. Khối lượng hoàn thành (Tác vụ)
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="cc1['done_tasks_count']"/> / <t t-esc="cc1['all_task_count']"/>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="previous_report_data['done_tasks_count']"/> / <t t-esc="previous_report_data['all_task_count']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            2. Tiến độ dự án (Tác vụ)
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="cc1['project_progress_done_tasks_count']"/> / <t t-esc="cc1['project_progress_all_task_count']"/>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="previous_report_data['project_progress_done_tasks_count']"/> / <t t-esc="previous_report_data['project_progress_all_task_count']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            3. Thời gian thực hiện theo tiến độ (Ngày)
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="cc1['time_to_completed_tasks']"/> / <t t-esc="cc1['time_to_expected_completion']"/>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="previous_report_data['time_to_completed_tasks']"/> / <t t-esc="previous_report_data['time_to_expected_completion']"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            4. Số lượng vấn đề tồn đọng
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="cc1['issue_count']"/> / <t t-esc="cc1['all_issue_count']"/>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;">
+                            <t t-esc="previous_report_data['issue_count']"/> / <t t-esc="previous_report_data['all_issue_count']"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+           <table class="table cc1_project_update_table" style="border: 1px solid white; width: 100%; table-layout: fixed; margin-top: 20px;">
+                <tbody>
+                    <tr>
+                        <td style="width: 100%;text-transform: uppercase;padding-left: 80px; text-align:left; vertical-align: middle; border-top: none; font-size: 1.08333333rem; font-weight: bold; text-decoration: underline;">
+                            Danh sách tác vụ và vấn đề tồn đọng:
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="cc1_project_update_table_summary" style="border: 1px solid black; width: 100%; table-layout: fixed">
+                <tbody>
+                    <tr>
+                        <td style="width: 5%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            STT
+                        </td>
+                        <td style="width: 31%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;"> 
+                            Tiêu đề
+                        </td>
+                        <td style="width: 19%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">  
+                            Phòng Ban
+                        </td>
+                         <td style="width: 19%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            Người giao việc / Người nêu vấn đề
+                        </td>
+                        <td style="width: 19%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            Người thực hiện / Người nhận vấn đề
+                        </td>
+                        <td style="width: 13%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            Ngày đến hạn
+                        </td>
+                        <td style="width: 13%; text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem; background-color:#1C75BC; color: white;">
+                            Trễ hạn(ngày)
+                        </td>
+                    </tr>
+                    <t t-set="index" t-value="1"/>
+                    <t t-foreach="cc1['tree_task']" t-as="line">
+                        <t t-set="project_issue_line_late" t-value="0"/>
+                        <t t-if="line['data']['date_end'] and current_record.date > line['data']['date_end']">
+                            <t t-set="project_issue_line_late" t-value="current_record.date - line['data']['date_end']"/>
+                        </t>
+                        <tr>
+                            <td style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;"><t t-esc="index"/></td>
+                            <td t-attf-style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;"><span t-attf-style="display: flex;padding-left:#{line['padding']}px;color:#{line['data']['is_issue'] == True and 'blue' or 'black'}"><t t-esc="line['data']['name'] or ''"/></span></td>
+                            <td t-attf-style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;"><t t-esc="line['data']['department']"/></td>
+                            <td t-attf-style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;"><t t-esc="line['data']['creator_id'] and line['data']['creator_id'][1] or ''"/></td>
+                            <td t-attf-style="text-align: left; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;"><t t-esc="line['data']['user_id'] and line['data']['user_id'][1] or ''"/></td>
+                            <td t-attf-style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;"><t t-if="line['data']['date_deadline']"><t t-esc="line['data']['date_deadline']"/></t></td>
+                            <td t-attf-style="text-align: center; vertical-align: middle; border: 1px solid black; font-size: 1.08333333rem;"><t t-if="line['data']['date_end'] and project_issue_line_late != 0"><t t-esc="precision and round(project_issue_line_late.days + project_issue_line_late.seconds/86400, precision) or round(project_issue_line_late.days + project_issue_line_late.seconds/86400)"/></t></td>
+                        </tr>
+                        <t t-set="index" t-value="index + 1"/>
+                    </t>
+                </tbody>
+            </table>
+            <table class="table cc1_project_update_table" style="border: 1px solid white; width: 100%; table-layout: fixed; margin-top: 1.08333333rem;">
+                <tbody>
+                    <tr>
+                        <td style="width: 100%; padding-left: 80px; text-align:left; vertical-align: middle; border-top: none; font-size: 1.08333333rem;">
+                            <b>Chú thích:</b><br></br>
+                            <i>(1) Khối lượng hoàn thành = Số lượng tác vụ hoàn thành / Tổng tác vụ</i><br></br>
+                            <i>(2) Tiến độ dự án = Số lượng tác vụ hoàn thành / Số lượng tác dự kiến hoàn thành đến ngày báo cáo</i><br></br>
+                            <i>(3) Thời gian thực hiện theo tiến độ = Tổng số ngày thực hiện / Tổng số ngày dự kiến hoàn thành</i><br></br>
+                            <i>* Tổng số ngày thực hiện = Tác vụ hoàn thành + Tác vụ chưa hoàn thành</i><br></br>
+                            <i style="padding-left:15px">- Tác vụ hoàn thành = Ngày hoàn thành - Ngày bắt đầu</i><br></br>
+                            <i style="padding-left:15px">- Tác vụ chưa hoàn thành = Ngày hiện tại - Ngày bắt đầu</i><br></br>
+                            <i>(4) Số lượng vấn đề tồn đọng = Số lượng vấn đề tồn đọng / Tổng số vấn đề</i>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </template>
+
+</odoo>

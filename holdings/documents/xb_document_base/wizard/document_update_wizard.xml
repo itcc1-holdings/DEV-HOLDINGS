@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="document_update_wizard_view_form_update_owner" model="ir.ui.view">
+        <field name="name">document.update.wizard.view.form.update.owner</field>
+        <field name="model">document.update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="new_owner_id" required="1" />
+                    </group>
+                    <group name="documents" string="Documents">
+                        <field nolabel="1" colspan="2" name="document_ids" mode="kanban" readonly="1" force_save="1" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_update_document_owner" type="object" string="Update" class="oe_highlight" />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_update_wizard_action_update_owner" model="ir.actions.act_window">
+        <field name="name">Update Owner</field>
+        <field name="res_model">document.update.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <template id="report_document_location_qr_code" inherit_id="cc1_document.report_document_hash_qr_code_mixin" name="Document Location Report QR Code">
+    </template>
+
+    <record id="action_report_document_location_qr_code" model="ir.actions.report">
+        <field name="name">Document Location Report QR Code</field>
+        <field name="model">document.location</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">cc1_document.report_document_location_qr_code</field>
+        <field name="report_file">cc1_document.report_document_location_qr_code</field>
+        <field name="print_report_name">'Location - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_document_location"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

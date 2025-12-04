@@ -1,0 +1,36 @@
+# views/chatbot_analytics_report_views.xml
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_chatbot_analytics_report_graph" model="ir.ui.view">
+        <field name="name">chatbot.analytics.report.graph</field>
+        <field name="model">chatbot.analytics.report</field>
+        <field name="arch" type="xml">
+            <graph string="Phân tích Chatbot" type="line">
+                <field name="date" type="row"/>
+                <field name="total_messages" type="measure"/>
+                <field name="bot_responses" type="measure"/>
+                <field name="handoff_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <record id="view_chatbot_analytics_report_pivot" model="ir.ui.view">
+        <field name="name">chatbot.analytics.report.pivot</field>
+        <field name="model">chatbot.analytics.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Chatbot">
+                <field name="date" type="row"/>
+                <field name="total_messages" type="measure"/>
+                <field name="bot_responses" type="measure"/>
+                <field name="avg_response_time" type="measure"/>
+                <field name="satisfaction_avg" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    
+    <record id="action_chatbot_analytics_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo phân tích</field>
+        <field name="res_model">chatbot.analytics.report</field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+</odoo>

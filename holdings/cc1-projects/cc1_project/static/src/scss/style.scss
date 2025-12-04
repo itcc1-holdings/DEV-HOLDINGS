@@ -1,0 +1,105 @@
+.oe_kanban_content {
+    .o_kanban_record_top{
+        position: relative;
+
+        @for $size from 2 through length($o-colors) {
+            .level-tree.oe_kanban_color_#{$size - 1} {
+                background-color: nth($o-colors, $size);
+                color: white;
+            }
+        }
+
+        .level-tree.oe_kanban_color_0 {
+            background-color: #ececec;
+            color: black;
+        }
+
+        .level-tree{
+            position: absolute;
+            bottom: 0;
+            right: 0px;
+            background: black;
+            min-width: 20px;
+            color: white;
+            text-align: center;
+
+            span{
+                padding: 1px 5px;
+            }
+        }
+        .o_kanban_record_headings {
+            position: relative;
+            .o_kanban_record_title{
+                .text-indent{
+                    text-indent: 18px;
+                }
+            }
+            .kanban_small_priority {
+                position: absolute;
+                left: 0;
+                top: 1px;
+                font-size: 11px;
+            }
+        }
+    }
+    
+}
+
+
+.task_assige_to_me{
+    color: blue;
+}
+
+.o_native_gantt_view{
+    .item-action{
+
+        .action-plan{
+            margin-top: 3px;
+        }
+        .action-issue{
+            margin-left: 1px;
+            margin-top: 4px;
+            cursor: pointer;
+            
+            &:not(.done){
+                color: #555555;
+            }
+
+            &.done{
+                color: #179a17;
+            }
+            
+            &:hover{
+                color: #f72f3e;
+            }
+        }
+
+        .action-checklist{
+            margin-left: 1px;
+            margin-top: 4px;
+            cursor: pointer;
+            &.done .fa::before{
+                color: #ffffff;
+                font-weight: 500;
+                background: #179a17;
+                padding: 2px;
+            }
+
+            &.zero .fa::before{
+                color: #1c75bc;
+                padding: 2px;
+            }
+
+            &:not(.done):not(.zero) .fa::before{
+                color: #381e1e;
+                font-weight: 500;
+                background: #efefef;
+                padding: 2px;
+            }
+
+            &:hover{
+                color: #f72f3e;
+            }
+        }
+    }
+}

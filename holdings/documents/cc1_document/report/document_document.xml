@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <template id="report_document_document_qr_code_explorer" inherit_id="xb_document_base.report_document_document_qr_code">
+        <xpath expr="//t[@t-esc='o.name']" position="attributes">
+            <attribute name="t-esc">o._get_hash_qr_title()</attribute>
+        </xpath>
+    </template>
+
+</odoo>

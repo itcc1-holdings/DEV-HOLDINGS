@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_template_wizard_form_view_inherit" model="ir.ui.view">
+        <field name="name">project.project.template.wizard.form.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="xb_project_template.refactor_quick_view_create_project"/>
+        <field name="priority">17</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='user_id']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='supporter_ids']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='date_deadline']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='tag_ids']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='date_finished']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='date_start']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='date_end']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='wbs_code']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='name']" position="before">
+                <field name="wbs_code" string="WBS"/>
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='name']" position="after">
+                <field name="planned_hours"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree/field[@name='description']" position="after">
+                <field name="team_id"/>
+                <field invisible="1" name="project_id"/>
+                <field name="stage_id"/>
+                <field name="tag_ids"/>
+                <field name="user_id"/>
+                <field name="supporter_ids"/>
+                <field name="creator_id"/>
+                <field name="report_to_ids" widget="many2many_tags"/>
+                <field name="date_finished"/>
+                <field invisible="1" name="is_error"/>
+                <field invisible="1" name="text_error"/>
+            </xpath>
+            <xpath expr="//field[@name='task_ids']/tree" position="attributes">
+                <attribute name="decoration-danger">
+                    is_error == True</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <group name="text_error">
+                    <field class="text-danger" name="text_error" nolabel="1" readonly="1" widget="html"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='log_assignee']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='type_ids']" position="attributes">
+                <attribute name="required">type != 'manual'</attribute>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <div invisible="type != 'file'">
+                    <strong>
+                        Besides:
+                    </strong>
+                    You can import full column using the template
+                    <a href="/cc1_project/static/data/template_import_full_task.xlsx" target="_blank">
+                        this template
+                    </a>
+                    .
+                </div>
+            </xpath></field>
+    </record>
+</odoo>

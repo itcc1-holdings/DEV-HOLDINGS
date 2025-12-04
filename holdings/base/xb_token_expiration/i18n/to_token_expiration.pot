@@ -1,0 +1,199 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_token_expiration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-04-03 09:49+0000\n"
+"PO-Revision-Date: 2024-04-03 09:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: xb_token_expiration
+#: model_terms:ir.ui.view,arch_db:xb_token_expiration.res_config_settings_view_form
+msgid "<span>days</span>"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model,name:xb_token_expiration.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model,name:xb_token_expiration.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: xb_token_expiration
+#. odoo-python
+#: code:addons/xb_token_expiration/models/res_company.py:0
+#, python-format
+msgid "Default Token Life must be greater than or equal to zero"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_res_company__rotating_token_life
+#: model:ir.model.fields,field_description:xb_token_expiration.field_res_config_settings__rotating_token_life
+msgid "Default Token Lifetime"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__expiration
+msgid "Expiry Date"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model_terms:ir.ui.view,arch_db:xb_token_expiration.res_config_settings_view_form
+msgid ""
+"If a positive value is set, tokens will live for that given days. Otherwise,"
+" they will never get expired"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__model
+msgid "Model Name"
+msgstr ""
+
+#. module: xb_token_expiration
+#. odoo-python
+#: code:addons/xb_token_expiration/models/rotating_token.py:0
+#, python-format
+msgid "Modifying either Model Name or Record ID is not allowed."
+msgstr ""
+
+#. module: xb_token_expiration
+#. odoo-python
+#: code:addons/xb_token_expiration/models/rotating_token.py:0
+#, python-format
+msgid ""
+"No record found for unique ID %s of the model `%s`. It may have been "
+"deleted."
+msgstr ""
+
+#. module: xb_token_expiration
+#: model_terms:ir.ui.view,arch_db:xb_token_expiration.rotating_token_view_form
+msgid "Record"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__reference
+msgid "Reference"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.actions.act_window,name:xb_token_expiration.action_rotating_token
+#: model:ir.model,name:xb_token_expiration.model_rotating_token
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token_mixin__rotating_token_id
+msgid "Rotating Token"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model,name:xb_token_expiration.model_rotating_token_mixin
+msgid "Rotating Token Mixin"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.ui.menu,name:xb_token_expiration.menu_rotating_token
+#: model_terms:ir.ui.view,arch_db:xb_token_expiration.rotating_token_view_form
+#: model_terms:ir.ui.view,arch_db:xb_token_expiration.rotating_token_view_tree
+msgid "Rotating Tokens"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:res.groups,name:xb_token_expiration.group_rotating_token_manager
+msgid "Rotating Tokens Manager"
+msgstr ""
+
+#. module: xb_token_expiration
+#. odoo-python
+#: code:addons/xb_token_expiration/models/rotating_token.py:0
+#, python-format
+msgid "Rotating Tokens are not allowed to copy!"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.actions.server,name:xb_token_expiration.cron_rotate_tokens_ir_actions_server
+msgid "Rotating tokens"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token__name
+#: model:ir.model.fields,field_description:xb_token_expiration.field_rotating_token_mixin__access_token
+msgid "Security Token"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,help:xb_token_expiration.field_rotating_token_mixin__rotating_token_id
+msgid ""
+"Technical field to store a rotating token record for access token "
+"computation"
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,help:xb_token_expiration.field_rotating_token__expiration
+msgid "The date and time at which this token will become expired."
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:ir.model.fields,help:xb_token_expiration.field_res_company__rotating_token_life
+#: model:ir.model.fields,help:xb_token_expiration.field_res_config_settings__rotating_token_life
+msgid ""
+"The life time (in days) of a rotating token. Leave it empty or zero if you "
+"want a forever life for rotating tokens"
+msgstr ""
+
+#. module: xb_token_expiration
+#. odoo-python
+#: code:addons/xb_token_expiration/models/rotating_token.py:0
+#, python-format
+msgid "The model `%s` was not found. It may not be installed."
+msgstr ""
+
+#. module: xb_token_expiration
+#: model:res.groups,comment:xb_token_expiration.group_rotating_token_manager
+msgid ""
+"The user will have full access rights to rotating\n"
+"\t\t\t\ttoken application.\n"
+"\t\t\t"
+msgstr ""

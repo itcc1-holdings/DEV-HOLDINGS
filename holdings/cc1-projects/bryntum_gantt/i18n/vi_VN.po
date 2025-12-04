@@ -1,0 +1,534 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bryntum_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20241017\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-11 06:37+0000\n"
+"PO-Revision-Date: 2024-11-11 06:38\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+"X-Generator: Odoo Auto Translate Core\n"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/remaining_days/remaining_days_field.js:0
+#, python-format
+msgid "In %s days"
+msgstr "Còn %s ngày"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/remaining_days/remaining_days_field.js:0
+#, python-format
+msgid "%s days ago"
+msgstr "Trễ %s ngày"
+
+#. module: bryntum_gantt
+#: model_terms:ir.ui.view,arch_db:bryntum_gantt.project_task_view_form
+msgid ""
+"<i aria-label=\"Arrow icon\" class=\"fa fa-long-arrow-right mx-2 oe_edit_only\" title=\"Arrow\"/>\n"
+"                                    <i aria-label=\"Arrow icon\" class=\"fa fa-long-arrow-right mx-2 oe_read_only\" invisible=\"planned_date_begin == False and planned_date_end == False\" title=\"Arrow\"/>"
+msgstr ""
+"<i aria-label=\"Biểu tượng mũi tên\" class=\"fa fa-long-arrow-right mx-2 oe_edit_only\" title=\"Mũi tên\"/>\n"
+"<i aria-label=\"Biểu tượng mũi tên\" class=\"fa fa-long-arrow-right mx-2 oe_read_only\" invisible=\"planned_date_begin == False và planned_date_end == False\" title=\"Mũi tên\"/>"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_ir_actions_act_window_view
+msgid "Action Window View"
+msgstr "Chế độ xem cửa sổ tác vụ"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__dep_active
+msgid "Active"
+msgstr "Hiệu lực"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__assigned_ids
+msgid "Assigned resources"
+msgstr "Nhân sự được giao"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__assigned_resources
+msgid "Assignments"
+msgstr "Nhiệm vụ được giao"
+
+#. module: bryntum_gantt
+#: model_terms:ir.ui.view,arch_db:bryntum_gantt.view_edit_project_inherit_form
+msgid "Auto schedule tasks"
+msgstr "Tự động lên lịch tác vụ"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_project__bryntum_auto_scheduling
+#: model:ir.model.fields,field_description:bryntum_gantt.field_res_config_settings__bryntum_auto_scheduling
+msgid "Auto scheduling"
+msgstr "Tự động lên lịch"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__baselines
+msgid "Baselines"
+msgstr "Đường cơ sở"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__ir_actions_act_window_view__view_mode__bryntumgantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__ir_ui_view__type__bryntumgantt
+msgid "Bryntum Gantt"
+msgstr "Bryntum Gantt"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_res_config_settings__bryntum_calendar_config
+msgid "Calendar configuration object"
+msgstr "Đối tượng cấu hình lịch"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__miscellaneous__completed
+msgid "Completed"
+msgstr "Hoàn thành"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__constraint_date
+msgid "Constraint Date"
+msgstr "Ngày ràng buộc"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__constraint_type
+msgid "Constraint Type"
+msgstr "Loại ràng buộc"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__create_uid
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__create_uid
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__create_uid
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__create_date
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__create_date
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__create_date
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__create_date
+msgid "Created on"
+msgstr "Được tạo ra vào"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__kpi_type__deadline
+msgid "Deadline"
+msgstr "Thời hạn"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_res_config_settings__bryntum_default_calendar
+msgid "Default calendar"
+msgstr "Lịch mặc định"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__display_name
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__display_name
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__display_name
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__percent_done
+msgid "Done %"
+msgstr "Xong %"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__duration
+msgid "Duration (days)"
+msgstr "Thời gian (ngày)"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__duration_unit
+msgid "Duration Unit"
+msgstr "Đơn vị thời gian"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__miscellaneous__early
+msgid "Early"
+msgstr "Sớm"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__effort
+msgid "Effort (hours)"
+msgstr "Nỗ lực (giờ)"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__effort_driven
+msgid "Effort Driven"
+msgstr "Nỗ lực thúc đẩy"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__planned_date_end
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__planned_date_end
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__planned_date_end
+msgid "End date"
+msgstr "Ngày kết thúc"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__constraint_type__finishnoearlierthan
+msgid "Finish no earlier than"
+msgstr "Kết thúc không sớm hơn"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__constraint_type__finishnolaterthan
+msgid "Finish no later than"
+msgstr "Hoàn thành chậm nhất là"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__scheduling_mode__fixedduration
+msgid "Fixed Duration"
+msgstr "Thời gian cố định"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__scheduling_mode__fixedeffort
+msgid "Fixed Effort"
+msgstr "Nỗ lực cố định"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__scheduling_mode__fixedunits
+msgid "Fixed Units"
+msgstr "Đơn vị cố định"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__from_id
+msgid "From"
+msgstr "Từ"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__gantt_calendar_flex
+msgid "Gantt Calendar Ids"
+msgstr "Id lịch Gantt"
+
+#. module: bryntum_gantt
+#: model:ir.actions.act_window,name:bryntum_gantt.open_gantt_pro
+#: model:ir.ui.menu,name:bryntum_gantt.menu_bryntum_gantt_pro
+msgid "Gantt View Pro"
+msgstr "Tiến độ dự án"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_res_config_settings__bryntum_gantt_config
+msgid "Gantt configuration object"
+msgstr "Đối tượng cấu hình Gantt"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__id
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__id
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__id
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__id
+msgid "ID"
+msgstr "NHẬN DẠNG"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__miscellaneous__inprogress
+msgid "In Progress"
+msgstr "Đang tiến hành"
+
+#. module: bryntum_gantt
+#: model:res.groups,name:bryntum_gantt.make_invisible
+msgid "Invisible"
+msgstr "Vô hình"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__is_nearly_dateline
+msgid "Is Nearly Dateline"
+msgstr "Gần như là Dateline"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__is_over_dateline
+msgid "Is Over Dateline"
+msgstr "Đã qua ngày"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__is_project
+msgid "Is Project"
+msgstr "Là Dự án"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__kpi_description
+msgid "KPI Description"
+msgstr "Mô tả KPI"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__kpi_type
+msgid "KPI Type"
+msgstr "Loại KPI"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__lag
+msgid "Lag"
+msgstr "Độ trễ"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__lag_unit
+msgid "Lag Unit"
+msgstr "Đơn vị trễ"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__write_uid
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__write_uid
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__write_uid
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__write_date
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__write_date
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__write_date
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__miscellaneous__late
+msgid "Late"
+msgstr "Muộn"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__linked_ids
+msgid "Linked"
+msgstr "Liên kết"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__manually_scheduled
+msgid "Manually Scheduled"
+msgstr "Lên lịch thủ công"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__miscellaneous
+msgid "Miscellaneous"
+msgstr "Lặt Vặt"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__constraint_type__mustfinishon
+msgid "Must finish on"
+msgstr "Phải hoàn thành vào"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__constraint_type__muststarton
+msgid "Must start on"
+msgstr "Phải bắt đầu vào"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__name
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__scheduling_mode__normal
+msgid "Normal"
+msgstr "Bình thường"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__miscellaneous__notstartedyet
+msgid "Not Started Yet"
+msgstr "Chưa bắt đầu"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__miscellaneous__ontime
+msgid "On Time"
+msgstr "Đúng giờ"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__kpi_type__other
+msgid "Other"
+msgstr "Khác"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__owner
+msgid "Owner"
+msgstr "Người sở hữu"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__parent_index
+msgid "Parent Index"
+msgstr "Mục lục phụ huynh"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__participant
+msgid "Participant"
+msgstr "Người tham gia"
+
+#. module: bryntum_gantt
+#: model_terms:ir.ui.view,arch_db:bryntum_gantt.project_task_view_form
+msgid "Planned Date"
+msgstr "Ngày dự định"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__planned_date_begin_formatted
+msgid "Planned Date Begin Formatted"
+msgstr "Ngày dự kiến ​​bắt đầu định dạng"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_project_project
+msgid "Project"
+msgstr "Dự án"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__project_closed
+msgid "Project Closed"
+msgstr "Dự án đã đóng"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_project__project_start_date
+msgid "Project Start Date"
+msgstr "Ngày bắt đầu dự án"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_project_task_linked
+msgid "Project Task Linked"
+msgstr "Nhiệm vụ dự án liên kết"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_project_task_segment
+msgid "Project Task Segment"
+msgstr "Phân đoạn nhiệm vụ dự án"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_project_task_assignment
+#: model:ir.model,name:bryntum_gantt.model_project_task_baseline
+msgid "Project Task User Assignment"
+msgstr "Phân công người dùng nhiệm vụ dự án"
+
+#. module: bryntum_gantt
+#: model_terms:ir.ui.view,arch_db:bryntum_gantt.view_edit_project_inherit_form
+msgid "Project start:"
+msgstr "Bắt đầu dự án:"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__kpi_type__quantity
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_res_config_settings__bryntum_readonly_projects
+msgid "Readonly projects"
+msgstr "Dự án chỉ đọc"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__resource_base
+msgid "Resource"
+msgstr "Tài nguyên"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__result_description
+msgid "Result Description"
+msgstr "Mô tả kết quả"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__bryntum_rollup
+msgid "Rollup"
+msgstr "Cuộn lên"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_res_config_settings__bryntum_save_wbs
+msgid "Save WBS values"
+msgstr "Lưu giá trị WBS"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__scheduling_mode
+msgid "Scheduling Mode"
+msgstr "Chế độ lập lịch"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__segments
+msgid "Segments"
+msgstr "Phân đoạn"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__planned_date_begin
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__planned_date_begin
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__planned_date_begin
+msgid "Start date"
+msgstr "Ngày bắt đầu"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__constraint_type__startnoearlierthan
+msgid "Start no earlier than"
+msgstr "Bắt đầu không sớm hơn"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields.selection,name:bryntum_gantt.selection__project_task__constraint_type__startnolaterthan
+msgid "Start no later than"
+msgstr "Bắt đầu chậm nhất là"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_project_task
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__task
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_baseline__task
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_segment__task
+msgid "Task"
+msgstr "Nhiệm vụ"
+
+#. module: bryntum_gantt
+#: model:ir.model.constraint,message:bryntum_gantt.constraint_project_task_date_finished_check
+msgid "The planned start date must be prior to the completed date."
+msgstr "Ngày bắt đầu dự kiến ​​phải trước ngày hoàn thành."
+
+#. module: bryntum_gantt
+#: model:ir.model.constraint,message:bryntum_gantt.constraint_project_task_planned_dates_check
+msgid "The planned start date must be prior to the planned end date."
+msgstr "Ngày bắt đầu dự kiến ​​phải trước ngày kết thúc dự kiến."
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__to_id
+msgid "To"
+msgstr "ĐẾN"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_linked__type
+msgid "Type"
+msgstr "Kiểu"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__units
+msgid "Units"
+msgstr "Đơn vị"
+
+#. module: bryntum_gantt
+#: model_terms:ir.ui.view,arch_db:bryntum_gantt.view_edit_project_inherit_form
+msgid "Use user table as resource base"
+msgstr "Sử dụng bảng người dùng làm cơ sở tài nguyên"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task_assignment__resource
+msgid "User"
+msgstr "Người sử dụng"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_project__bryntum_user_assignment
+#: model:ir.model.fields,field_description:bryntum_gantt.field_res_config_settings__bryntum_user_assignment
+msgid "User assignment"
+msgstr "Phân công người dùng"
+
+#. module: bryntum_gantt
+#: model:ir.model,name:bryntum_gantt.model_ir_ui_view
+msgid "View"
+msgstr "Chế độ xem"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_ir_actions_act_window_view__view_mode
+#: model:ir.model.fields,field_description:bryntum_gantt.field_ir_ui_view__type
+#: model:ir.model.fields,field_description:bryntum_gantt.field_website_controller_page__type
+#: model:ir.model.fields,field_description:bryntum_gantt.field_website_page__type
+msgid "View Type"
+msgstr "Dạng hiển thị"
+
+#. module: bryntum_gantt
+#: model:ir.model.fields,field_description:bryntum_gantt.field_project_task__wbs_value
+msgid "WBS Value"
+msgstr "Giá trị WBS"

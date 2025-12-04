@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+project.access_project_project_manager,project.project,project.model_project_project,project.group_project_manager,1,0,0,0
+access_project_project_administrator,project.project.administrator,project.model_project_project,cc1_project.group_project_administrator,1,1,1,1
+
+project.access_project_task,project.task,model_project_task,project.group_project_user,1,1,0,0
+access_project_task_manager,project.task,model_project_task,project.group_project_manager,1,1,1,1
+access_supervisor_project_task,supervisor.project.task,project.model_project_task,cc1_project.group_project_supervisor,1,1,1,0
+access_administrator_project_task,administrator.project.task,project.model_project_task,cc1_project.group_project_administrator,1,1,1,1
+
+access_project_update_project_supervisor,access_project_update_project_supervisor,model_project_update,cc1_project.group_project_supervisor,1,1,1,0
+access_project_member,access_project_member,base.model_res_users,cc1_project.group_allow_edit_project_member,1,1,1,1

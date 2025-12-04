@@ -1,0 +1,29 @@
+<odoo>
+    <data noupdate="1">
+        <record id="mt_task_update" model="mail.message.subtype">
+            <field name="name">Task Updated</field>
+            <field name="res_model">project.task</field>
+            <field name="default" eval="False"/>
+            <field name="hidden" eval="True"/>
+            <field name="description">Task Updated</field>
+        </record>
+    
+        <record id="mt_project_task_update" model="mail.message.subtype">
+            <field name="name">Task Updated</field>
+            <field name="sequence">16</field>
+            <field name="res_model">project.project</field>
+            <field name="default" eval="False"/>
+            <field name="parent_id" eval="ref('mt_task_update')"/>
+            <field name="relation_field">project_id</field>
+        </record>
+
+        <record id="other_project" model="project.project">
+            <field name="date_start" eval="time.strftime('%Y-%m-01 10:00:00')"/>
+            <field name="name">Other Project</field>
+            <field name="color">11</field>
+            <field name="privacy_visibility">followers</field>
+            <field name="project_type">other_task</field>
+        </record>
+
+    </data>
+</odoo>

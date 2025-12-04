@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View microsoft.planner.group View Tree -->
+    <record id="view_microsoft_planner_group_tree" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.group.tree</field>
+        <field name="model">microsoft.planner.group</field>
+        <field name="arch" type="xml">
+            <tree string="Microsoft 365 Groups">
+                <field name="display_name"/>
+                <field name="mail"/>
+                <field name="group_type" widget="badge"/>
+                <field name="visibility" widget="badge"/>
+                <field name="member_count"/>
+                <field name="total_plans"/>
+                <field name="sync_status" widget="badge"/>
+                <field name="last_sync"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.group form -->
+    <record id="view_microsoft_planner_group_form" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.group.form</field>
+        <field name="model">microsoft.planner.group</field>
+        <field name="arch" type="xml">
+            <form string="Microsoft 365 Group">
+                <header>
+                    <button name="action_sync_group" string="Sync Group" type="object"
+                        class="oe_highlight" />
+                    <!-- <button name="action_sync_group_plans" string="Sync Group Plans" type="object" /> -->
+                    <button name="action_get_group_members" string="Get Members" type="object" />
+                    <button name="action_get_group_owners" string="Get Owners" type="object" />
+                    <field name="sync_status" widget="statusbar" statusbar_visible="not_synced,synced,error" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_plans" type="object" class="oe_stat_button"
+                            icon="fa-tasks">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="total_plans" widget="statinfo" string="Plans" />
+                                </span>
+                                <span class="o_stat_text">Total Plans</span>
+                            </div>
+                        </button>
+                        <button name="action_get_group_members" type="object" class="oe_stat_button"
+                            icon="fa-users">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="member_count" widget="statinfo" string="Members" />
+                                </span>
+                                <span class="o_stat_text">Group Members</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" placeholder="Group Name..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Group Information">
+                            <field name="description" widget="text"/>
+                            <field name="mail" readonly="1"/>
+                            <field name="mail_nickname" readonly="1"/>
+                        </group>
+                        <group string="Group Settings">
+                            <field name="group_type" readonly="1"/>
+                            <field name="visibility" readonly="1"/>
+                            <field name="owner_name" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Microsoft Details">
+                            <field name="group_id" readonly="1"/>
+                            <field name="owner_id" invisible="1"/>
+                            <field name="created_date" readonly="1"/>
+                        </group>
+                        <group string="Sync Information">
+                            <field name="last_modified_date" readonly="1"/>
+                            <field name="last_sync" readonly="1"/>
+                            <field name="etag" readonly="1"/>
+                            <field name="sync_error" readonly="1" nolabel="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" widget="html" nolabel="1"/>
+                        </page>
+                        <page string="Plans">
+                            <field name="id" invisible="1"/>
+                            <tree editable="false">
+                                <field name="total_plans"/>
+                                <button name="action_view_plans" type="object" string="View Plans" class="btn-primary"/>
+                            </tree>
+                        </page>
+                        <page string="Sync Logs">
+                            <field name="id" invisible="1"/>
+                            <tree editable="false">
+                                <field name="last_sync"/>
+                                <field name="sync_status" widget="badge"/>
+                                <field name="sync_error"/>
+                            </tree>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.group search -->
+    <record id="view_microsoft_planner_group_search" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.group.search</field>
+        <field name="model">microsoft.planner.group</field>
+        <field name="arch" type="xml">
+            <search string="Search Microsoft 365 Groups">
+                <field name="display_name"/>
+                <field name="description"/>
+                <field name="mail"/>
+                <field name="mail_nickname"/>
+                
+                <filter string="Microsoft 365" name="unified" domain="[('group_type', '=', 'unified')]" />
+                <filter string="Security" name="security" domain="[('group_type', '=', 'security')]" />
+                <filter string="Distribution" name="distribution" domain="[('group_type', '=', 'distribution')]" />
+                <filter string="Public" name="public" domain="[('visibility', '=', 'public')]" />
+                <filter string="Private" name="private" domain="[('visibility', '=', 'private')]" />
+                <filter string="Synced" name="synced" domain="[('sync_status', '=', 'synced')]" />
+                <filter string="Error" name="error" domain="[('sync_status', '=', 'error')]" />
+                <filter string="Has Plans" name="has_plans" domain="[('total_plans', '>', 0)]" />
+                <filter string="No Plans" name="no_plans" domain="[('total_plans', '=', 0)]" />
+                
+                <group expand="0" string="Group By">
+                    <filter string="Group Type" name="group_type"
+                        context="{'group_by': 'group_type'}" />
+                    <filter string="Visibility" name="visibility"
+                        context="{'group_by': 'visibility'}" />
+                    <filter string="Sync Status" name="sync_status"
+                        context="{'group_by': 'sync_status'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action microsoft.planner.group -->
+    <record id="action_microsoft_planner_group" model="ir.actions.act_window">
+        <field name="name">Microsoft 365 Groups</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">microsoft.planner.group</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_synced': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Microsoft 365 Groups found!
+            </p>
+            <p>
+                Groups are synced from Microsoft 365 when you enable group synchronization.
+                Use the sync functions to discover and sync groups with Planner plans.
+            </p>
+        </field>
+    </record>
+
+</odoo>

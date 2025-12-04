@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Cron job to sync all user configurations with Planner enabled -->
+        <record id="ir_cron_sync_planner_users" model="ir.cron">
+            <field name="name">Sync Planner Users</field>
+            <field name="model_id" ref="microsoft_office_base.model_microsoft_user_config"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_sync_planner_tasks()</field>
+            <field name="interval_number">30</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

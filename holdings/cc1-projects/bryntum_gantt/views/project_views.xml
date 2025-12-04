@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="bryntum_gantt__view_form" model="ir.ui.view">
+            <field name="name">bryntum_gantt_view_form</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <BryntumGantt/>
+            </field>
+        </record>
+        <record id="open_gantt_pro" model="ir.actions.act_window">
+            <field name="name">Gantt View Pro</field>
+            <field name="res_model">project.task</field>
+            <field name="view_mode">BryntumGantt</field>
+        </record>
+        <menuitem action="open_gantt_pro" groups="project.group_project_user,project.group_project_manager,base.group_user" id="menu_bryntum_gantt_pro" name="Gantt View Pro" parent="project.menu_main_pm" sequence="3"/>
+        <record id="project.act_project_project_2_project_task_all" model="ir.actions.act_window">
+            <field name="view_mode">kanban,tree,form,calendar,pivot,graph,activity,BryntumGantt</field>
+        </record>
+        <record id="project.action_view_task" model="ir.actions.act_window">
+            <field name="view_mode">kanban,tree,form,calendar,pivot,graph,BryntumGantt,activity</field>
+        </record>
+        <record id="project_task_view_form" model="ir.ui.view">
+            <field name="name">project_task_view_form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/group" position="after">
+                    <group name="bryntum">
+                        <group>
+                            <label for="planned_date_begin" invisible="planned_date_begin == False and planned_date_end == False" string="Planned Date"/>
+                            <div class="w-100" invisible="planned_date_begin == False and planned_date_end == False">
+                                <div class="o_row">
+                                    <field name="planned_date_begin" options="{'related_end_date': 'planned_date_end'}" widget="daterange"/>
+                                    <i aria-label="Arrow icon" class="fa fa-long-arrow-right mx-2 oe_edit_only" title="Arrow"/>
+                                    <i aria-label="Arrow icon" class="fa fa-long-arrow-right mx-2 oe_read_only" invisible="planned_date_begin == False and planned_date_end == False" title="Arrow"/>
+                                    <field name="planned_date_end" options="{'related_start_date': 'planned_date_begin'}" widget="daterange"/>
+                                </div>
+                            </div>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+        <record id="project_task_view_tree" model="ir.ui.view">
+            <field name="name">project_task_view_tree</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_tree2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_id']" position="before">
+                    <field name="percent_done"/>
+                    <field name="assigned_ids" widget="many2many_tags"/>
+                </xpath></field>
+        </record>
+        <record id="view_edit_project_inherit_form" model="ir.ui.view">
+            <field name="name">project.project.view.inherit</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <!--                <xpath expr="//field[@name='tag_ids']" position="after">-->
+                <!--                    <field name="type_ids" widget="many2many_tags"/>-->
+                <!--                </xpath>-->
+                <xpath expr="//div[hasclass('oe_title')]" position="after">
+                    <div name="project_start_date">
+                        <div>
+                            <label class="oe_inline" for="project_start_date" string="Project start:"/>
+                            <field class="oe_inline oe_input_align" name="project_start_date"/>
+                        </div>
+                    </div>
+                </xpath>
+                <xpath expr="//page[@name='settings']" position="inside">
+                    <div class="row mt16 o_settings_container" id="gantt_view_pro_management">
+                        <div class="col-12 col-lg-6 o_setting_box" id="use_collaborative_pad">
+                            <div class="o_setting_left_pane">
+                                <field name="bryntum_auto_scheduling"/>
+                            </div>
+                            <div class="o_setting_right_pane" name="pad_project_right_pane">
+                                <label for="bryntum_auto_scheduling"/>
+                                <div class="text-muted">
+                                    Auto schedule tasks
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="use_collaborative_pad">
+                            <div class="o_setting_left_pane">
+                                <field name="bryntum_user_assignment"/>
+                            </div>
+                            <div class="o_setting_right_pane" name="pad_project_right_pane">
+                                <label for="bryntum_user_assignment"/>
+                                <div class="text-muted">
+                                    Use user table as resource base
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath></field>
+        </record>
+        <record id="make_invisible" model="res.groups">
+            <field name="name">Invisible</field>
+        </record>
+        <!-- <record id="project.menu_projects" model="ir.ui.menu">
+            <field name="name">Record to hide menu"</field>
+            <field eval="[(6,0,[ref('make_invisible')])]" name="groups_id"/>
+        </record> -->
+        <!-- <record id="project.menu_project_management" model="ir.ui.menu">
+            <field name="name">Record to hide menu"</field>
+            <field eval="[(6,0,[ref('make_invisible')])]" name="groups_id"/>
+        </record> -->
+    </data>
+</odoo>

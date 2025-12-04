@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Mail Message Form View - Inherit -->
+        <record id="view_mail_message_form_microsoft" model="ir.ui.view">
+            <field name="name">mail.message.form.microsoft</field>
+            <field name="model">mail.message</field>
+            <field name="inherit_id" ref="mail.mail_message_view_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Microsoft Email" name="microsoft_email">
+                        <group>
+                            <group>
+                                <field name="microsoft_message_id" readonly="1" />
+                                <field name="microsoft_sync_status" />
+                            </group>
+                            <group>
+                                <field name="microsoft_last_sync" readonly="1" />
+                            </group>
+                        </group>
+                        <group string="Microsoft Email Information"
+                            invisible="not microsoft_message_id">
+                            <group>
+                                <field name="microsoft_from_email" readonly="1" />
+                                <field name="microsoft_from_name" readonly="1" />
+                                <field name="microsoft_importance" />
+                            </group>
+                            <group>
+                                <field name="microsoft_is_read" />
+                            </group>
+                        </group>
+                        <group string="Recipients" invisible="not microsoft_message_id">
+                            <field name="microsoft_to_emails" readonly="1" />
+                            <field name="microsoft_cc_emails" readonly="1" />
+                            <field name="microsoft_bcc_emails" readonly="1" />
+                        </group>
+                        <field name="microsoft_sync_error" readonly="1"
+                            invisible="not microsoft_sync_error" />
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Mail Message Tree View - Inherit -->
+        <record id="view_mail_message_tree_microsoft" model="ir.ui.view">
+            <field name="name">mail.message.tree.microsoft</field>
+            <field name="model">mail.message</field>
+            <field name="inherit_id" ref="mail.view_message_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='subject']" position="after">
+                    <field name="microsoft_message_id" optional="show" />
+                    <field name="microsoft_sync_status" optional="show" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Mail Message Search View - Inherit -->
+        <record id="view_mail_message_search_microsoft" model="ir.ui.view">
+            <field name="name">mail.message.search.microsoft</field>
+            <field name="model">mail.message</field>
+            <field name="inherit_id" ref="mail.view_message_search" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='subject']" position="after">
+                    <field name="microsoft_message_id" />
+                </xpath>
+                <xpath expr="//filter[@name='filter_has_mentions']" position="after">
+                    <filter string="Microsoft Synced" name="microsoft_synced"
+                        domain="[('microsoft_sync_status', '=', 'synced')]" />
+                    <filter string="Microsoft Not Synced" name="microsoft_not_synced"
+                        domain="[('microsoft_sync_status', '=', 'not_synced')]" />
+                    <filter string="Microsoft Sync Error" name="microsoft_sync_error"
+                        domain="[('microsoft_sync_status', '=', 'sync_error')]" />
+                    <separator name="separator_microsoft" />
+                    <filter string="Microsoft Sync Status" name="microsoft_sync_status">
+                        <filter string="Not Synced" name="not_synced"
+                            domain="[('microsoft_sync_status', '=', 'not_synced')]" />
+                        <filter string="Synced" name="synced"
+                            domain="[('microsoft_sync_status', '=', 'synced')]" />
+                        <filter string="Sync Error" name="sync_error"
+                            domain="[('microsoft_sync_status', '=', 'sync_error')]" />
+                    </filter>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Menu Item for Emails -->
+        <menuitem id="menu_emails_microsoft"
+            name="Emails"
+            parent="microsoft_office_base.menu_microsoft_office_base_root"
+            action="mail.action_view_mail_message"
+            sequence="60" />
+    </data>
+</odoo>

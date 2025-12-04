@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="issue_next_stage_view_form_inherit_issue_move_with_reason" model="ir.ui.view">
+        <field name="name">issue.next.stage.view.form.inherit</field>
+        <field name="model">issue.next.stage</field>
+        <field name="inherit_id" ref="xb_project_issue_next_stage.issue_assign_to_next_stage_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="before">
+                <field invisible="1" name="is_refuse"/>
+            </xpath>
+            <xpath expr="//field[@name='date_finished']" position="after">
+                <field invisible="is_refuse == False" name="reason" widget="text"/>
+            </xpath>
+            <xpath expr="//field[@name='date_finished']" position="attributes">
+                <attribute name="invisible">is_refuse == True or new_stage_state != 'done'</attribute>
+                <attribute name="required">new_stage_state == 'done'</attribute>
+            </xpath>
+            <xpath expr="//center" position="attributes">
+                <attribute name="invisible">is_refuse == True or new_stage_state != 'done'</attribute>
+            </xpath></field>
+    </record>
+</odoo>

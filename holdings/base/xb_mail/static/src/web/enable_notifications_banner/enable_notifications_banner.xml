@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+<t t-name="xb_mail.EnableNotificationsBanner">
+    <div class="o-mail-EnableNotificationsBanner alert alert-warning text-center mb-0 position-relative" role="alert" t-if="show and state.canOpen">
+       <p class="mb-0 text-break"><i class="fa fa-exclamation-triangle"></i> The app requires your permission to enable notifications. <a href="#" t-on-click="enableNotifications">Enable notifications</a></p>
+    </div>
+</t>
+
+</templates>

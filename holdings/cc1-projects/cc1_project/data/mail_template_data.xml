@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="mau_mail_thong_bao_nhien_vu" model="mail.template">
+            <field name="name">Tác vụ: Thông báo nhiệm vụ</field>
+            <field name="model_id" ref="cc1_project.model_project_task"/>
+            <field name="subject">[TB] Nhiệm vụ: {{ object.name }}</field>
+            <field name="partner_to">{{ ','.join(filter(None, str(object.sudo().message_partner_ids.filtered('active')))) }}</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html"><![CDATA[<table width="100%" style="border-collapse: collapse; font-size: 13px;">
+    <tr>
+        <td style="padding: 10px 8px; font-weight: bold; color: #fff; font-size: 22px; background-color: #0D4C22; border-bottom: 12px solid #2AB050;">
+            Nhiệm vụ
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 10px 5px;">
+            <span style="font-weight: bold; font-size: 16px; color: blue;" t-out="object.name">N/A</span>
+            <br/>
+            <span style="color: red;">
+                Ngày hết hạn: <t t-out="format_datetime(object.date_deadline)">N/A</t>
+            </span>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 5px;">
+            <table width="100%" cellpadding="8">
+                <tr>
+                    <td style="background-color: #ddd; font-weight: bold; font-size: 14px;">Thông tin đến</td>
+                </tr>
+                <tr t-if="object.creator_id" style="background-color: #f2f2f2; border-bottom: 1px solid #ddd;">
+                    <td>
+                        <t t-out="object.creator_id.name">N/A</t>
+                        <span style="font-style: italic; color: gray;">(Người giao nhiệm vụ)</span>
+                    </td>
+                </tr>
+                <tr t-if="object.user_ids" style="background-color: #f2f2f2; border-bottom: 1px solid #ddd;">
+                    <td>
+                        <t t-foreach="object.user_ids" t-as="user" t-key="user.id">
+                            <t t-out="user.name">N/A</t>
+                            <span style="font-style: italic; color: gray;">(Người thực hiện)</span>
+                            <br t-if="not user_last"/>
+                        </t>
+                    </td>
+                </tr>
+                <tr t-if="object.report_to_ids" style="background-color: #f2f2f2; border-bottom: 1px solid #ddd;">
+                    <td>
+                        <t t-foreach="object.report_to_ids" t-as="report" t-key="report.id">
+                            <t t-out="report.name">N/A</t>
+                            <span style="font-style: italic; color: gray;">(Người nhận thông tin)</span>
+                            <br t-if="not report_last"/>
+                        </t>
+                    </td>
+                </tr>
+                <tr t-if="object.supporter_ids" style="background-color: #f2f2f2; border-bottom: 1px solid #ddd;">
+                    <td>
+                        <t t-foreach="object.supporter_ids" t-as="supporter" t-key="supporter.id">
+                            <t t-out="supporter.name">N/A</t>
+                            <span style="font-style: italic; color: gray;">(Người hỗ trợ)</span>
+                            <br t-if=" not supporter_last"/>
+                        </t>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 5px;">
+            <table width="100%" cellpadding="8">
+                <tr>
+                    <td style="background-color: #ddd; font-weight: bold; font-size: 14px;">Mô tả</td>
+                </tr>
+                <tr style="background-color: #f2f2f2;">
+                    <td>
+                        <t t-esc="object.description"></t>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 10px 5px;">
+            Để xem chi tiết anh/chị vui lòng truy cập vào từng nội dung trong email hoặc vào 
+            <a t-att-href="'/web#view_type=form&amp;model=project.task&amp;id=%s' % (object.id)" target="_blank" style="color: blue; text-decoration: underline;">xem nhiệm vụ</a>.
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 16px 5px;">Xin cảm ơn</td>
+    </tr>
+
+    <t t-set="Company" t-value="object.company_id or env.company"></t>
+    <tr t-if="Company">
+        <td style="border-top: 1px solid #ddd; padding-top: 10px;">
+            <b style="color: #0D4C22" t-out="Company.name">N/A</b>
+            <br/>
+            <span>ĐC: <t t-out="Company.street">N/A</t></span>
+            <br/>
+            <span>ĐT: <t t-out="Company.phone">N/A</t></span>
+            <t t-set="CompanyContact" t-value="Company.partner_id.sudo()"/>
+            <br t-if="CompanyContact.fax"/>
+            <span t-if="CompanyContact.fax">Fax: <t t-out="CompanyContact.fax">N/A</t></span>
+        </td>
+    </tr>
+</table>]]></field>
+        </record>
+    </data>
+</odoo>

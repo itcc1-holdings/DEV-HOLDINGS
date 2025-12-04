@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    
+    <record id="document_user_access_request_view_form" model="ir.ui.view">
+        <field name="name">document.user.access.request.view.form</field>
+        <field name="model">document.user.access.request</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <button string="Submit" invisible="state != 'draft'" name="action_submit" type="object" class="oe_highlight"/>
+                    <button string="Approve" invisible="True" name="action_approve" type="object" class="oe_highlight"/>
+                    <button string="Reject" invisible="True" name="action_reject" type="object" class="oe_highlight"/>
+                    <button string="Generate Lend" invisible="not can_adjust_access or not need_transfer or state != 'approved'" name="action_make_new_request_transfer" type="object" class="oe_highlight"/>
+                    <button string="Generate Access" invisible="not can_adjust_access or not need_access or state != 'approved'" name="action_make_new_request_access" type="object" class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                    <field name="can_adjust_access" invisible="1" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_request_transfers" invisible="not need_transfer" type="object" class="oe_stat_button" icon="fa-retweet">
+                            <field name="document_transfer_count" string="Lends" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_request_users_access" invisible="not need_access" type="object" class="oe_stat_button" icon="fa-lock">
+                            <field name="document_user_access_count" string="Users Access" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group name="title">
+                        <field name="code" readonly="1"/>
+                    </group>
+                    <group name="info">
+                        <group name="left" >
+                            <field name="user_id" required="1" widget="many2one_avatar_user" readonly="state != 'draft'" options="{'no_open': True, 'no_create': True}" />
+                            <field name="people_in_charge_ids" widget="many2many_avatar_user" readonly="state != 'draft'" options="{'no_open': True, 'no_create': True}" />
+                        </group>
+                        <group name="right" >
+                            <field name="request_date" readonly="state != 'draft'" />
+                            <field name="need_transfer" string="Request borrow document?" readonly="state != 'draft'" />
+                            <field name="need_access" string="Request access to document?" readonly="state != 'draft'" />
+                            <field name="share_option" invisible="not need_access" widget="radio" readonly="state != 'draft'" />
+                        </group>
+                    </group>
+                    <group name="documents" string="Documents">
+                        <field name="document_request_domain" invisible="1" />
+                        <field name="document_ids" widget="document_many2many_kanban" domain="document_request_domain" readonly="state != 'draft'" mode='kanban' nolabel="1" colspan="2" >
+                            <tree create="0">
+                                <field name="name" />
+                                <field name="owner_id" />
+                                <field name="location_id" />
+                                <field name="holder_id" />
+                            </tree>
+                        </field>
+                    </group>
+
+                    <group name="description" string="Description">
+                        <field name="description" nolabel="1" colspan="2" />
+                    </group>
+
+                    <group invisible="not extra_document_ids" name="extra_document_ids" string="Extra Documents">
+                        <field name="extra_document_ids" invisible="1" />
+                        <field name="extra_document_ids" widget="document_many2many_kanban" readonly="1" mode='kanban' nolabel="1" colspan="2" >
+                            <tree create="0">
+                                <field name="name" />
+                                <field name="owner_id" />
+                                <field name="location_id" />
+                                <field name="holder_id" />
+                            </tree>
+                        </field>
+                    </group>
+
+                    
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="message_ids" />
+                    <field name="activity_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_user_access_request_view_search" model="ir.ui.view">
+        <field name="name">document.user.access.request.view.search</field>
+        <field name="model">document.user.access.request</field>
+        <field name="arch" type="xml">
+            <search string="">
+                <field name="code" />
+                <field name="user_id" />
+                <filter name="filter_my_request" string="My request" domain="[('user_id', '=', uid)]" />
+                <filter name="filter_my_related_request" string="My related request" domain="['|', ('user_id', '=', uid), ('people_in_charge_ids', 'in', [uid])]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="document_user_access_request_view_tree" model="ir.ui.view">
+        <field name="name">document.user.access.request.view.tree</field>
+        <field name="model">document.user.access.request</field>
+        <field name="arch" type="xml">
+            <tree string="" default_order="request_date desc">
+                <field name="code" />
+                <field name="user_id" widget="many2one_avatar_user" />
+                <field name="request_date" />
+                <field name="state" widget="bagde" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="document_user_access_request_action_view" model="ir.actions.act_window">
+        <field name="name">Document Request</field>
+        <field name="res_model">document.user.access.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'default_need_transfer': True, 'search_default_filter_my_request': 1}</field>
+    </record>
+
+    <record id="document_user_access_request_action_view_approved" model="ir.actions.act_window">
+        <field name="name">Request Approved</field>
+        <field name="res_model">document.user.access.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="context">{'default_need_transfer': True, 'create': False, 'search_default_filter_my_related_request': 1}</field>
+    </record>
+
+    <record id="document_user_access_request_action_request" model="ir.actions.act_window">
+        <field name="name">Document Request</field>
+        <field name="res_model">document.user.access.request</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="xb_document_storage.menu_document_transfer_request" model="ir.ui.menu">
+        <field name="active" eval="False"></field>
+    </record>
+
+    <menuitem
+        id="document_user_access_request_menu_root"
+        name="Request"
+        parent="xb_document_base.document_menu_root"
+        sequence="35"/>
+
+    <menuitem
+        id="document_user_access_request_menu"
+        name="Make Request"
+        action="document_user_access_request_action_view"
+        parent="document_user_access_request_menu_root"
+        sequence="20"/>
+
+    <menuitem
+        id="document_user_access_request_menu_in_process"
+        name="Request In Process"
+        action="document_user_access_request_action_view_approved"
+        parent="document_user_access_request_menu_root"
+        sequence="50"/>
+
+</odoo>

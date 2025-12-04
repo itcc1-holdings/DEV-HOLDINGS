@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+
+        <record id="checklist_view_inherit" model="ir.ui.view">
+            <field name="name">project.task.inherit.view.form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="xb_project_checklist.view_task_form2_add_checklist"/>
+            <field name="arch" type="xml">
+                <field name="checklist_task_instance_ids" position="attributes">
+                    <attribute name="options">{'showNumber': True}</attribute>
+                </field>
+                <!-- <xpath expr="//button[@name='action_show_checklist']" position="replace">
+                    <field name="checklist_progress_rate" invisible="1"/>
+                    <button name="action_show_checklist" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                        <div class="o_field_widget o_stat_info o_readonly_modifier">
+                            <span class="o_stat_value"><field name="qty_done" class="pr-0" nolabel="1"/>/<field name="qty_total"/></span>
+                            <span class="o_stat_text">Checklists</span>
+                        </div>
+                    </button>    
+                </xpath> -->
+            </field>
+        </record>
+
+        <record id="checklist_wizard_inherit" model="ir.ui.view">
+            <field name="name">project.task.inherit.view.form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="xb_project_checklist.view_project_task_form_only_checklist"/>
+            <field name="arch" type="xml">
+                <field name="checklist_task_instance_ids" position="attributes">
+                    <attribute name="options">{'showNumber': True}</attribute>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

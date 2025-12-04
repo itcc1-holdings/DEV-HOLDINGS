@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    
+        <record model ="ir.ui.view" id="project_task_import_wizard_form_view">
+           <field name="name">multiple.task.import.wizard.view</field>
+           <field name="model">multiple.task.import</field>
+           <field name="arch" type="xml">
+               <form string="Tasks Import Wizard">
+                   <group>
+                        <group>
+                            <field name="company_id" class="oe_inline" invisible="1"/>
+                        </group>
+                        <div class="oe_inline" style="width:35%;">
+                            <strong>Download Sample:</strong>
+                            <a role="button" href="/cc1_project_task_import/static/sample/import_task.xlsx" class="btn-primary" style="font-size: 12px; line-height: 1.5; border-radius: 3px; padding: 8px 10px; color: #ffffff;">
+                                <i class="fa fa-download"/>
+                        Excel file
+                            </a>
+                        </div>
+                    </group>
+                    <!-- <group> -->
+                    <div>
+                        <field name="files" class="oe_inline" filename="datas_fname" required="True"/>
+                    </div>
+                    <!-- </group> -->
+                    <footer>
+                        <button string="Import" name="import_project_task" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+               </form>
+           </field>
+       </record>
+       
+       <record model="ir.actions.act_window" id="action_multiple_project_task_import_wizard">
+           <field name="name">Projects and Tasks Import</field>
+           <field name="res_model">multiple.task.import</field>
+           <field name="view_mode">form</field>
+           <field name="target">new</field>
+       </record>
+       
+        <menuitem name="Import Task"  
+                  id="import_multiple_project_task_excel" 
+                  parent="project.menu_project_management"
+                  action="action_multiple_project_task_import_wizard"
+                  groups="project.group_project_manager"
+                  sequence="150"/>
+       
+    </data>
+</odoo>

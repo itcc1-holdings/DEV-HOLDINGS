@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Microsoft Calendar Form View -->
+        <record id="view_microsoft_calendar_form" model="ir.ui.view">
+            <field name="name">microsoft.calendar.form</field>
+            <field name="model">microsoft.calendar</field>
+            <field name="arch" type="xml">
+                <form string="Microsoft Calendar">
+                    <header>
+                        <button name="action_sync_single_calendar" string="Sync This Calendar" type="object" class="btn-success" />
+                        <button name="action_sync_permissions" string="Sync Permissions" type="object" class="btn-secondary"/>
+                        <button name="action_sync_events" string="Sync Events" type="object" class="btn-info"/>
+                        <field name="sync_status" widget="badge" decoration-success="sync_status == 'success'" 
+                               decoration-warning="sync_status == 'syncing'" decoration-danger="sync_status == 'error'"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-calendar">
+                                <field name="event_count" widget="statinfo" string="Events"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="microsoft_id"/>
+                                <field name="owner_id"/>
+                                <field name="is_primary"/>
+                                <field name="color" widget="color"/>
+                            </group>
+                            <group>
+                                <field name="can_share"/>
+                                <field name="can_view_private_items"/>
+                                <field name="can_edit"/>
+                                <field name="last_sync_date"/>
+                                <field name="last_permission_sync_date"/>
+                            </group>
+                        </group>
+                        <field name="sync_error" invisible="not sync_error"/>
+                        <notebook>
+                            <page string="Permissions">
+                                <field name="permission_ids">
+                                    <tree editable="bottom">
+                                        <field name="user_id"/>
+                                        <field name="external_user_name"/>
+                                        <field name="external_user_email"/>
+                                        <field name="permission_type"/>
+                                        <field name="is_synced_from_microsoft"/>
+                                        <field name="microsoft_role"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Microsoft Calendar Tree View -->
+        <record id="view_microsoft_calendar_tree" model="ir.ui.view">
+            <field name="name">microsoft.calendar.tree</field>
+            <field name="model">microsoft.calendar</field>
+            <field name="arch" type="xml">
+                <tree string="Microsoft Calendars">
+                    <field name="name"/>
+                    <field name="owner_id"/>
+                    <field name="is_primary"/>
+                    <field name="sync_status" widget="badge" decoration-success="sync_status == 'success'" 
+                           decoration-warning="sync_status == 'syncing'" decoration-danger="sync_status == 'error'"/>
+                    <field name="last_sync_date"/>
+                    <button name="action_sync_single_calendar" string="Sync" type="object" icon="fa-refresh"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Microsoft Calendar Action -->
+        <record id="action_microsoft_calendar" model="ir.actions.act_window">
+            <field name="name">Microsoft Calendars</field>
+            <field name="res_model">microsoft.calendar</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No Microsoft calendars found
+                </p>
+                <p>Click "Sync Calendar" to synchronize calendars from Microsoft Graph API.</p>
+            </field>
+        </record>
+
+        <!-- Menu Items -->
+        <menuitem id="menu_microsoft_calendar_extended" name="Microsoft Calendar Extended" sequence="10"/>
+        <menuitem id="menu_microsoft_calendars" name="Calendars" parent="menu_microsoft_calendar_extended" action="action_microsoft_calendar" sequence="10"/>
+        <menuitem id="menu_calendar_permissions" name="Permissions" parent="menu_microsoft_calendar_extended" action="action_calendar_permissions" sequence="20"/>
+    </data>
+</odoo> 

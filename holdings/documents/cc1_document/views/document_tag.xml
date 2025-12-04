@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    
+    <record id="document_tag_view_form" model="ir.ui.view">
+        <field name="name">document.tag.view.form.cc1</field>
+        <field name="model">document.tag</field>
+        <field name="inherit_id" ref="xb_document_base.document_tag_view_form" />
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='document_retention_period']" position="after">
+                <field name="prevent_documentary_automatic_storage" />
+                <field name="automatic_storage_location_id" invisible="prevent_documentary_automatic_storage" options="{'no_open': True, 'no_create': True}" />
+            </xpath>
+            <xpath expr="//field[@name='color']" position="after">
+                <field name="sequence" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="document_tag_view_tree_automatic_storage" model="ir.ui.view">
+        <field name="name">document.tag.view.tree.automatic.storage</field>
+        <field name="model">document.tag</field>
+        <field name="inherit_id" ref="xb_document_base.document_tag_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="default_order">sequence</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="sequence" widget="handle" />
+            </xpath>
+            <xpath expr="//field[@name='color']" position="before">
+                <field name="prevent_documentary_automatic_storage" />
+                <field name="automatic_storage_location_id" invisible="prevent_documentary_automatic_storage" options="{'no_open': True, 'no_create': True}" />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

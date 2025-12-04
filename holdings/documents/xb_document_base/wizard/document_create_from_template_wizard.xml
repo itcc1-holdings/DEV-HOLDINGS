@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data>
+        <record id="document_create_from_template_wizard_view_form" model="ir.ui.view">
+            <field name="name">Create From Template</field>
+            <field name="model">document.create.from.template.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group string="Create from template">
+                        <group>
+                            <field name="name" />
+                            <field name="code" required="1" />
+                            <field name="type_template" />
+                        </group>
+                        <group>
+                            <field name="workspace_id" options="{'no_create': True}" />
+                            <field name="workspace_template_id" options="{'no_create': True}" invisible="type_template != 'folder'" />
+                            <field name="document_template_id" options="{'no_create': True}" invisible="type_template != 'document'" />
+                        </group>
+                    </group>
+                    <footer>
+                        <button special="cancel" string="Cancel"/>
+                        <button name="action_create_from_template" string="Create From Template" class="btn-primary" type="object"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_document_create_from_template_wizard_view" model="ir.actions.act_window">
+            <field name="name">Create From Template</field>
+            <field name="res_model">document.create.from.template.wizard</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="target">new</field>
+            <field name="view_mode">form</field>
+            <field name="domain">[]</field>
+            <field name="context" eval="{}"/>
+        </record>
+    </data>
+</odoo>

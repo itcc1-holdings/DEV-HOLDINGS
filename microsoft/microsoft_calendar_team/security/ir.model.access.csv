@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_microsoft_teams_user,microsoft.teams.user,model_microsoft_teams,base.group_user,1,1,1,0
+access_microsoft_teams_manager,microsoft.teams.manager,model_microsoft_teams,base.group_system,1,1,1,1
+access_microsoft_calendar_team_user,microsoft.calendar.team.user,model_microsoft_calendar_team,base.group_user,1,1,1,0
+access_microsoft_calendar_team_manager,microsoft.calendar.team.manager,model_microsoft_calendar_team,base.group_system,1,1,1,1

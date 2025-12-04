@@ -1,0 +1,15 @@
+<odoo>
+
+    <!-- project.task.type inherit form view -->
+    <record id="add_state_in_task_type" model="ir.ui.view">
+        <field name="name">project.task.type.inherit.view.form</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <field name="auto_validation_state" position="after">
+                <field name="state"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

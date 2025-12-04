@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="document_group_office_user" model="res.groups">
+        <field name="name">Documentary Officer</field>
+        <field name="category_id" ref="base.module_category_productivity_documents_office"/>
+        <field name="implied_ids" eval="[(4, ref('xb_document_base.document_group_view_all_user'))]"/>
+    </record>
+
+    <record id="document_group_approval" model="res.groups">
+        <field name="name">Documentary Approvals</field>
+        <field name="category_id" ref="base.module_category_productivity_documents_office"/>
+        <field name="implied_ids" eval="[(4, ref('document_group_office_user'))]"/>
+    </record>
+
+    <record id="office_documentary_rule_multi_company" model="ir.rule">
+        <field name="name">Office Documentary: Multi-company</field>
+        <field name="model_id" ref="xb_office.model_office_documentary"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="document_document_rule_user" model="ir.rule">
+        <field name="name">Document Document: documentary user</field>
+        <field name="model_id" ref="xb_office.model_office_documentary"/>
+        <field name="domain_force">['|', '|', ('user_id', '=', user.id), ('create_user_id', '=', user.id), ('message_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+    </record>
+
+    <record id="document_document_rule_officer" model="ir.rule">
+        <field name="name">Document Document: documentary officer</field>
+        <field name="model_id" ref="xb_office.model_office_documentary"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('xb_office.document_group_approval')), (4, ref('xb_office.document_group_office_user'))]" />
+    </record>
+
+</odoo>

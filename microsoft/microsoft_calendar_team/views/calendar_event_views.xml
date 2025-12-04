@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Calendar Event Form View - Inherit -->
+        <record id="view_calendar_event_form_teams" model="ir.ui.view">
+            <field name="name">calendar.event.form.teams</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[field[@name='videocall_location']]" position="after">
+                    <label for="teams_join_url" class="opacity-100" invisible="not is_teams_meeting" />
+                    <div col="2" invisible="not is_teams_meeting">
+                        <field name="teams_join_url"
+                            string="Teams Join URL"
+                            widget="CopyClipboardChar"
+                            force_save="1"
+                            placeholder="Teams meeting join URL" />
+                        <button name="action_join_teams_meeting"
+                            class="btn btn-link ps-0"
+                            help="Join Teams Meeting"
+                            type="object"
+                            invisible="not teams_join_url"
+                            context="{'recurrence_update': recurrence_update}">
+                            <span class="fa fa-plus"></span>
+                            <span> Join Teams meeting</span>
+                        </button>
+                        <button name="action_delete_teams_meeting" type="object"
+                            class="btn btn-link ps-0"
+                            invisible="not teams_join_url"
+                            context="{'recurrence_update': recurrence_update}">
+                            <span class="fa fa-times"></span>
+                            <span> Clear meeting</span>
+                        </button>
+                        <button name="action_create_teams_meeting" type="object"
+                            class="btn btn-link ps-0"
+                            invisible="teams_join_url"
+                            context="{'recurrence_update': recurrence_update}">
+                            <span class="fa fa-plus"></span>
+                            <span> Microsoft meeting</span>
+                        </button>
+                    </div>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Microsoft Teams" name="microsoft_teams">
+                        <group>
+                            <group>
+                                <field name="teams_id" readonly="1"/>
+                                <field name="is_teams_meeting"/>
+                                <field name="teams_sync_status" readonly="1"/>
+                            </group>
+                            <group>
+                                <!-- <field name="teams_meeting_id" readonly="1"/> -->
+                                <field name="teams_last_sync" readonly="1"/>
+                            </group>
+                        </group>
+                        <!-- <group string="Teams Meeting Information" invisible="not teams_meeting_id">
+                            <field name="teams_meeting_url" readonly="1"/>
+                            <field name="teams_join_url" readonly="1"/>
+                        </group> -->
+                        <!-- <group string="Teams Actions" invisible="not teams_id">
+                            <button name="action_create_teams_meeting" 
+                                    string="Create Teams Meeting" 
+                                    type="object" 
+                                    class="oe_highlight"
+                                    invisible="not teams_meeting_id"/>
+                            <button name="action_update_teams_meeting" 
+                                    string="Update Teams Meeting" 
+                                    type="object"
+                                    invisible="not teams_meeting_id"/>
+                            <button name="action_delete_teams_meeting" 
+                                    string="Delete Teams Meeting" 
+                                    type="object"
+                                    invisible="not teams_meeting_id"/>
+                        </group> -->
+                        <field name="teams_sync_error" readonly="1" invisible="not teams_sync_error"/>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Calendar Event Tree View - Inherit -->
+        <record id="view_calendar_event_tree_teams" model="ir.ui.view">
+            <field name="name">calendar.event.tree.teams</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="teams_id" optional="show"/>
+                    <field name="is_teams_meeting" optional="show"/>
+                    <field name="teams_sync_status" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Calendar Event Search View - Inherit -->
+        <record id="view_calendar_event_search_teams" model="ir.ui.view">
+            <field name="name">calendar.event.search.teams</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="teams_id"/>
+                </xpath>
+                <xpath expr="//filter[@name='mymeetings']" position="after">
+                    <filter string="Teams Meetings" name="teams_meetings" domain="[('is_teams_meeting', '=', True)]"/>
+                    <filter string="No Teams Meeting" name="no_teams_meeting" domain="[('is_teams_meeting', '=', False)]"/>
+                </xpath>
+                <xpath expr="//filter[@name='mymeetings']" position="after">
+                    <separator name="separator_teams"/>
+                    <filter string="Teams Sync Status" name="teams_sync_status">
+                        <filter string="Not Synced" name="not_synced" domain="[('teams_sync_status', '=', 'not_synced')]"/>
+                        <filter string="Syncing" name="syncing" domain="[('teams_sync_status', '=', 'syncing')]"/>
+                        <filter string="Synced" name="synced" domain="[('teams_sync_status', '=', 'synced')]"/>
+                        <filter string="Sync Error" name="sync_error" domain="[('teams_sync_status', '=', 'sync_error')]"/>
+                    </filter>
+                </xpath>
+                <xpath expr="//group" position="inside">
+                    <filter string="Teams" name="teams" context="{'group_by': 'teams_id'}"/>
+                    <filter string="Teams Sync Status" name="teams_sync_status_group" context="{'group_by': 'teams_sync_status'}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Calendar Event Calendar View - Inherit -->
+        <record id="view_calendar_event_calendar_teams" model="ir.ui.view">
+            <field name="name">calendar.event.calendar.teams</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_calendar"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='is_organizer_alone']" position="before">
+                    <field name="is_teams_meeting" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Menu Item for Calendar Events -->
+        <menuitem id="menu_calendar_events_teams"
+                  name="Events"
+                  parent="menu_microsoft_calendar_team_root"
+                  action="calendar.action_calendar_event"
+                  sequence="20"/>
+    </data>
+</odoo>

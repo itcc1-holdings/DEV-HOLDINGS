@@ -1,0 +1,14 @@
+<odoo>
+
+    <record id="project_issue_inherit_view_form" model="ir.ui.view">
+        <field name="name">project.issue.inherit.view.form</field>
+        <field name="model">project.issue</field>
+        <field name="inherit_id" ref="xb_project_issue.project_issue_form_view"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="open_next_stage" type="object" string="Next Stage"/>
+            </header>
+        </field>
+    </record>
+    
+</odoo>

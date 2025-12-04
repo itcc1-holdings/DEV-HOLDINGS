@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Document Transfer Line -->
+
+    <record id="view_document_transfer_line_form" model="ir.ui.view">
+        <field name="name">document.transfer.line.form</field>
+        <field name="model">document.transfer.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="document_id" readonly="state != 'draft'"/>
+                            <field name="note"/>
+                            <field name="transfer_id" invisible="1"/>
+                            <field name="type" invisible="1"/>
+                            <field name="state" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="location_src_id" string="Location" force_save="1" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}" readonly="state != 'draft'"/>
+                            <field name="location_dst_id" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}" readonly="state not in ('draft', 'process')"/>
+                            <field name="location_dst_domain" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_document_transfer_line_tree" model="ir.ui.view">
+        <field name="name">document.transfer.line.tree</field>
+        <field name="model">document.transfer.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="document_domain" column_invisible="1"/>
+                <field name="document_id" readonly="state not in ('draft', 'process') and not (state == 'submit' and type == 'request')" domain="document_domain"/>
+                <field name="location_src_id" force_save="1" readonly="state != 'draft'" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}" string="Location"/>
+                <field name="location_dst_id" readonly="state not in ('draft', 'process', 'submit')" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}"/>
+                <field invisible="1" column_invisible="1" name="location_dst_domain"/>
+                <field name="note"/>
+                <field name="transfer_id" invisible="1" column_invisible="1"/>
+                <field name="type" invisible="1" column_invisible="1"/>
+                <field name="state" invisible="1" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

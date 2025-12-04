@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="project_task_type_view_form_inherit" model="ir.ui.view">
+        <field name="name">project.task.type.form.inherit</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='fold']" position="after">
+                <field name="is_closed"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_tree2_creator" model="ir.ui.view">
+        <field name="name">project.task.tree.extended</field>
+        <field name="model">project.task</field>
+        <field name="type">tree</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="creator_id" string="Creator By"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="xb_project_task_view_form" model="ir.ui.view">
+        <field name="name">xb_project.project.form.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <field name="user_ids" position="replace">
+                <field name="members" invisible="1"/>
+                <field name="privacy_visibility" invisible="1"/>
+                <field name="user_ids_domain" invisible="1"/>
+                <field name="user_ids" domain="user_ids_domain" class="o_task_user_field" options="{'no_open': True, 'no_quick_create': True}" widget="many2many_avatar_user"/>
+                <field name="supporter_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="creator_id" domain="['|', ('company_id', '=?', company_id), ('company_id', '=', False)]" required="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="xb_quick_create_task_form" model="ir.ui.view">
+        <field name="name">project.task.form.quick_create.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.quick_create_task_form"/>
+        <field name="arch" type="xml">
+            <field name="user_ids" position="replace">
+                <field name="members" invisible="1"/>
+                <field name="user_ids_domain" invisible="1"/>
+                <field name="creator_id" domain="['|', ('company_id', '=?', company_id), ('company_id', '=', False)]" string="Created By" required="1"/>
+                <field name="user_ids" domain="user_ids_domain"  class="o_task_user_field" options="{'no_open': True, 'no_quick_create': True}" widget="many2many_avatar_user"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="project_task_inherit_view_kanban" model="ir.ui.view">
+        <field name="name">project.task.inherit.view.kanban</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <field name="stage_id" position="after">
+                <field name="creator_id" required="1"/>
+            </field>
+            <xpath expr="//div[hasclass('oe_kanban_bottom_right')]/div[1]" position="before">
+                <field name="creator_id" widget="many2one_avatar_user" t-if="record.creator_id.raw_value"/>
+                <span class="fa fa-angle-right mx-1" t-if="record.creator_id.raw_value"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_team_view" model="ir.ui.view">
+        <field name="name">project.project.inherit.form.view</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[1]" position="after">
+                <page name="team_members" string="Team Members">
+                    <separator name="extra_members" string="Members"/>
+                    <field name="members" mode="kanban" nolabel="1" context="{'kanban_view_ref': 'base.view_res_users_kanban'}" options="{'no_create_edit': True, 'no_open': True, 'no_create': True}"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

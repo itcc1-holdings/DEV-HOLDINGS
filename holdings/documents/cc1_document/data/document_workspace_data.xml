@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="xb_document_base.model_document_workspace" model="ir.model">
+        <field name="active_custom_tracking" eval="True"/>
+    </record>
+
+    <record id="xb_document_base.field_document_workspace__document_ids" model="ir.model.fields">
+        <field name="custom_tracking" eval="True"/>
+    </record>
+
+    <record id="xb_document_base.field_document_workspace__child_ids" model="ir.model.fields">
+        <field name="custom_tracking" eval="True"/>
+    </record>
+
+    <data noupdate="1">
+        <record id="document_workspace_knowledge" model="document.workspace">
+            <field name="name">Knowledge</field>
+        </record>
+    </data>
+
+    <record id="document_workspace_chairman_documentary" model="document.workspace">
+        <field name="name">Chairman Documentary</field>
+        <field name="parent_id" ref="xb_office.document_workspace_documentary"/>
+        <field name="read_group_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="document_workspace_company_documentary" model="document.workspace">
+        <field name="name">Company Documentary</field>
+        <field name="parent_id" ref="xb_office.document_workspace_documentary"/>
+        <field name="read_group_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+</odoo>

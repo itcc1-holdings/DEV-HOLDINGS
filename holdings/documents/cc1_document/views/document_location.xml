@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="document_location_view_form_cc1" model="ir.ui.view">
+        <field name="name">document.location.view.form.cc1</field>
+        <field name="model">document.location</field>
+        <field name="inherit_id" ref="xb_document_storage.view_document_location_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qr_code_location']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qr_code_location']" position="after">
+                <button name="action_view_hash_qr_code" type="object" class="oe_avatar" icon="fa-qrcode">View QR</button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="document_location_view_tree_cc1" model="ir.ui.view">
+        <field name="name">document.location.view.form.cc1</field>
+        <field name="model">document.location</field>
+        <field name="inherit_id" ref="xb_document_storage.view_document_location_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

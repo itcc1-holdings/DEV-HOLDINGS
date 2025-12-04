@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="DocumentCommandTemplate">
+        <div class="o_command_default d-flex align-items-center px-4 py-2" t-on-click="onCommandClicked">
+            <div class="o_command_image v_document_kanban h-100 d-flex align-items-center justify-content-center ">
+                <t t-set="fileRequest" t-value="props.record.type === 'empty'"/>
+                <div t-attf-class="o_command_image_wrapper p-1">
+                    <img t-if="(!props.record.is_illusion_folder and !props.record.user_can_read_data) or (fileRequest and !props.record.user_can_write)" loading="lazy" src="/xb_document_base/static/img/no_access.png" width="100" height="100" t-att-alt="props.record.name" class="o_attachment_image"/>
+                    <div t-elif="props.record.type == 'url'">
+                        <div class="o_url_image fa fa-link fa-2x text-muted" aria-label="Image is a link"></div>
+                    </div>
+                    <div t-elif="props.record.is_illusion_folder" style="width: 2rem;">
+                        <div class="fa fa-folder fa-2x text-warning" role="img" aria-label="Folder"></div>
+                    </div>
+                    <div t-elif="fileRequest" class="fa fa-upload fa-2x text-muted">
+                        <input type="file" class="o_input_file o_hidden o_kanban_replace_document"></input>
+                    </div>
+                    <div t-else="" class="o_image o_image_thumbnail" style="width: 2rem;" t-att-data-mimetype="props.record.mimetype"></div>
+                </div>
+            </div>
+            <div>
+                <div>
+                    <span class="pe-2 text-ellipsis">
+                        <t t-slot="name"></t>
+                    </span>
+                </div>
+                <div>
+                    <span class="pe-2 text-muted"><t t-out="props.record.workspace_id and props.record.workspace_id[1] or ''"></t>/</span>
+                </div>
+            </div>
+
+            <!-- <span t-if="props.documentName" t-out="'— '" class="text-muted small pe-2" /> -->
+            <!-- <span t-if="props.subjectName" class="o_command_name text-ellipsis text-muted small">
+                <t t-foreach="props.splitSubjectName" t-as="name" t-key="name_index">
+                    <t t-if="name" t-out="name"/>
+                    <t t-else="">Untitled</t>
+                </t>
+            </span>
+            <span class="ms-auto flex-shrink-0">
+                <t t-slot="focusMessage"/>
+            </span> -->
+        </div>
+        <div t-if="props.matchedDescription" class="px-2">
+            <span class="ps-4 text-muted"><t t-out="props.matchedDescription" /></span>
+        </div>
+        <div class="px-3"><div class="border-bottom"></div></div>
+    </t>
+
+    <t t-name="DocumentExtraCommandTemplate">
+        <div class="o_command_hotkey">
+            <span>
+                <icon class="fa fa-arrows-alt pe-2" />
+                <t t-if="props.name" t-out="props.name"/>
+                <t t-else="">Untitled</t>
+            </span>
+            <span>
+                <t t-foreach="getKeysToPress(props)" t-as="key" t-key="key_index">
+                    <kbd t-out="key" />
+                    <span t-if="!key_last"> + </span>
+                </t>
+            </span>
+        </div>
+    </t>
+
+    <t t-name="DocumentCommandFileViewer">
+        <div></div>
+    </t>
+
+</templates>

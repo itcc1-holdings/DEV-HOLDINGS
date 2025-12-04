@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_office_documentary_list">
+        <t t-set="full_width" t-value="True"/>
+        <t t-call="web.html_container">
+            <t t-set="acc" t-value="0"/>
+            <div t-attf-class="article o_report_layout_standard" style="font-family: Roboto; font-size: 10px" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <table class="table table-condensed table-bordered page">
+                    <thead>
+                        <tr class="text-center">
+                            <th style="width: 5%;">#</th>
+                            <th style="width: 10%;">
+                                Số CV đến
+                                <br/>
+                                <hr/>
+                                Ngày nhận
+                            </th>
+                            <th>
+                                Số phát hành
+                                <br/>
+                                <hr/>
+                                Ngày phát hành
+                            </th>
+                            <th>Trích yếu</th>
+                            <th>Tóm tắt nội dung</th>
+                            <th>Phụ trách</th>
+                            <th>Tình trạng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="docs" t-as="o">
+                            <t t-set="acc" t-value="acc + 1"/>
+                            <t t-set="task" t-value="o.linked_task_ids and o.linked_task_ids[0]"/>
+                            <tr>
+                                <td class="text-center">
+                                    <span t-out="acc"/>
+                                </td>
+                                <td>
+                                    <t t-out="o.internal_code"/>
+                                    <br/>
+                                    <hr/>
+                                    <t t-out="o.receipt_date and o.receipt_date.strftime('%d/%m/%Y') or ''"/>
+                                </td>
+                                <td>
+                                    <t t-out="o.code"/>
+                                    <br/>
+                                    <hr/>
+                                    <t t-out="o.date_issued and o.date_issued.strftime('%d/%m/%Y') or ''"/>
+                                    <br/>
+                                    <t t-out="o.sender_id and o.sender_id.name or ''"/>
+                                </td>
+                                <td>
+                                    <t t-out="o.name or ''"/>
+                                </td>
+                                <td>
+                                    <t t-out="o.content or ''"/>
+                                </td>
+                                <td>
+                                    <dl>
+                                        <dt t-if="task.user_ids">Phân công cho:</dt>
+                                        <t t-foreach="task.user_ids" t-as="t_user">
+                                            <dd>
+                                                <t t-out="t_user.name"/>
+                                            </dd>
+                                        </t>
+                                        <dt t-if="task.supporter_ids">Người hỗ trợ:</dt>
+                                        <t t-foreach="task.supporter_ids" t-as="t_supporter">
+                                            <dd>
+                                                <t t-out="t_supporter.name"/>
+                                            </dd>
+                                        </t>
+                                        <dt t-if="task.creator_id">Được giao bởi:</dt>
+                                        <dd t-if="task.creator_id">
+                                            <t t-out="task.creator_id.name"/>
+                                        </dd>
+                                        <dt t-if="task.report_to_ids">Người nhận thông tin:</dt>
+                                        <t t-foreach="task.report_to_ids" t-as="t_report_to">
+                                            <dd>
+                                                <t t-out="t_report_to.name"/>
+                                            </dd>
+                                        </t>
+                                    </dl>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info" t-if="o.priority == 'normal'">Bình thường</span>
+                                    <span class="badge bg-warning" t-if="o.priority == 'express'">Khẩn cấp</span>
+                                    <span class="badge bg-danger" t-if="o.priority == 'urgent'">Cấp bách</span>
+                                    <br/>
+                                    <t t-if="task">
+                                        <span class="badge bg-secondary">Đã phân bổ</span>
+                                        <br t-if="task.stage_id"/>
+                                        <span class="badge badge-pill bg-primary" t-if="task.stage_id" t-out="task.stage_id.name"/>
+                                        <t t-if="task.date_end">
+                                            <br/>
+                                            <b>Hạn chót:</b>
+                                            <span t-out="task.date_end.strftime('%d/%m/%Y') or ''"/>
+                                        </t>
+                                    </t>
+                                    <t t-else="1">
+                                        <span class="badge bg-secondary">Chưa phẩn bổ</span>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

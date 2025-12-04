@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.ActivityViewHeader" t-inherit-mode="extension">
+        <xpath expr="//Dropdown[contains(@class, 'o_optional_columns_dropdown')]/t[@t-set-slot='toggler']" position="after">
+            <h6 class="dropdown-header">Filter</h6>
+            <DropdownItem
+                class="`${showColumns.hasActivities ? 'active' : ''}`"
+                onSelected="() =>this.toggleShowColumnsHasActivities()"
+                parentClosingMode="'none'"
+                >
+                Has activities only
+            </DropdownItem>
+            <div class="dropdown-divider" role="separator"/>
+        </xpath>
+    </t>
+</templates>

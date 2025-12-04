@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View microsoft.contact.wizard form -->
+    <record id="view_microsoft_contact_wizard_form" model="ir.ui.view">
+        <field name="name">view.microsoft.contact.wizard.form</field>
+        <field name="model">microsoft.contact.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Microsoft Contact Wizard">
+                <field name="user_config_id" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="contact_ids" />
+                <footer>
+                    <button name="action_push_selected_contacts" type="object" string="Add"
+                        class="oe_highlight" />
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action microsoft.contact.wizard -->
+    <record id="action_microsoft_contact_wizard" model="ir.actions.act_window">
+        <field name="name">Microsoft Contact Wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">microsoft.contact.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

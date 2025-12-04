@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Microsoft User Config Form View - Inherit for Planner -->
+        <record id="view_microsoft_user_config_form_planner" model="ir.ui.view">
+            <field name="name">microsoft.user.config.form.planner</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id" ref="microsoft_office_base.view_microsoft_user_config_form" />
+            <field name="arch" type="xml">
+                <!-- Add Planner sync checkbox -->
+                <xpath expr="//group[@name='sync_user_config']" position="inside">
+                    <group>
+                        <field name="sync_planner" />
+                    </group>
+                </xpath>
+                
+                <!-- Add Planner configuration page -->
+                <xpath expr="//notebook" position="inside">
+                    <page name="sync_planner_statistics" string="Planner"
+                        invisible="not sync_planner">
+                        <div class="o_horizontal" style="margin-bottom:10px;">
+                            <button name="action_sync_planner"
+                                string="Sync All Planner"
+                                type="object"
+                                class="oe_highlight me-2" />
+                            <button name="action_sync_user_tasks"
+                                string="Sync My Tasks"
+                                type="object"
+                                class="btn-primary me-2" />
+                             <button name="action_sync_planner_premium"
+                                string="Sync All Planner Premium"
+                                type="object"
+                                class="oe_highlight me-2" />
+                            <button name="action_sync_user_planner_premium_tasks"
+                                string="Sync All Task Premium"
+                                type="object"
+                                class="oe_highlight me-2" />
+
+                            <button name="action_sync_project_bucket"
+                                string="Sync All Buckets Premium"
+                                type="object"
+                                class="oe_highlight me-2" />
+
+                        </div>
+                        
+                        <group string="Planner Sync Configuration">
+                            <group>
+                                <field name="planner_sync_direction" />
+                                <field name="default_project_id" />
+                            </group>
+                            <group>
+                                <field name="create_missing_users" />
+                                <field name="sync_comments" />
+                                <field name="sync_attachments" />
+                            </group>
+                        </group>
+                        
+                        <group string="Planner Sync Status">
+                            <group>
+                                <field name="planner_sync_status" readonly="1"/>
+                                <field name="planner_last_sync" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="total_plans" readonly="1"/>
+                                <field name="total_tasks" readonly="1"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                
+                <!-- Add Planner statistics to main statistics page -->
+                <xpath expr="//page[@name='sync_statistics_page']" position="inside">
+                    <group string="Planner Information" invisible="not sync_planner">
+                        <group>
+                            <field name="total_plans" readonly="1"/>
+                            <field name="total_tasks" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="synced_tasks" readonly="1"/>
+                            <field name="failed_tasks" string="Tasks Sync Error" readonly="1"/>
+                        </group>
+                    </group>
+                </xpath>
+                
+                <!-- Add Planner sync error field -->
+                <xpath expr="//field[@name='connection_error']" position="after">
+                    <field name="planner_sync_error"
+                        invisible="not sync_planner or planner_sync_status != 'error' or not planner_sync_error" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Microsoft User Config Tree View - Inherit for Planner -->
+        <record id="view_microsoft_user_config_tree_planner" model="ir.ui.view">
+            <field name="name">microsoft.user.config.tree.planner</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id" ref="microsoft_office_base.view_microsoft_user_config_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='failed_sync_count']" position="after">
+                    <field name="sync_planner" optional="show" />
+                    <field name="planner_sync_status" optional="show" />
+                    <field name="planner_last_sync" optional="show" />
+                    <field name="total_plans" optional="show" />
+                    <field name="total_tasks" optional="show" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Microsoft User Config Search View - Inherit for Planner -->
+        <record id="view_microsoft_user_config_search_planner" model="ir.ui.view">
+            <field name="name">microsoft.user.config.search.planner</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id" ref="microsoft_office_base.view_microsoft_user_config_search" />
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='not_connected']" position="after">
+                    <filter string="Planner Sync Enabled" name="planner_sync_enabled"
+                        domain="[('sync_planner', '=', True)]" />
+                    <filter string="Planner Sync Disabled" name="planner_sync_disabled"
+                        domain="[('sync_planner', '=', False)]" />
+                </xpath>
+                <xpath expr="//group[@name='group_by']" position="inside">
+                    <filter string="Planner Sync" name="planner_sync"
+                        context="{'group_by': 'sync_planner'}" />
+                    <filter string="Planner Sync Status" name="planner_sync_status"
+                        context="{'group_by': 'planner_sync_status'}" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Smart Buttons for Planner Sync -->
+        <record id="view_microsoft_user_config_form_planner_buttons" model="ir.ui.view">
+            <field name="name">microsoft.user.config.form.planner.buttons</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id"
+                ref="microsoft_planner.view_microsoft_user_config_form_planner" />
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_view_planner_plans" type="object" class="oe_stat_button"
+                        icon="fa-tasks"
+                        invisible="not sync_planner">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="total_plans" widget="statinfo"
+                                    string="Plans" />
+                            </span>
+                        </div>
+                    </button>
+                    <button name="action_view_planner_tasks" type="object" class="oe_stat_button"
+                        icon="fa-list-alt"
+                        invisible="not sync_planner">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="total_tasks" widget="statinfo" string="Tasks" />
+                            </span>
+                        </div>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

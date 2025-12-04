@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record id="mail_document_activity_type_request_access" model="mail.activity.type">
+        <field name="name">Request Document Access</field>
+        <field name="category">grant_document_access</field>
+        <field name="res_model">document.user.access</field>
+        <field name="icon">fa-check</field>
+        <field name="delay_count">3</field>
+    </record>
+
+</odoo>

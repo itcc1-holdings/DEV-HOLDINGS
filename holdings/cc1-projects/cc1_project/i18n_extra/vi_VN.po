@@ -1,0 +1,188 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_project
+# 	* xb_project_issue
+# 	* xb_project_stage_state
+# 	* xb_project_task_assign
+# 	* xb_project_issue_stage_state
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20241017\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-12 05:42+0000\n"
+"PO-Revision-Date: 2024-11-12 05:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/remaining_days/remaining_days_field.js:0
+#, python-format
+msgid "In %s days"
+msgstr "Còn %s ngày"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/remaining_days/remaining_days_field.js:0
+#, python-format
+msgid "%s days ago"
+msgstr "Trễ %s ngày"
+
+#. module: cc1_project
+#: model_terms:ir.ui.view,arch_db:cc1_project.cc1_all_in_one_project_task_form_view
+msgid "Checklist"
+msgstr "Danh sách kiểm tra"
+
+#. module: xb_project
+#: model:mail.template,subject:xb_project.update_task_email_template
+msgid "${object.name or 'Task'} has updated"
+msgstr "${object.name or 'Tác vụ'} đã được cập nhật"
+
+#. module: xb_project
+#: model:mail.template,body_html:xb_project.update_task_email_template
+msgid ""
+"<div><h2>Update Task: ${object.name}</h2></div>\n"
+"            "
+msgstr ""
+"<div><h2>Cập nhật tác vụ: ${object.name}</h2></div>\n"
+"            "
+
+#. module: xb_project
+#: model:ir.model.fields,help:xb_project.field_project_task__privacy_visibility
+msgid ""
+"People to whom this project and its tasks will be visible.\n"
+"\n"
+"- Invited internal users: when following a project, internal users will get access to all of its tasks without distinction. Otherwise, they will only get access to the specific tasks they are following.\n"
+" A user with the project > administrator access right level can still access this project and its tasks, even if they are not explicitly part of the followers.\n"
+"\n"
+"- All internal users: all internal users can access the project and all of its tasks without distinction.\n"
+"\n"
+"- Invited portal users and all internal users: all internal users can access the project and all of its tasks without distinction.\n"
+"When following a project, portal users will get access to all of its tasks without distinction. Otherwise, they will only get access to the specific tasks they are following.\n"
+"\n"
+"When a project is shared in read-only, the portal user is redirected to their portal. They can view the tasks, but not edit them.\n"
+"When a project is shared in edit, the portal user is redirected to the kanban and list views of the tasks. They can modify a selected number of fields on the tasks.\n"
+"\n"
+"In any case, an internal user with no project access rights can still access a task, provided that they are given the corresponding URL (and that they are part of the followers if the project is private)."
+msgstr ""
+"Những người có thể thấy được dự án này và các tác vụ dự án.\n"
+"\n"
+"- Người dùng nội bộ được mời: khi theo dõi một dự án, người dùng nội bộ sẽ có quyền truy cập vào tất cả tác vụ dự án mà không có sự phân biệt. Nếu không, họ sẽ chỉ có quyền truy cập vào các tác vụ nhất định "
+"mà họ đang theo dõi.\n"
+"Người dùng có cấp độ quyền truy cập quản trị viên dự án vẫn có thể truy cập dự án này và các tác vụ dự án, ngay cả khi rõ ràng họ không phải là một người theo dõi.\n"
+"\n"
+"- Tất cả người dùng nội bộ: tất cả người dùng nội bộ đều có thể truy cập vào dự án và tất cả tác vụ dự án mà không có sự phân biệt.\n"
+"\n"
+"- Người dùng cổng thông tin được mời và tất cả người dùng nội bộ: tất cả người dùng nội bộ có thể truy cập dự án và tất cả tác vụ dự án mà không có sự phân biệt.\n"
+"Khi theo dõi một dự án, người dùng cổng thông tin sẽ có quyền truy cập vào tất cả tác vụ dự án mà không có sự phân biệt. Nếu không, họ sẽ chỉ có quyền truy cập vào các tác vụ nhất định mà họ đang theo dõi.\n"
+"\n"
+"Khi một dự án được chia sẻ ở chế độ chỉ đọc, người dùng cổng thông tin sẽ được chuyển hướng đến cổng thông tin của họ. Họ có thể xem tác vụ nhưng không thể chỉnh sửa chúng.\n"
+"Khi một dự án được chia sẻ trong chế độ chỉnh sửa, người dùng cổng thông tin sẽ được chuyển hướng đến chế độ xem kanban và chế độ xem danh sách của tác vụ. Họ có thể sửa đổi một số trường đã chọn trong nhiệm "
+"vụ.\n"
+"\n"
+"Trong mọi trường hợp, nếu người dùng nội bộ không có quyền truy cập dự án nhưng được cung cấp URL tác vụ (và họ là một người theo dõi, nếu dự án ở chế độ riêng tư), thì họ vẫn có thể truy cập tác vụ tương ứng."
+
+#. module: xb_project
+#: model:ir.model.fields,help:xb_project.field_project_project__members
+msgid "Project's members are users who can have an access to the tasks related to this project."
+msgstr "Thành viên của dự án là những người có thể truy cập vào các tác vụ liên quan đến dự án này."
+
+#. module: xb_project
+#: model:ir.model.fields,help:xb_project.field_project_task_type__is_closed
+msgid "Tasks in this stage are considered as closed."
+msgstr "Các tác vụ trong giai đoạn này được xem như là đóng."
+
+#. module: xb_project
+#: model:mail.template,name:xb_project.update_task_email_template
+msgid "Update Task"
+msgstr "Cập nhật tác vụ"
+
+# ---------------------------- xb_project_issue
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__count_issue_solving_task
+msgid "Count Issue Solving Tasks"
+msgstr "Số tác vụ giải quyết vấn đề"
+
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_task_type__mail_template_id
+msgid "If set, an email will be automatically sent to the customer when the task reaches this stage."
+msgstr "Nếu thiết lập, một email sẽ tự động được gửi đến khách hàng khi tác vụ đạt đến giai đoạn này."
+
+#. module: xb_project_issue
+#: model:ir.model.fields,field_description:xb_project_issue.field_project_issue__task_id
+msgid "Original Task"
+msgstr "Tác vụ ban đầu"
+
+#. module: xb_project_issue
+#: model:ir.model,name:xb_project_issue.model_project_task
+#: model_terms:ir.ui.view,arch_db:xb_project_issue.view_project_issue_filter
+msgid "Task"
+msgstr "Tác vụ"
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__task_ids
+msgid "Tasks for fixing issue of project tasks"
+msgstr "Các tác vụ để sửa vấn đề của tác vụ dự án"
+
+
+#. module: xb_project_issue
+#: model:ir.model.fields,help:xb_project_issue.field_project_issue__task_id
+msgid "You can link this issue to an existing task or directly create a new one from here"
+msgstr "Bạn có thể liên kết vấn đề này với một tác vụ hiện có hoặc trực tiếp tạo một tác vụ mới từ đây."
+
+#. module: xb_project_issue
+#. odoo-python
+#: code:addons/xb_project_issue/models/project_issue.py:0
+#, python-format
+msgid "You can not delete records which have issue solving tasks - '%s'. Please delete or archive theme!"
+msgstr "Bạn không thể xóa các bản ghi có tác vụ giải quyết vấn đề - '%s'. Vui lòng xóa hoặc lưu trữ chúng!"
+
+# ------------------------------------ xb_project_stage_state
+
+#. module: xb_project_stage_state
+#: model:ir.model,name:xb_project_stage_state.model_project_task_type
+msgid "Task Stage"
+msgstr "Giai đoạn của tác vụ"
+
+#. module: xb_project_stage_state
+#. odoo-python
+#: code:addons/xb_project_stage_state/models/project_task.py:0
+#, python-format
+msgid "You can't change next stage for task %s"
+msgstr "Bạn không thể thay đổi giai đoạn tiếp theo cho tác vụ %s"
+
+# ------------------------------------ xb_project_task_assign
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__user_id
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__user_id
+msgid "Assignee"
+msgstr "Người được giao tác vụ"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_project_project__log_assignee
+msgid "Log assignee"
+msgstr "Ghi log người được giao tác vụ"
+
+#. module: xb_project_task_assign
+#: model:ir.model,name:xb_project_task_assign.model_project_task
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__task_id
+msgid "Task"
+msgstr "Tác vụ"
+
+# ------------------------------------ xb_project_issue_stage_state
+
+#. module: xb_project_issue_stage_state
+#. odoo-python
+#: code:addons/xb_project_issue_stage_state/models/project_issue.py:0
+#, python-format
+msgid "Please check all issue solving tasks which must be done, cancel!"
+msgstr "Xin vui lòng kiểm tra tất cả các tác vụ giải quyết vấn đề phải được thực hiện, hủy bỏ!"

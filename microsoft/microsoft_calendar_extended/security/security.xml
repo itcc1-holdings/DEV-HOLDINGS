@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="calendar_permissions_rule" model="ir.rule">
+            <field name="name">Calendar Permissions: Users can access their own permissions</field>
+            <field name="model_id" ref="model_calendar_permissions"/>
+            <field name="domain_force">[
+                '|',
+                ('user_id', '=', user.id),
+                ('calendar_id.owner_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="microsoft_calendar_rule" model="ir.rule">
+            <field name="name">Microsoft Calendar: Users can access owned and shared calendars</field>
+            <field name="model_id" ref="model_microsoft_calendar"/>
+            <field name="domain_force">[
+                '|',
+                ('owner_id', '=', user.id),
+                ('permission_ids.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+    </data>
+</odoo>

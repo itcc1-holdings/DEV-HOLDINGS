@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_issue_inherit_view_form" model="ir.ui.view">
+        <field name="name">project.issue.inherit.view.form</field>
+        <field name="model">project.issue</field>
+        <field name="inherit_id" ref="xb_project_issue.project_issue_form_view"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <field invisible="1" name="can_transfer_to_task"/>
+                <button class="oe_highlight" invisible="task_id != False or can_transfer_to_task == False" name="action_generate_multi_level_control_task" string="Transfer to task" type="object"/>
+            </header>
+            <xpath expr="//button[@name='open_next_stage']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='open_next_stage']" position="after">
+                <field invisible="1" name="move_stage_by_approver_only"/>
+                <field invisible="1" name="allow_next_stage_user"/>
+                <field invisible="1" name="is_done"/>
+                <field invisible="1" name="is_readonly_basic_info"/>
+                <field name="stage_state" invisible="1"/>
+                <button class="oe_highlight" invisible="is_done == True or move_stage_by_approver_only == True or allow_next_stage_user == False" name="issue_move_next_stage" string="Next Stage" type="object"/>
+                <button class="oe_highlight" invisible="move_stage_by_approver_only == False or allow_next_stage_user == False" name="approve_to_next_stage" string="Approve" type="object"/>
+                <button class="oe_highlight" invisible="move_stage_by_approver_only == False or allow_next_stage_user == False" name="refuse_to_previous_stage" string="Refuse" type="object"/>
+            </xpath>
+            <!-- <xpath expr="//sheet/group" position="attributes">
+                <attribute name="attrs">{'readonly': [('is_readonly_basic_info', '=', True)]}</attribute>
+            </xpath> -->
+            <xpath expr="//page[@name='page_description']" position="after">
+                <page name="proposal_and_assigned" string="Proposal And Assigned">
+                    <separator string="Proposal"/>
+                    <field name="proposal"/>
+                    <separator string="Assigned by leader"/>
+                    <field name="assigned_by_leader"/>
+                </page>
+                <!-- <page name="checklist" string="Checklist">
+                    <field force_edit="1" name="checklist_task_instance_ids" readonly="0" widget="checklist"/>
+                    <field invisible="1" name="task_checklists"/>
+                    <field invisible="1" name="has_checklist_task_instance_ids"/>
+                    <field invisible="1" name="checklist_readonly"/>
+                    <button class="btn-secondary" invisible="checklist_readonly == True" name="action_add_checklist" string="Add new Checklist" type="object"/>
+                </page> -->
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]/h1" position="before">
+                <h5 name="issue_code">
+                    <field class="oe_inline text-truncate" name="code" placeholder="Issue Number..."/>
+                </h5>
+            </xpath>
+            <xpath expr="//button[@name='action_show_issue_solving_task']" position="before">
+                <!-- <button class="oe_stat_button" icon="fa-check-square-o" name="action_show_checklist" type="object">
+                    <field invisible="1" name="checklist_progress_rate"/>
+                    <div class="o_field_widget o_stat_info o_readonly_modifier">
+                        <span class="o_stat_value">
+                            <field class="pr-0" name="qty_done" nolabel="1"/>
+                            /
+                            <field name="qty_total"/>
+                        </span>
+                        <span class="o_stat_text">
+                            Checklists
+                        </span>
+                    </div>
+                </button> -->
+                <button class="oe_stat_button" icon="fa-tasks" name="open_tasks" type="object">
+                    <div class="o_field_widget o_stat_info o_readonly_modifier">
+                        <span class="o_stat_value">
+                            <field name="count_issue_solving_task"/>
+                        </span>
+                        <span class="o_stat_text">
+                            Tasks
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <field name="date_closed" position="before">
+                <field name="date_deadline" readonly="is_readonly_basic_info == True"/>
+                <field name="date_finished" readonly="1"/>
+            </field>
+            <field name="tag_ids" position="before">
+                <field name="category_id" readonly="is_readonly_basic_info == True"/>
+            </field>
+            <field name="date_closed" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="project_id" position="after">
+                <field name="analytic_account_id" string="Analytic Account" readonly="is_readonly_basic_info == True"/>
+            </field>
+
+            <field name="project_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="user_id" position="before">
+                <field name="creator_id" position="move"/>
+                <field name="approver_id" options="{'no_open': True, 'no_create': True}" readonly="is_readonly_basic_info == True"/>
+                <field name="team_id" options="{'no_open': True, 'no_create': True}" 
+                    invisible="not stage_state or stage_state == 'draft'" readonly="is_done == True"/>
+            </field>
+            <field name="user_id" position="after">
+                <field name="resolve_approver_id" options="{'no_open': True, 'no_create': True}" 
+                    invisible="not stage_state or stage_state == 'draft'" readonly="is_done == True"/>
+            </field>
+            <field name="user_id" position="attributes">
+                <attribute name="readonly">is_done == True</attribute>
+                <attribute name="invisible">not stage_state or stage_state == 'draft'</attribute>
+            </field>
+            <field name="solver_ids" position="attributes">
+                <attribute name="readonly">is_done == True</attribute>
+                <attribute name="invisible">True</attribute>
+            </field>
+            <field name="creator_id" position="attributes">
+                <attribute name="readonly">is_readonly_basic_info == True</attribute>
+                <attribute name="string">Raise by</attribute>
+            </field>
+            <field name="date_open" position="attributes">
+                <attribute name="readonly">is_done == True</attribute>
+            </field>
+            <field name="tag_ids" position="attributes">
+                <attribute name="readonly">is_done == True</attribute>
+            </field>
+            <field name="partner_id" position="attributes">
+                <attribute name="readonly">is_done == True</attribute>
+            </field>
+            <field name="email_from" position="attributes">
+                <attribute name="readonly">is_done == True</attribute>
+            </field>
+            <field name="name" position="attributes">
+                <attribute name="readonly">is_done == True</attribute>
+            </field>
+            <field name="solver_ids" position="after">
+                <field name="report_to_ids" invisible="stage_state not in ['done', 'open', 'exception']" options="{'no_edit': True, 'no_create_edit': True}" readonly="is_done == True" widget="many2many_tags"/>
+            </field>
+        </field>
+    </record>
+    <!-- <record id="project_task_checklist_view_form_issue_add_checklist" model="ir.ui.view">
+        <field name="name">project.task.checklist.form.add</field>
+        <field name="model">project.task.checklist</field>
+        <field name="inherit_id" ref="xb_project_checklist.view_project_task_checklist_form_add"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='task_id']" position="after">
+                <field invisible="1" name="issue_id"/>
+            </xpath>
+        </field>
+    </record> -->
+    <!-- <record id="action_show_project_issue_checklist" model="ir.actions.act_window">
+        <field name="res_model">project.issue</field>
+        <field name="name">Show Issue Checklists</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record> -->
+    <!-- <record id="project_issue_view_form_only_checklist" model="ir.ui.view">
+        <field name="name">project.issue.form.checklist</field>
+        <field name="model">project.issue</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <form>
+                <div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <field name="checklist_task_instance_ids" readonly="0" widget="checklist"/>
+                    <field invisible="1" name="task_checklists"/>
+                    <field invisible="1" name="has_checklist_task_instance_ids"/>
+                    <field invisible="1" name="checklist_readonly"/>
+                    <button class="btn-secondary" invisible="checklist_readonly == True" name="action_add_checklist" string="Add new Checklist" type="object"/>
+                </div>
+                <footer>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record> -->
+
+    <record id="xb_project_issue.project_issue_entry_act0" model="ir.actions.act_window">
+        <field name="context" eval="{'search_default_my_issues': 1, 'create': True, 'default_project_id': ref('cc1_project_issue.project_project_issue')}"/>
+    </record>
+</odoo>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <t t-name="xb_document_base.FlexibleBinaryField" owl="1">
+        <div>
+            <t t-component="BinaryComponent()" t-props="props"/>
+        </div>
+    </t>
+
+    <t t-name="xb_document_base.DocumentOwner" owl="1">
+        <div>
+            <Many2XAutocomplete
+                    value="props.username"
+                    fieldString="props.username"
+                    resModel="'res.users'"
+                    getDomain="getDomain"
+                    activeActions="{}"
+                    update.bind="props.onUpdateOwner"
+            />
+        </div>
+    </t>
+
+    <t t-name="xb_document_base.DocumentWorkspace" owl="1">
+        <div>
+            <Many2XAutocomplete
+                    value="props.workspace_name"
+                    resModel="'document.workspace'"
+                    getDomain="getDomain"
+                    fieldString="props.workspace_name"
+                    activeActions="{}"
+                    update.bind="props.onUpdateWorkspace"
+            />
+        </div>
+    </t>
+
+    <t t-name="xb_document_base.DocumentTags" owl="1">
+        <div>
+            <div>
+                <label t-foreach="props.tags" t-as="tag" t-key="tag.id" class="badge rounded-pill bg-info text-light">
+                    <span t-esc="tag.display_name"/><i t-att-data-tag-id="tag.id" class="fa fa-times ms-1"
+                                                       t-on-click="props.onRemoveTag"></i>
+                </label>
+            </div>
+            <Many2XAutocomplete
+                    resModel="'document.tag'"
+                    fieldString="'Tag'"
+                    getDomain="getDomain"
+                    activeActions="{}"
+                    update.bind="props.onUpdateTags"
+            />
+        </div>
+    </t>
+
+    <div class="v_document_content" t-name="xb_document_base.DocumentRightSideBarComponent" owl="1">
+        <div class="v_document_right_sidebar_widget card">
+            <div t-if="state.countSelectedDocument > 0" class="document-detail">
+                <div class="wrapper">
+                    <div t-if="state.countSelectedDocument == 1" class="v_comment_button d-flex flex-column">
+                        <button class="btn btn-secondary btn-lg rounded-circle my-1"
+                                t-on-click="_onToggleChatter">
+                            <i class="fa fa-comments"/>
+                        </button>
+                    </div>
+                    <div class="kanban-record v_document_kanban">
+                        <div
+                                t-att-data-doc-id="doc.doc_id"
+                                t-att-data-doc-mimetype="doc.mimetype"
+                                class="m-2 o_kanban_image"
+                                t-foreach="state.previewDocuments" t-as="doc" t-key="doc.doc_id">
+                            <t t-set="binaryPreviewable" t-value="regexPreviewable.test(doc.mimetype)"/>
+                            <t t-set="webimage" t-value="regexWebimage.test(doc.mimetype)"/>
+                            <div t-attf-class="o_kanban_image_wrapper #{(doc.user_can_read_data and (webimage or binaryPreviewable)) ? 'o_kanban_previewer' : ''}"
+                                t-on-click="() => this._onPreviewDocument(doc)">
+                                <div t-if="!doc.user_can_read_data">
+                                    <img loading="lazy" src="/xb_document_base/static/img/no_access.png" width="70" height="70" t-att-alt="doc.display_name" class="o_image_thumbnail"/>
+                                </div>
+                                <div t-elif="webimage or doc.ytb_video_id">
+                                    <t t-set="img_src"
+                                       t-value="doc.ytb_video_id ? `https://img.youtube.com/vi/${doc.ytb_video_id}/0.jpg` : `/web/image/${doc.attachment_id}`"/>
+                                    <img t-att-data-ytb-video-id="doc.ytb_video_id"
+                                         t-if="state.previewDocuments.length == 1" t-att-src="img_src"
+                                         t-att-alt="doc.display_name" style="max-width:100%"/>
+                                    <img t-else="" t-att-data-ytb-video-id="doc.ytb_video_id" t-att-src="img_src"
+                                         t-att-alt="doc.display_name" width="auto" height="70"/>
+                                </div>
+                                <div t-else="" class="thumb_image_wrapper">
+                                    <div class="o_image o_image_thumbnail" t-att-data-mimetype="doc.mimetype"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <b>
+                        <i class="txt-selected-file"><span t-esc="state.countSelectedDocument"/> files selected</i>
+                    </b>
+                </div>
+                <div class="card-body p-1">
+                    <div class="btn-group sidebar-button-group-no-grow flex-wrap" role="group" aria-label="Basic example">
+                        <button t-if="state.canShare and state.canReadData" t-on-click="_onDownloadDocument" type="button" 
+                            class="btn btn-outline-secondary" title="Download">
+                            <i class="fa fa-download"></i>
+                        </button>
+                        <button t-if="state.canShare and (isDocManager or state.canWrite)" t-on-click="_onShareDocument" type="button"
+                                class="btn btn-outline-secondary" title="Share">
+                            <i class="fa fa-share-alt-square"></i>
+                        </button>
+                        <button t-on-click="_onPrintDocumentQrCode" type="button"
+                                class="btn btn-outline-secondary" title="Print QrCode">
+                            <i class="fa fa-qrcode"></i>
+                        </button>
+                        <button t-if="state.canWrite" t-on-click="_onUpdateDocumentOwner" type="button"
+                                class="btn btn-outline-secondary" title="Update Owner">
+                            <i class="fa fa-user-secret"></i>
+                        </button>
+                        <button t-if="state.canWrite" t-on-click="_onGrantDocumentAccess" type="button"
+                                class="btn btn-outline-secondary" title="Access">
+                            <i class="fa fa-universal-access"></i>
+                        </button>
+                    </div>
+
+                    <button t-if="state.canWrite and state.previewDocuments[0].is_illusion_active or state.previewDocuments[0].active" class="o_inspector_button o_inspector_archive o_active btn float-end" title="Move to trash"
+                        t-on-click.stop.prevent="_onArchiveDocument" data-hotkey="delete">
+                            <i class="fa fa-fw fa-trash"/>
+                    </button>
+                    <t t-else="">
+                        <button t-if="state.canWrite" class="o_inspector_button o_inspector_delete btn float-end" title="Delete" t-on-click.stop.prevent="_onDeleteDocument" >
+                            <i class="fa fa-fw fa-trash"/>
+                        </button>
+                        <button t-if="state.canWrite" class="o_inspector_button o_archived btn float-end" style="margin-right:4px" title="Restore"
+                            t-on-click.stop.prevent="_onUnarchiveDocument" >
+                            <i class="fa fa-fw fa-history"/>
+                        </button>
+                    </t>
+                    <div class="mt-2 document_info">
+                        <div t-if="state.countSelectedDocument === 1" class="mb-3 d-flex my-1" name='name'>
+                            <!-- <label for="staticName" class="col-sm-4 col-form-label">Name</label> -->
+                            <div class="col-12">
+                                <textarea rows="3" t-att-readonly="!state.canWrite" t-att-value="state.displayNameDoc" type="text"
+                                       t-on-focusout="_onChangeDocumentName" class="v_classic_input"/>
+                            </div>
+                        </div>
+                        <!-- <div t-if="state.displayUrlDoc !== false and state.countSelectedDocument == 1" class="mb-3 d-flex my-1">
+                            <label class="col-sm-4 col-form-label">URL</label>
+                            <div class="col-sm-8">
+                                <input t-att-value="state.displayUrlDoc" type="text"
+                                       t-on-focusout="_onChangeDocumentUrl" class="v_classic_input"/>
+                            </div>
+                        </div> -->
+
+                        <div t-if="state.isPrivate" class="mb-3 d-flex my-1" name='is_private'>
+                            <div class="col-12 text-end">
+                                <span class="badge bg-warning">Is Private</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 d-flex flex-column my-1" name='owner'>
+                            <label for="staticOwner" class="col-12 col-form-label">Owner</label>
+                            <div class="col-12">
+                                <input t-att-value="state.username" type="text" class="v_classic_input"
+                                        readonly="True"/>
+                                <!-- <DocumentOwner
+                                        onUpdateOwner.bind="onUpdateOwner"
+                                        username="state.username"
+                                /> -->
+                            </div>
+                        </div>
+                        <div class="mb-3 d-flex flex-column my-1" name='workspace'>
+                            <label for="staticWorkspace" class="col-12 col-form-label">
+                                <i class="fa fa-folder me-2"></i>Workspace<span t-if="state.workspace_id" class="ps-1 btn btn-link" t-on-click.stop.prevent="_openWorkspace"><i class="fa fa-external-link"></i></span> </label>
+                            <div class="col-12">
+                                <input t-att-value="state.workspace_name" type="text" class="v_classic_input"
+                                        readonly="True"/>
+                                <!-- <DocumentWorkspace
+                                        onUpdateWorkspace.bind="onUpdateWorkspace"
+                                        workspace_name="state.workspace_name"
+                                /> -->
+                            </div>
+                        </div>
+                        <DocumentPropertiesPanel
+                            t-if="state.showDocumentProperties"
+                            record="props.webRecord or {}"
+                            />
+                        <div t-if="state.displayDetail" class="mb-3 d-flex flex-column my-1" name='tags'>
+                            <label class="col-12 col-form-label">
+                                <i class="fa fa-tags me-2"></i>Tags</label>
+                            <div class="col-12">
+                                <DocumentTags
+                                        onUpdateTags.bind="onUpdateTags"
+                                        onRemoveTag.bind="onRemoveTag"
+                                        tags="state.tags"
+                                />
+                            </div>
+                        </div>
+                        <div t-if="state.displayDetail" class="mb-3 d-flex flex-column my-1" name='note'>
+                            <label class="col-12 col-form-label">
+                                <i class="fa fa-file me-2"></i>Note</label>
+                            <div class="col-12">
+                                <textarea rows="6" t-att-value="state.displayNote" type="text"
+                                    t-on-focusout="_onChangeDocumentNote" />
+                            </div>
+                        </div>
+                        <div t-if="state.displayDetail and state.actions.length" name='actions'>
+                            <label class="my-2">Actions</label>
+                            <ul class="m-0 p-0">
+                                <li t-foreach="state.actions" t-as="action" t-key="action.id">
+                                    <button t-on-click="_onHandleAction" t-att-data-action-id="action.id" type="button"
+                                            class="btn btn-outline-secondary">
+                                        <i t-att-data-action-id="action.id" class="fa fa-play me-2"></i><t
+                                            t-esc="action.display_name"/></button>
+                                </li>
+                            </ul>
+                        </div>
+                        <div t-if="state.mimetype and state.displayDetail" class="mb-3 d-flex flex-column my-1" name='mimetype'>
+                            <label class="col-12 col-form-label">MIME Type</label>
+                            <div class="col-12">
+                                <input t-att-value="state.mimetype" type="text" class="v_classic_input"
+                                        readonly="True"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div t-else="">
+                <div class="wrapper">
+                    <p class="p-3">
+                        Categorize, share and keep track of all your internal documents.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <t t-name="DocumentActionFieldMany2ManyTag">
+        <ul class="list-unstyled">
+            <li t-foreach="elements" t-as="el">
+                <button type="button" class="action-handler btn btn-secondary btn-sm mb-1" t-att-data-action-id="el.id">
+                    <i class="fa fa-play me-2"></i><t t-esc="el.display_name"/>
+                </button>
+            </li>
+        </ul>
+    </t>
+
+</templates>

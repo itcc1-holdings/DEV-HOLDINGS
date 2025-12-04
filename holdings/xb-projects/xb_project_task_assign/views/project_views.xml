@@ -1,0 +1,13 @@
+<odoo>
+
+    <record id="project_project_view_form" model="ir.ui.view">
+        <field name="name">project.project.view.form</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <field name="alias_contact" position="after">
+                <field name="log_assignee"/>
+            </field>
+        </field>
+    </record>
+</odoo>

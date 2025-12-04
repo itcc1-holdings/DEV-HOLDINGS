@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    
+    <record id="document_user_access_view_form_request" model="ir.ui.view">
+        <field name="name">document.user.access.view.form.request</field>
+        <field name="model">document.user.access</field>
+        <field name="inherit_id" ref="xb_document_base.document_user_access_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="access_request_id" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

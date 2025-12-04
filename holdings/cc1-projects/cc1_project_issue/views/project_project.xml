@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_project_inherit_issue" model="ir.ui.view">
+        <field name="name">project.project.view.form.inherit</field>
+        <field name="model">project.project</field>
+        <!-- higher prority from hr_timesheet view -->
+        <field name="priority">30</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='analytic_account_id']" position="attributes">
+                <attribute name="required">use_issues == True</attribute>
+            </xpath>
+            <field name="alias_contact" position="after">
+                <field name="issue_sequence_rule_id" />
+            </field>
+        </field>
+    </record>
+
+
+</odoo>

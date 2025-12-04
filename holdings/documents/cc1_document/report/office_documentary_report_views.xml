@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_office_documentary_list" model="ir.actions.report">
+            <field name="name">Office Documentary List Report</field>
+            <field name="model">office.documentary</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">cc1_document.report_office_documentary_list</field>
+            <field name="report_file">cc1_document.report_office_documentary_list</field>
+        </record>
+    </data>
+</odoo>

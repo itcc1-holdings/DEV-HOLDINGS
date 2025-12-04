@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cc1_all_in_one_project_task_tree_view" model="ir.ui.view">
+        <field name="name">project.task.tree.view</field>
+        <field name="model">project.task</field>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <tree decoration-bf="message_needaction==True" decoration-danger="date_deadline and date_deadline &lt; current_date">
+                <field invisible="1" name="message_needaction"/>
+                <field invisible="not context.get('seq_visible', False)" name="sequence"/>
+                <field name="name"/>
+                <field name="creator_id"/>
+                <field invisible="context.get('user_invisible', False)" name="project_id"/>
+                <field invisible="context.get('user_invisible', False)" name="user_ids" widget="many2many_avatar_user"/>
+                <field name="create_uid"/>
+                <field name="tag_ids" options="{'color_field': 'color'}" widget="many2many_tags"/>
+                <field invisible="context.get('deadline_visible',True)" name="date_deadline"/>
+                <field invisible="context.get('set_visible',False)" name="stage_id"/>
+                <field name="date_deadline" widget="date"/>
+                <field name="date_finished" widget="date"/>
+                <!-- <field name="duration" widget="time_delta_list"/> -->
+                <field name="remaning_duration"/>
+                <field name="progress_checklist"/>
+                <field name="display_issue" string="Issues" widget="html"/>
+                <field groups="base.group_multi_company" name="company_id" options="{'no_create': True}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="project_task_tree_view_for_my_planning_task" model="ir.ui.view">
+        <field name="name">project.task.tree.view.for.my.planning.task</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="cc1_project.cc1_all_in_one_project_task_tree_view"/>
+        <field name="mode">primary</field>
+        <field eval="25" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="field[@name='project_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="field[@name='creator_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="field[@name='create_uid']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="field[@name='tag_ids']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="field[@name='user_ids']" position="after">
+                <field name="supporter_ids" widget="many2many_avatar_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cc1_all_in_one_project_task_form_view" model="ir.ui.view">
+        <field name="name">project.task.form.view</field>
+        <field name="model">project.task</field>
+        <field eval="1" name="priority"/>
+        <field name="arch" type="xml">
+            <form class="o_form_project_tasks" string="Task">
+                <field name="parent_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="project_id" invisible="1"/>
+                <field name="partner_id" invisible="1"/>
+                <field name="rating_count" invisible="1"/>
+                <field name="allow_milestones" invisible="1" />
+                <field name="allow_task_dependencies" invisible="1" />
+                <field name="mail_template_id" invisible="1"/>
+                <header>
+                    <!--<button class="oe_highlight oe_read_only" invisible="privacy_visibility != 'portal'" name="%(portal.portal_share_action)d" string="Share" type="action"/>-->
+                    <button invisible="allow_next_stage_user == False" name="open_next_stage" string="Next Stage" type="object"/>
+                    <button invisible="context.get('project_task_forward_signal', False)" name="show_project_task_forward" string="Forward a new task" type="object"/>
+                    <button invisible="not mail_template_id or not id" name="action_resend_email" string="Resend Email" type="object" confirm="Are you sure you want to resend the email?"/>
+                    <field name="stage_id" options="{'clickable': False, 'fold_field': 'fold'}" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <!-- Smart Button -->
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-exclamation-triangle" invisible="use_issues == False" name="action_show_project_issue" type="object">
+                            <div class="o_field_widget o_stat_info o_readonly_modifier">
+                                <span class="o_stat_value">
+                                    <field class="pr-0" name="count_done_issues" nolabel="1"/>
+                                    /
+                                    <field name="count_project_issues"/>
+                                </span>
+                                <span class="o_stat_text">
+                                    Issues
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" context="{'project_id': project_id, 'name': name, 'partner_id': partner_id}" icon="fa-tasks" name="action_subtask" type="object">
+                            <div class="o_field_widget o_stat_info o_readonly_modifier">
+                                <span class="o_stat_value">
+                                    <field class="pr-0" name="subtask_done_count" nolabel="1"/>
+                                    /
+                                    <field name="subtask_count"/>
+                                </span>
+                                <span class="o_stat_text">
+                                    Sub-tasks
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" groups="project.group_project_rating" icon="fa-smile-o" invisible="rating_count == 0" name="%(project.rating_rating_action_task)d" type="action">
+                            <field name="rating_count" string="Rating" widget="statinfo"/>
+                        </button>
+                        <field name="active" invisible="1"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title pr-0">
+                        <field class="oe_edit_only" name="project_type" invisible="1" options="{'horizontal': true}" readonly="id != False" widget="radio"/>
+                        <h2 class="d-flex flex-row justify-content-between">
+                            <field class="mr-3" name="priority" widget="priority"/>
+                            <field name="wbs_number" class="oe_inline px-1" placeholder="WBS Number" readonly="1"/>
+                            <field class="o_task_name text-truncate" name="name" widget="text" placeholder="Task Title..."/>
+                            <div class="d-flex justify-content-end o_state_container" invisible="not active">
+                                <field name="state" widget="project_task_state_selection" class="o_task_state_widget"/>
+                            </div>
+                            <div class="d-flex justify-content-start o_state_container w-100 w-md-50 w-lg-25" invisible="active">
+                                <field name="state" widget="project_task_state_selection" class="o_task_state_widget"/>
+                            </div>
+                        </h2>
+                    </div>
+                    <group>
+                        <field invisible="1" name="project_issue_id"/>
+                        <field invisible="1" name="use_issues"/>
+                        <field invisible="1" name="is_readonly_done_date"/>
+                        <field invisible="1" name="members"/>
+                        <field invisible="1" name="privacy_visibility"/>
+                        <field invisible="1" name="allow_next_stage_user"/>
+                        <field invisible="1" name="allow_next_stage_user_ids" widget="many2many_tags"/>
+                        <field invisible="1" name="rel_stage_closed"/>
+                        <field invisible="1" name="analytic_account_active"/>
+                        <field invisible="1" name="allow_timesheets"/>
+                        <field invisible="1" name="_domain_partner_as_internal_user"/>
+                        <field invisible="1" name="is_internal_project"/>
+                        <field invisible="1" name="id"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field domain="[('active', '=', True), ('project_type', '=', 'project_task')]" invisible="1" name="project_id" readonly="context.get('readonly_project_id', False)" required="1"/>
+                            <field name="milestone_id"
+                                placeholder="e.g. Product Launch"
+                                context="{'default_project_id': project_id}"
+                                invisible="not project_id or not allow_milestones"/>
+                            <field name="analytic_account_id" string="Project/Case Number" domain="[('project_ids', '=', False)]" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="parent_id" invisible="not parent_id"/>
+                            <field name="team_id"/>
+                            <field name="user_ids" options="{'no_quick_create':True,'no_create_edit':True}" widget="many2many_avatar_user"/>
+                            <field domain="_domain_partner_as_internal_user" name="supporter_ids" options="{'color_field': 'color'}" widget="many2many_avatar_user"/>
+                            <field domain="_domain_partner_as_internal_user" name="creator_id" widget="many2one_avatar_user"/>
+                            <field domain="_domain_partner_as_internal_user" name="report_to_ids" options="{'color_field': 'color'}" widget="many2many_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="date_end" string="Date End" decoration-danger="date_end and date_end &lt; current_date and state not in ['1_done', '1_canceled']"/>
+                            <field name="encode_uom_in_days" invisible="1"/>
+                            <field name="subtask_count" invisible="1"/>
+                            <label for="allocated_hours" invisible="not allow_timesheets" groups="hr_timesheet.group_hr_timesheet_user"/>
+                            <div class="text-nowrap" invisible="not allow_timesheets" groups="hr_timesheet.group_hr_timesheet_user">
+                                <field name="allocated_hours" class="oe_inline o_field_float_time o_task_planned_hours" widget="timesheet_uom_no_toggle"/>
+                                <span invisible="subtask_count == 0">
+                                    (incl. <field name="subtask_allocated_hours" nolabel="1" widget="timesheet_uom_no_toggle" class="oe_inline"/> on
+                                    <span class="fw-bold text-dark"> Sub-tasks</span>)
+                                </span>
+                                <span invisible="not project_id">(<field name="progress" class="oe_inline" nolabel="1" widget="integer"/> %)</span>
+                            </div>
+                            <field name="date_finished" string="Date Finished" readonly="0"/>
+                            <field name="tag_ids" options="{'color_field': 'color', 'no_create_edit': True}" widget="many2many_tags"/>
+                            <field domain="[('parent_id', '=', False)]" force_save="1" groups="project.group_project_recurring_tasks" invisible="parent_id == False" name="parent_id" readonly="1"/>
+                            <field name="create_uid"/>
+                            <field name="level_tree"/>
+                            <field invisible="project_issue_id == False" name="project_issue_id" readonly="1" string="Issue"/>
+                            <field name="company_id" invisible="1"/>
+                            <field groups="base.group_multi_company" name="company_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="description_page" string="Description">
+                            <field name="description" widget="html"/>
+                            <div class="oe_clear"/>
+                        </page>
+                        <page name="sub_tasks_page" string="Sub-tasks" invisible="not project_id">
+                            <field name="child_ids" context="{'default_project_id': project_id, 'default_display_in_project': False, 'default_user_ids': user_ids, 'default_parent_id': id,                                     'default_partner_id': partner_id, 'default_milestone_id': allow_milestones and milestone_id}" widget="subtasks_one2many">
+                                <tree editable="bottom" decoration-muted="state in ['1_done','1_canceled']" open_form_view="True">
+                                    <field name="allow_milestones" column_invisible="True"/>
+                                    <field name="display_in_project" column_invisible="True" force_save="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="id" optional="hide"/>
+                                    <field name="parent_id" column_invisible="True"/>
+                                    <field name="priority" widget="priority" nolabel="1" options="{'autosave': False}" width="40px"/>
+                                    <field name="state" widget="project_task_state_selection" nolabel="1" options="{'autosave':  False}" width="40px"/>
+                                    <field name="name" widget="name_with_subtask_count"/>
+                                    <field name="subtask_count" column_invisible="True"/>
+                                    <field name="closed_subtask_count" column_invisible="True"/>
+                                    <field name="project_id" string="Project" optional="hide" options="{'no_open': 1}" widget="project"/>
+                                    <field name="milestone_id" optional="hide" context="{'default_project_id': project_id}" column_invisible="not parent.allow_milestones" invisible="not allow_milestones"/>
+                                    <field name="partner_id" optional="hide" widget="res_partner_many2one" invisible="not project_id"/>
+                                    <field name="user_ids" widget="many2many_avatar_user" optional="show"/>
+                                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="date_end" decoration-danger="date_end &lt; current_date"/>
+                                    <field name="activity_ids" string="Next Activity" widget="list_activity" optional="hide"/>
+                                     <field name="my_activity_date_deadline" string="My Deadline" widget="remaining_days" options="{'allow_order': '1'}" optional="hide"/>
+                                    <field name="rating_last_text" string="Rating" decoration-danger="rating_last_text == 'ko'" decoration-warning="rating_last_text == 'ok'" decoration-success="rating_last_text == 'top'" class="fw-bold" widget="badge" optional="hide" invisible="rating_last_text == 'none'" column_invisible="True" groups="project.group_project_rating"/>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                                    <field name="stage_id" optional="hide" context="{'default_project_id': project_id}"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="task_dependencies" string="Blocked By" invisible="not allow_task_dependencies" groups="project.group_project_task_dependencies">
+                            <field name="depend_on_ids" nolabel="1" context="{'default_project_id': project_id, 'search_view_ref' : 'project.view_task_search_form', 'search_default_project_id': project_id, 'tree_view_ref': 'project.open_view_all_tasks_list_view', 'search_default_open_tasks': 1}">
+                                <tree editable="bottom" decoration-muted="state in ['1_done','1_canceled']" open_form_view="True">
+                                    <field name="allow_milestones" column_invisible="True"/>
+                                    <field name="parent_id" column_invisible="True"/>
+                                    <field name="subtask_count" column_invisible="True"/>
+                                    <field name="closed_subtask_count" column_invisible="True"/>
+                                    <field name="id" optional="hide"/>
+                                    <field name="priority" widget="priority" nolabel="1" options="{'autosave': False}" width="40px"/>
+                                    <field name="state" widget="project_task_state_selection" nolabel="1" options="{'autosave': False}" width="40px"/>
+                                    <field name="name" widget="name_with_subtask_count"/>
+                                    <field name="project_id" optional="hide" options="{'no_open': 1}"/>
+                                    <field name="milestone_id" optional="hide" context="{'default_project_id': project_id}" column_invisible="not parent.allow_milestones" invisible="not allow_milestones"/>
+                                    <field name="partner_id" optional="hide" widget="res_partner_many2one" invisible="not project_id"/>
+                                    <field name="parent_id" optional="hide" groups="base.group_no_one"/>
+                                    <field name="user_ids" widget="many2many_avatar_user" optional="show"/>
+                                    <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="date_deadline" invisible="state in ['1_done', '1_canceled']" optional="hide" decoration-danger="date_deadline &lt; current_date"/>
+                                    <field name="activity_ids" string="Next Activity" widget="list_activity" optional="hide"/>
+                                    <field name="my_activity_date_deadline" string="My Deadline" widget="remaining_days" options="{'allow_order': '1'}" optional="hide"/>
+                                    <field name="rating_last_text" string="Rating" decoration-danger="rating_last_text == 'ko'" decoration-warning="rating_last_text == 'ok'" decoration-success="rating_last_text == 'top'" class="fw-bold" widget="badge" optional="hide" invisible="rating_last_text == 'none'" column_invisible="True" groups="project.group_project_rating"/>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                                    <field name="stage_id" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Timesheets" name="page_timesheets" id="timesheets_tab" invisible="not allow_timesheets" groups="hr_timesheet.group_hr_timesheet_user">
+                            <group name="timesheet_error" invisible="analytic_account_active">
+                                <div class="alert alert-warning mb-n4 mt-3" role="alert" colspan="2">
+                                    You cannot log timesheets on this project since it is linked to an inactive analytic account. Please change this account, or reactivate the current one to timesheet on the project.
+                                </div>
+                            </group>
+                            <field name="timesheet_ids" mode="tree,kanban" invisible="not analytic_account_active" context="{'default_project_id': project_id, 'default_name':''}">
+                            <tree editable="bottom" string="Timesheet Activities" default_order="date" decoration-muted="readonly_timesheet == True">
+                                <field name="readonly_timesheet" column_invisible="True"/>
+                                <field name="date" readonly="readonly_timesheet"/>
+                                <field name="user_id" column_invisible="True"/>
+                                <field name="employee_id" widget="many2one_avatar_employee" context="{'active_test': True}" required="1" readonly="readonly_timesheet"/>
+                                <field name="name" required="0" readonly="readonly_timesheet"/>
+                                <field name="unit_amount" widget="timesheet_uom" decoration-danger="unit_amount &gt; 24 or unit_amount &lt; 0" readonly="readonly_timesheet"/>
+                                <field name="project_id" column_invisible="True"/>
+                                <field name="task_id" column_invisible="True"/>
+                                <field name="company_id" column_invisible="True"/>
+                            </tree>
+                            <kanban class="o_kanban_mobile">
+                                <field name="readonly_timesheet"/>
+                                <field name="date"/>
+                                <field name="user_id"/>
+                                <field name="name"/>
+                                <field name="unit_amount" decoration-danger="unit_amount &gt; 24"/>
+                                <field name="project_id"/>
+                                <field name="task_id"/>
+                                <templates>
+                                    <t t-name="kanban-box">
+                                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                            <div class="row">
+                                                <div class="col-6 d-flex">
+                                                    <field name="employee_id" class="me-1" widget="many2one_avatar_employee" context="{'active_test': True}" readonly="readonly_timesheet"/>
+                                                    <strong><span><t t-esc="record.employee_id.value"/></span></strong>
+                                                </div>
+                                                <div class="col-6 float-end text-end">
+                                                    <strong><t t-esc="record.date.value"/></strong>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6 text-muted">
+                                                    <span><t t-esc="record.name.value"/></span>
+                                                </div>
+                                                <div class="col-6">
+                                                    <span class="float-end text-end">
+                                                        <field name="unit_amount" widget="float_time"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                            <form string="Timesheet Activities">
+                                <sheet>
+                                    <group>
+                                        <field name="readonly_timesheet" invisible="1"/>
+                                        <field name="date" readonly="readonly_timesheet"/>
+                                        <field name="user_id" invisible="1" readonly="readonly_timesheet"/>
+                                        <field name="employee_id" widget="many2one_avatar_employee" context="{'active_test': True}" required="1" readonly="readonly_timesheet"/>
+                                        <field name="name" required="0" readonly="readonly_timesheet"/>
+                                        <field name="unit_amount" string="Duration" widget="float_time" decoration-danger="unit_amount &gt; 24" readonly="readonly_timesheet"/>
+                                        <field name="project_id" invisible="1"/>
+                                        <field name="task_id" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                    </group>
+                                </sheet>
+                            </form>
+                        </field>
+                        <group invisible="not analytic_account_active">
+                            <group class="oe_subtotal_footer" name="project_hours">
+                                <span class="o_td_label float-start">
+                                    <label class="fw-bold" for="effective_hours" string="Hours Spent" invisible="encode_uom_in_days"/>
+                                    <label class="fw-bold" for="effective_hours" string="Days Spent" invisible="not encode_uom_in_days"/>
+                                </span>
+                                <field name="effective_hours" widget="timesheet_uom" nolabel="1"/>
+                                <button name="action_view_subtask_timesheet" type="object" class="ps-0 border-0 oe_inline oe_link mb-2 o_td_label float-start" invisible="subtask_effective_hours == 0.0">
+                                    <span class="text-nowrap" invisible="encode_uom_in_days">Hours Spent on Sub-tasks:</span>
+                                    <span class="text-nowrap" invisible="not encode_uom_in_days">Days Spent on Sub-tasks:</span>
+                                </button>
+                                <field name="subtask_effective_hours" class="mt-2" widget="timesheet_uom" invisible="subtask_effective_hours == 0.0" nolabel="1"/>
+                                <span invisible="subtask_effective_hours == 0.0" class="o_td_label float-start my-1">
+                                    <label class="fw-bold" for="total_hours_spent" string="Total Hours" invisible="subtask_effective_hours == 0.0 or encode_uom_in_days"/>
+                                    <label class="fw-bold" for="total_hours_spent" string="Total Days" invisible="subtask_effective_hours == 0.0 or not encode_uom_in_days"/>
+                                </span>
+                                <field name="total_hours_spent" widget="timesheet_uom" class="oe_subtotal_footer_separator" nolabel="1" invisible="subtask_effective_hours == 0.0"/>
+                                <span class="o_td_label float-start my-1" invisible="allocated_hours == 0.0">
+                                    <label class="fw-bold" for="remaining_hours" string="Remaining Hours" invisible="encode_uom_in_days or remaining_hours &lt; 0"/>
+                                    <label class="fw-bold" for="remaining_hours" string="Remaining Days" invisible="not encode_uom_in_days or remaining_hours &lt; 0"/>
+                                    <label class="fw-bold text-danger" for="remaining_hours" string="Remaining Hours" invisible="encode_uom_in_days or remaining_hours &gt;= 0"/>
+                                    <label class="fw-bold text-danger" for="remaining_hours" string="Remaining Days" invisible="not encode_uom_in_days or remaining_hours &gt;= 0"/>
+                                </span>
+                                <field name="remaining_hours" widget="timesheet_uom" class="oe_subtotal_footer_separator" invisible="allocated_hours == 0.0" nolabel="1" decoration-danger="remaining_hours &lt; 0"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page name="task_checklist_page" string="Checklist">
+                        <group>
+                            <group>
+                                <field name="checklist_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="checklist_progress" widget="progressbar" invisible="not checklist_ids"/>
+                            </group>
+                        </group>
+                        <field name="checklist_task_item_ids">
+                            <tree decoration-bf="1" editable="bottom">
+                                <field name="item_id" column_invisible="1"/>
+                                <field name="name" decoration-success="state =='done'" decoration-danger="state =='todo'"/>
+                                <button type="object" name="mark_completed" icon="fa-check-circle" string="Complete" title="Complete" class="text-success" invisible="state == 'done'"/>
+                                <button type="object" name="reset_stage" icon="fa-times" string="To Do" title="To Do" class="text-danger" invisible="state == 'todo'"/>
+                                <field name="state" widget="badge" decoration-success="state =='done'" decoration-danger="state =='todo'"/>
+                                <field name="completed_date" widget="badge"/>
+                            </tree>
+                        </field>
+                    </page>
+                        <page name="extra_info" invisible="1" string="Extra Info" groups="base.group_no_one">
+                            <group>
+                                <group>
+                                    <field name="parent_id" groups="base.group_no_one" context="{'search_view_ref' : 'project.view_task_search_form','search_default_project_id': project_id}"/>
+                                    <field name="analytic_account_id" groups="analytic.group_analytic_accounting" context="{'default_partner_id': partner_id, 'default_company_id': company_id}"/>
+                                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                                    <field name="sequence" groups="base.group_no_one"/>
+                                    <field name="email_cc" groups="base.group_no_one"/>
+                                    <field name="displayed_image_id" groups="base.group_no_one" options="{'no_create': True}"/>
+                                </group>
+                                <group>
+                                    <field name="date_assign" groups="base.group_no_one"/>
+                                    <field name="date_last_stage_update" groups="base.group_no_one"/>
+                                </group>
+                                <group string="Working Time to Assign" invisible="working_hours_open == 0.0">
+                                    <field name="working_hours_open" widget="float_time" string="Hours"/>
+                                    <field name="working_days_open" string="Days"/>
+                                </group>
+                                <group string="Working Time to Close" invisible="working_hours_close == 0.0">
+                                    <field name="working_hours_close" widget="float_time" string="Hours"/>
+                                    <field name="working_days_close" string="Days"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="All Attachments" name="attachments">
+                            <separator name="attachments" string="Attachments"/>
+                            <field name="attachment_ids" mode="kanban" nolabel="1" context="{'kanban_view_ref': 'mail.view_document_file_kanban'}"/>
+                            <separator name="additional_attachments" string="Additional Attachments"/>
+                            <field name="other_attachment_ids" mode="kanban" nolabel="1" context="{'kanban_view_ref': 'mail.view_document_file_kanban'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" options="{'display_log_button': True}" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="cc1_all_in_one_project_task_search_view" model="ir.ui.view">
+        <field name="name">project.task.search.view</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Tasks" filter_domain="['|', '|', '|', '|', ('name', 'ilike', self), ('user_ids', 'ilike', self), ('supporter_ids', 'ilike', self), ('creator_id', 'ilike', self), ('description', 'ilike', self)]"/>
+                <field name="project_type" string="Task Type"/>
+                <field name="team_id" string="Team"/>
+                <field name="tag_ids"/>
+                <field invisible="1" name="partner_id"/>
+                <field name="project_id"/>
+                <field name="user_ids"/>
+                <field invisible="1" name="report_to_ids"/>
+                <field name="create_uid"/>
+                <field name="stage_id"/>
+                <field name="date_start"/>
+                <field name="due_warning"/>
+                <field name="date_deadline" string="Deadline"/>
+                <filter domain="[('user_ids','in',uid)]" invisible="1" name="my_tasks" string="My Tasks"/>
+                <filter string="My Related Tasks" name="my_related_tasks" domain="['|', '|', '|', '|', ('create_uid', '=', uid), ('user_ids', 'in', uid), ('creator_id.user_ids', 'in', uid), ('supporter_ids.user_ids', 'in', uid), ('report_to_ids.user_ids', 'in', uid)]"/>
+                <filter domain="[('message_is_follower', '=', True)]" invisible="1" name="my_followed_tasks" string="My Followed Tasks"/>
+                <filter domain="[('user_ids', '=', False)]" invisible="1" name="unassigned" string="Unassigned"/>
+                <filter domain="[('finished_status', '=', 'b_late')]" name="finished_status_is_late" string="Is Late"/>
+                <separator/>
+                <filter domain="[('project_issue_id','=',False)]" name="not_task_solving" string="Tasks"/>
+                <filter domain="[('project_issue_id','!=',False)]" name="solving_task" string="Solving Issues"/>
+                <separator/>
+                <filter domain="[('priority','in',[1, 2])]" invisible="1" name="starred" string="Starred"/>
+                <separator/>
+                <filter domain="[('message_needaction','=',True)]" invisible="1" name="message_needaction" string="Unread Messages"/>
+                <filter domain="[('active','=',False)]" invisible="1" name="inactive" string="Archived"/>
+                <separator/>
+                <filter domain="[('activity_ids.user_id', '=', uid)]" invisible="1" name="activities_my" string="My Activities"/>
+                <separator/>
+                <filter domain="[('activity_ids.date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]" help="Show all records which has next action date is before today" invisible="1" name="activities_overdue" string="Late Activities"/>
+                <filter domain="[('activity_ids.date_deadline', '=', context_today().strftime('%Y-%m-%d'))]" invisible="1" name="activities_today" string="Today Activities"/>
+                <filter domain="[('activity_ids.date_deadline', '&gt;', context_today().strftime('%Y-%m-%d'))]" invisible="1" name="activities_upcoming_all" string="Future Activities"/>
+                <separator/>
+                <filter domain="[('rating_last_value', '!=', 0.0)]" groups="project.group_project_rating" invisible="1" name="rating_task" string="Rated tasks"/>
+                <separator/>
+                <filter domain="[('due_warning', '=', 'soon_due')]" name="filter_due_warning" string="Due Warning"/>
+                <filter domain="[('due_warning', '=', 'overdue')]" name="filter_overdue" string="OverDue"/>
+                <group expand="0" string="Group By">
+                    <filter context="{'group_by':'project_id'}" name="project" string="Project"/>
+                    <filter context="{'group_by':'name'}" invisible="1" name="task" string="Task"/>
+                    <filter context="{'group_by':'user_ids'}" name="user" string="Assigned to"/>
+                    <filter context="{'group_by':'stage_id'}" name="stage" string="Stage"/>
+                    <filter context="{'group_by':'company_id'}" groups="base.group_multi_company" invisible="1" name="company" string="Company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    
+</odoo>

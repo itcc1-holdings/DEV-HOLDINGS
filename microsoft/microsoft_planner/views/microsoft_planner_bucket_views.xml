@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View microsoft.planner.bucket View Tree -->
+    <record id="view_microsoft_planner_bucket_tree" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.bucket.tree</field>
+        <field name="model">microsoft.planner.bucket</field>
+        <field name="arch" type="xml">
+            <tree string="Microsoft Planner Buckets">
+                <field name="name"/>
+                <field name="plan_id"/>
+                <field name="stage_id"/>
+                <field name="task_count"/>
+                <field name="completed_task_count"/>
+                <field name="sync_status" widget="badge"/>
+                <field name="last_sync"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.bucket form -->
+    <record id="view_microsoft_planner_bucket_form" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.bucket.form</field>
+        <field name="model">microsoft.planner.bucket</field>
+        <field name="arch" type="xml">
+            <form string="Microsoft Planner Bucket">
+                <header>
+                    <button name="action_sync_bucket" string="Sync Bucket" type="object"
+                        class="oe_highlight" />
+                    <button name="action_create_stage" string="Create Odoo Stage" type="object"
+                        invisible="stage_id" />
+                    <button name="action_create_stage" string="View Odoo Stage" type="object"
+                        invisible="not stage_id" />
+                    <button name="action_delete_planner_bucket" string="Delete from Planner" type="object"
+                        confirm="Are you sure you want to delete this bucket from Microsoft Planner?" />
+                    <field name="sync_status" widget="statusbar" statusbar_visible="not_synced,synced,error" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tasks" type="object" class="oe_stat_button"
+                            icon="fa-tasks">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="task_count" widget="statinfo" string="Tasks" />
+                                </span>
+                                <span class="o_stat_text">Total Tasks</span>
+                            </div>
+                        </button>
+                        <button name="action_view_tasks" type="object" class="oe_stat_button"
+                            icon="fa-check-circle">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="completed_task_count" widget="statinfo" string="Completed" />
+                                </span>
+                                <span class="o_stat_text">Completed</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Bucket Name..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Bucket Information">
+                            <field name="description" widget="text"/>
+                            <field name="plan_id" options="{'no_create': True}" />
+                            <field name="stage_id" options="{'no_create': True}" />
+                        </group>
+                        <group string="Order and Sync">
+                            <field name="order_hint" readonly="1"/>
+                            <field name="sync_status" readonly="1"/>
+                            <field name="last_sync" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Microsoft Details">
+                            <field name="planner_id" readonly="1"/>
+                            <field name="created_date" readonly="1"/>
+                        </group>
+                        <group string="Sync Information">
+                            <field name="last_modified_date" readonly="1"/>
+                            <field name="etag" readonly="1"/>
+                            <field name="sync_error" readonly="1" nolabel="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" widget="html" nolabel="1"/>
+                        </page>
+                        <page string="Sync Logs">
+                            <field name="id" invisible="1"/>
+                            <tree editable="false">
+                                <field name="last_sync"/>
+                                <field name="sync_status" widget="badge"/>
+                                <field name="sync_error"/>
+                            </tree>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.bucket search -->
+    <record id="view_microsoft_planner_bucket_search" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.bucket.search</field>
+        <field name="model">microsoft.planner.bucket</field>
+        <field name="arch" type="xml">
+            <search string="Search Microsoft Planner Buckets">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="plan_id"/>
+                <field name="stage_id"/>
+                
+                <filter string="Synced" name="synced" domain="[('sync_status', '=', 'synced')]" />
+                <filter string="Error" name="error" domain="[('sync_status', '=', 'error')]" />
+                <filter string="Has Stage" name="has_stage" domain="[('stage_id', '!=', False)]" />
+                <filter string="No Stage" name="no_stage" domain="[('stage_id', '=', False)]" />
+                
+                <group expand="0" string="Group By">
+                    <filter string="Plan" name="plan"
+                        context="{'group_by': 'plan_id'}" />
+                    <filter string="Sync Status" name="sync_status"
+                        context="{'group_by': 'sync_status'}" />
+                    <filter string="Stage" name="stage"
+                        context="{'group_by': 'stage_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action microsoft.planner.bucket -->
+    <record id="action_microsoft_planner_bucket" model="ir.actions.act_window">
+        <field name="name">Microsoft Planner Buckets</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">microsoft.planner.bucket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_synced': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Microsoft Planner Buckets found!
+            </p>
+            <p>
+                Buckets are automatically synced from Microsoft Planner when you sync plans.
+                Use the "Sync Buckets" button in plan forms to sync buckets for specific plans.
+            </p>
+        </field>
+    </record>
+
+</odoo>

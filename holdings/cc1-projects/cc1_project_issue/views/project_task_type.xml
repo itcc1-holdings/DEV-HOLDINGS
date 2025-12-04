@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="project_task_type_view_form_inherit_cc1_custom_issue" model="ir.ui.view">
+        <field name="name">project.task.type.view.form.inherit</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='fold']" position="after">
+                <field name="issue_move_next_by_receiver" />
+                <field name="need_approved_by" />
+                <field name="issue_can_transfer_to_task" />
+                <field name="issue_transfer_task_to_project_id" options="{'no_open': True, 'no_create': True}" />
+                <field name="issue_move_to_stage_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}" />
+                <field name="issue_refuse_move_to_stage_id" options="{'no_open': True, 'no_create': True}" />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

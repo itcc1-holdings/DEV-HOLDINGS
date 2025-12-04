@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_issue_form_view" model="ir.ui.view">
+        <field name="name">project.issue.form.view</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="stage_id" options="{'clickable': True, 'fold_field': 'fold'}" widget="statusbar"/>
+                </header>
+                <sheet string="Issue">
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" groups="xb_project_issue.group_issue_solving_tasks" icon="fa-bug" name="action_show_issue_solving_task" style="width: 200px;" type="object">
+                            <field name="count_issue_solving_task" string="Issue Solving Tasks" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="kanban_state" widget="state_selection" class="ms-auto float-end"/>
+                    <div class="oe_title pr-0 mb16">
+                        <h1 class="d-flex flex-row justify-content-between">
+                            <field class="mr-3" name="priority" widget="priority"/>
+                            <field class="o_task_name text-truncate" name="name" placeholder="Issue Title..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field force_save="1" name="project_id" readonly="task_id != False"/>
+                            <field context="{'default_project_id': project_id}" force_save="1" name="task_id" readonly="1"/>
+                            <field name="user_id"/>
+                            <field name="create_uid"/>
+                            <field name="tag_ids" options="{'color_field': 'color', 'no_create_edit': True}" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="date_open" string="Assign On"/>
+                            <field name="date_closed"/>
+                            <field name="partner_id"/>
+                            <field name="email_from"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="page_description" string="Description">
+                            <field groups="base.group_user" name="description" placeholder="Add an internal note..."/>
+                        </page>
+                        <page groups="project.group_project_manager,project.group_project_user" name="page_extra_info" string="Extra Info">
+                            <group>
+                                <group>
+                                    <field name="day_open"/>
+                                    <field name="day_close"/>
+                                    <!-- <field name="legend_blocked" invisible="1"/>
+                                        <field name="legend_done" invisible="1"/>
+                                        <field name="legend_normal" invisible="1"/> -->
+                                </group>
+                                <group>
+                                    <field name="working_hours_open" widget="float_time"/>
+                                    <field name="working_hours_close" widget="float_time"/>
+                                    <field name="inactivity_days"/>
+                                    <field name="days_since_creation"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field groups="base.group_user" name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="quick_create_project_issue_form" model="ir.ui.view">
+        <field name="name">project.issue.form.quick_create</field>
+        <field name="model">project.issue</field>
+        <field name="priority">128</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" string="Issue Title"/>
+                    <field name="user_id"/>
+                </group>
+            </form>
+        </field>
+    </record>
+    <record id="project_issue_tree_view" model="ir.ui.view">
+        <field name="name">project.issue.tree.view</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <tree decoration-bf="message_needaction==True" string="Issue Tracker Tree">
+                <field invisible="1" name="message_needaction"/>
+                <field name="name"/>
+                <field name="create_uid"/>
+                <field name="user_id"/>
+                <field name="date_open"/>
+                <field name="day_close"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_project_issue_filter" model="ir.ui.view">
+        <field name="name">project.issue.search.view</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <search string="Issue Tracker Search">
+                <field name="name" string="Issue"/>
+                <field name="create_uid"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+                <field name="project_id"/>
+                <field name="stage_id"/>
+                <filter domain="[('user_id', '=', uid)]" name="my_issues" string="My Issues"/>
+                <filter domain="[('user_id', '=', False)]" name="unassigned" string="Unassigned"/>
+                <separator/>
+                <filter domain="[('message_needaction','=',True)]" name="message_needaction" string="Unread Messages"/>
+                <filter domain="[('active','=',False)]" name="inactive" string="Archived"/>
+                <group expand="0" string="Group By">
+                    <filter context="{'group_by':'user_id'}" name="group_by_pesponsible" string="Assigned to"/>
+                    <filter context="{'group_by':'project_id'}" name="group_by_project" string="Project"/>
+                    <filter context="{'group_by':'task_id'}" name="group_by_task" string="Task"/>
+                    <filter context="{'group_by':'priority'}" name="group_by_priority" string="Priority"/>
+                    <filter context="{'group_by':'stage_id'}" name="group_by_stage" string="Stage"/>
+                    <filter context="{'group_by':'company_id'}" groups="base.group_multi_company" name="group_by_company" string="Company"/>
+                    <separator/>
+                    <filter context="{'group_by':'create_date:day'}" help="Create Date" name="group_by_create_date" string="Create Day"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="project_issue_calendar_view" model="ir.ui.view">
+        <field name="name">project.issue.calendar.view</field>
+        <field name="model">project.issue</field>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <calendar color="user_id" date_delay="duration" date_start="date" string="Issues">
+                <field name="name"/>
+                <field name="partner_id"/>
+            </calendar>
+        </field>
+    </record>
+    <!-- Project Issue Karban View-->
+    <record id="project_issue_kanban_view" model="ir.ui.view">
+        <field name="name">project.issue.kanban.view</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column o_opportunity_kanban" default_group_by="stage_id" on_create="quick_create" quick_create_view="xb_project_issue.quick_create_project_issue_form">
+                <field name="stage_id" options='{"group_by_tooltip": {"description": "Description"}}'/>
+                <field name="color"/>
+                <field name="user_email"/>
+                <field name="create_uid"/>
+                <field name="project_id"/>
+                <field name="user_id"/>
+                <field name="date_deadline"/>
+                <field name="message_needaction_counter"/>
+                <field name="kanban_state"/>
+                <field name="active"/>
+                <field name="activity_ids"/>
+                <field name="company_id"/>
+                <progressbar field="kanban_state" colors='{"done": "success", "blocked": "danger"}'/>
+                <templates>
+                    <t t-name="kanban-tooltip">
+                        <ul class="oe_kanban_tooltip">
+                            <li t-if="record.project_id.raw_value">
+                                <b>Project: </b>
+                                <t t-esc="record.project_id.value"/>
+                            </li>
+                        </ul>
+                    </t>
+                    <t t-name="kanban-menu">
+                        <t t-if="widget.editable">
+                            <a role="menuitem" type="edit" class="dropdown-item">Edit</a>
+                        </t>
+                        <t t-if="widget.deletable">
+                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                        </t>
+                        <ul class="oe_kanban_colorpicker" data-field="color"/>
+                    </t>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_color_#{kanban_getcolor(record.color.raw_value)} oe_kanban_card oe_kanban_global_click oe_semantic_html_override">
+                            <div class="oe_kanban_content" tooltip="kanban-tooltip">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                        <br/>
+                                        <small class="o_kanban_record_subtitle">
+                                            <field name="partner_id"/>
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <field name="tag_ids" options="{'color_field': 'color'}" widget="many2many_tags"/>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="priority" widget="priority"/>
+                                        <field name="activity_ids" widget="kanban_activity"/>
+                                        <t t-if="record.message_needaction_counter.raw_value">
+                                            <span class="oe_kanban_mail_new" title="Unread Messages">
+                                                <i class="fa fa-comments"/>
+                                                <t t-esc="record.message_needaction_counter.raw_value"/>
+                                            </span>
+                                        </t>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field groups="base.group_user" name="kanban_state" widget="state_selection"/>
+                                        <img t-if="record.create_uid.raw_value" t-att-src="kanban_image('res.users', 'avatar_128', record.create_uid.raw_value)" t-att-title="record.create_uid.value" t-att-alt="record.create_uid.value" class="oe_kanban_avatar o_avatar rounded"/>
+                                        <span title="Seperator" class="fa fa-angle-right mx-1" t-if="record.create_uid.raw_value"/>
+                                        <img t-if="record.user_id.raw_value" t-att-src="kanban_image('res.users', 'avatar_128', record.user_id.raw_value)" t-att-title="record.user_id.value" t-att-alt="record.user_id.value" class="oe_kanban_avatar o_avatar rounded"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="project_issue_view_kanban_inherit_no_group_create" model="ir.ui.view">
+        <field name="name">project.issue.view.kanban.inherit.no.group.create</field>
+        <field name="model">project.issue</field>
+        <field name="inherit_id" ref="xb_project_issue.project_issue_kanban_view"/>
+        <field name="mode">primary</field>
+        <field name="priority">32</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="group_create">
+                    false</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="project_issue_pivot_view" model="ir.ui.view">
+        <field name="name">project.issue.pivot.view</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <pivot string="Project Issues">
+                <field name="project_id" type="row"/>
+                <field name="stage_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="project_issue_graph_view" model="ir.ui.view">
+        <field name="name">project.issue.graph.view</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <graph string="Project Issues" type="bar">
+                <field name="project_id" type="row"/>
+                <field interval="month" name="create_date" type="col"/>
+            </graph>
+        </field>
+    </record>
+    <!-- Feature Requests -->
+    <record id="project_feature_tree_view" model="ir.ui.view">
+        <field name="name">project.issue.tree.view.featured</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <tree decoration-bf="message_needaction==True" string="Feature Tracker Tree">
+                <field name="id"/>
+                <field invisible="1" name="message_needaction"/>
+                <field name="name" string="Feature description"/>
+                <field name="partner_id"/>
+                <field name="priority" string="Priority"/>
+                <field name="user_id"/>
+                <field name="stage_id" readonly="1" widget="selection"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="act_project_project_2_project_issue_all" model="ir.actions.act_window">
+        <field name="res_model">project.issue</field>
+        <field name="name">Issues</field>
+        <field name="view_mode">kanban,tree,form,calendar,graph,pivot,activity</field>
+        <field name="context">{
+            'active_model': 'project.project',
+            'search_default_project_id': [active_id],
+            'default_project_id': active_id,
+        }</field>
+        <field name="help" type="html">
+            <p>
+                The Odoo issues tracker allows you to efficiently manage things
+                    like internal requests, software development bugs, customer
+                    complaints, project troubles, material breakdowns, etc.
+            </p>
+        </field>
+    </record>
+    <record id="action_view_issues" model="ir.actions.act_window">
+        <field name="res_model">project.issue</field>
+        <field name="name">Issues</field>
+        <field name="view_mode">kanban,tree,form,calendar,graph,activity</field>
+        <field name="help" type="html">
+            <p>
+                The Odoo issues tracker allows you to efficiently manage things
+                    like internal requests, software development bugs, customer
+                    complaints, project troubles, material breakdowns, etc.
+            </p>
+        </field>
+    </record>
+    <record id="project_issue_entry_act0" model="ir.actions.act_window">
+        <field name="name">Issues</field>
+        <field name="res_model">project.issue</field>
+        <field name="view_mode">kanban,tree,calendar,form,pivot,graph,activity</field>
+        <field eval="False" name="view_id"/>
+        <field eval="" name="domain"/>
+        <field name="context">{'search_default_my_issues': 1, 'create': False}</field>
+        <field name="search_view_id" ref="view_project_issue_filter"/>
+        <field eval="[(5, 0, 0),                           (0, 0, {'view_mode': 'kanban', 'view_id': ref('project_issue_view_kanban_inherit_no_group_create')}),                           (0, 0, {'view_mode': 'tree', 'view_id': ref('project_issue_tree_view')}),                           (0, 0, {'view_mode': 'calendar', 'view_id': ref('project_issue_calendar_view')}),                           (0, 0, {'view_mode': 'form', 'view_id': ref('project_issue_form_view')}),                           (0, 0, {'view_mode': 'graph', 'view_id': ref('project_issue_graph_view')}),                           ]" name="view_ids"/>
+        <field name="help" type="html">
+            <p>
+                The Odoo issues tracker allows you to efficiently manage things
+                    like internal requests, software development bugs, customer
+                    complaints, project troubles, material breakdowns, etc.
+            </p>
+        </field>
+    </record>
+    <menuitem action="project_issue_entry_act0" id="menu_project_issue_track" name="All Issues" parent="project.menu_main_pm" sequence="50"/>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="document_wizard_set_done_transfer_form_view" model="ir.ui.view">
+        <field name="name">document.wizard.set.done.transfer.form</field>
+        <field name="model">document.wizard.set.done.transfer</field>
+        <field name="arch" type="xml">
+            <form no_storage_widget="1">
+                <sheet>
+                    <div role="alert" class="alert alert-info" invisible="not message">
+                        <h3 style="margin:0 !important;">
+                            <field name="message" nolabel="1" style="margin:0 !important;"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <field name="transfer_ids" readonly="1" force_save="1" invisible="1"/>
+                        <field name="location_id" string="Storage Location" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}" invisible="location_readonly" required="location_required" />
+                        <field name="location_readonly" invisible="1"/>
+                        <field name="location_required" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Done" name="action_done" class="btn-primary" type="object"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_document_wizard_set_done_transfer" model="ir.actions.act_window">
+        <field name="res_model">document.wizard.set.done.transfer</field>
+        <field name="name">Set Done Transfer</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

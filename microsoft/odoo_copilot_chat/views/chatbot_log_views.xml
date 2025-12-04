@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form view -->
+    <record id="view_chatbot_log_form" model="ir.ui.view">
+        <field name="name">chatbot.log.form</field>
+        <field name="model">chatbot.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="channel_id"/>
+                            <field name="session_id"/>
+                            <field name="create_date"/>
+                            <field name="response_time"/>
+                        </group>
+                        <group>
+                            <field name="handled_by_bot"/>
+                            <field name="handoff_requested"/>
+                            <field name="sentiment"/>
+                            <field name="satisfaction_score"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Conversation">
+                            <group>
+                                <field name="user_message" widget="text"/>
+                                <field name="bot_response" widget="text"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Technical Info">
+                            <group>
+                                <field name="user_ip"/>
+                                <field name="user_agent"/>
+                                <field name="keywords"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Tree view -->
+    <record id="view_chatbot_log_tree" model="ir.ui.view">
+        <field name="name">chatbot.log.tree</field>
+        <field name="model">chatbot.log</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_date"/>
+                <field name="channel_id"/>
+                <field name="user_message"/>
+                <field name="handled_by_bot"/>
+                <field name="response_time"/>
+                <field name="sentiment"/>
+                <field name="satisfaction_score"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Search view -->
+    <record id="view_chatbot_log_search" model="ir.ui.view">
+        <field name="name">chatbot.log.search</field>
+        <field name="model">chatbot.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_message"/>
+                <field name="channel_id"/>
+                <filter name="bot_handled" string="Bot xử lý" domain="[('handled_by_bot', '=', True)]"/>
+                <filter name="handoff_requested" string="Yêu cầu chuyển tiếp" domain="[('handoff_requested', '=', True)]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_by_channel" string="Kênh" context="{'group_by': 'channel_id'}"/>
+                    <filter name="group_by_sentiment" string="Cảm xúc" context="{'group_by': 'sentiment'}"/>
+                    <filter name="group_by_date" string="Ngày" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action -->
+    <record id="action_chatbot_log" model="ir.actions.act_window">
+        <field name="name">Lịch sử hội thoại</field>
+        <field name="res_model">chatbot.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="xb_document_base.document_share_action" model="ir.actions.act_window">
+        <field name="context">{'create': False, 'edit': False}</field>
+    </record>
+
+</odoo>

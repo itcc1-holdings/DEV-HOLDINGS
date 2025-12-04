@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- res.partner -->
+    <record id="res_partner_issues_button_view" model="ir.ui.view">
+        <field name="name">res.partner.issues.button.view.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field eval="50" name="priority"/>
+        <!-- <field name="groups_id" eval="[(4, ref('project.group_project_user'))]"/> -->
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <!-- <field name="customer_rank" invisible="1"/> -->
+                <button class="oe_stat_button" context="{'search_default_partner_id': commercial_partner_id, 'default_partner_id': active_id}" groups="project.group_project_user" icon="fa-bug" name="%(action_view_issues)d" type="action">
+                    <field name="issue_count" string="Issues" widget="statinfo"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_view_form_inherit" model="ir.ui.view">
+        <field name="name">project.task.form.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field invisible="1" name="project_issue_id"/>
+                <field invisible="1" name="use_issues"/>
+            </xpath>
+            <xpath expr="//button[@name='action_open_parent_task']" position="before">
+                <button class="oe_stat_button" icon="fa-bug" invisible="use_issues == False" name="action_show_project_issue" type="object">
+                    <field name="count_project_issues" string="Issues" widget="statinfo"/>
+                </button>
+            </xpath></field>
+    </record>
+</odoo>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View microsoft.planner.task View Tree -->
+    <record id="view_microsoft_planner_task_tree" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.task.tree</field>
+        <field name="model">microsoft.planner.task</field>
+        <field name="arch" type="xml">
+            <tree string="Microsoft Planner Tasks">
+                <field name="title"/>
+                <field name="plan_id"/>
+                <field name="assigned_to_name"/>
+                <field name="due_date"/>
+                <field name="percent_complete" widget="progressbar"/>
+                <field name="priority" widget="badge"/>
+                <field name="preview_type" widget="badge"/>
+                <field name="sync_status" widget="badge"/>
+                <field name="odoo_task_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.task form -->
+    <record id="view_microsoft_planner_task_form" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.task.form</field>
+        <field name="model">microsoft.planner.task</field>
+        <field name="arch" type="xml">
+            <form string="Microsoft Planner Task">
+                <header>
+                    <button name="action_sync_task" string="Sync Task" type="object"
+                        class="oe_highlight" />
+
+                    <button name="action_create_odoo_task" string="Create Odoo Task" type="object"
+                        invisible="odoo_task_id" />
+                    <button name="action_create_odoo_task" string="View Odoo Task" type="object"
+                        invisible="not odoo_task_id" />
+                    <button name="action_get_task_details" string="Get Details" type="object" />
+                    <button name="action_delete_planner_task" string="Delete from Planner" type="object"
+                        confirm="Are you sure you want to delete this task from Microsoft Planner?" />
+                    <field name="sync_status" widget="statusbar" statusbar_visible="not_synced,synced,error" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_create_odoo_task" type="object" class="oe_stat_button"
+                            icon="fa-tasks" invisible="not odoo_task_id">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="odoo_task_id" widget="statinfo" string="Odoo Task" />
+                                </span>
+                                <span class="o_stat_text">Linked Task</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="title" placeholder="Task Title..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Task Information">
+                            <field name="description" widget="text"/>
+                            <field name="plan_id" options="{'no_create': True}" />
+                            <field name="category_name" readonly="1"/>
+                            <field name="parent_task" readonly="1"/>
+                            <field name="parent_id" options="{'no_create': True}" />
+                            <field name="outline_level"/>
+                            <field name="priority" widget="badge"/>
+                        </group>
+                        <group string="Assignment">
+                            <field name="assigned_to_name" readonly="1"/>
+                            <field name="odoo_user_id" readonly="1"/>
+                            <field name="odoo_task_id" readonly="1"/>
+                            <field name="assigned_to" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Dates">
+                            <field name="start_date"/>
+                            <field name="due_date"/>
+                            <field name="completed_date" readonly="1"/>
+                        </group>
+                        <group string="Progress">
+                            <field name="percent_complete" widget="progressbar"/>
+                            <field name="created_date" readonly="1"/>
+                            <field name="last_modified_date" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Sync Information">
+                            <field name="last_sync" readonly="1"/>
+                            <field name="sync_error" readonly="1" nolabel="1"/>
+                        </group>
+                        <group string="Technical Details">
+                            <field name="planner_id" readonly="1"/>
+                            <field name="etag" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" widget="html" nolabel="1"/>
+                        </page>
+                        <page string="Checklist">
+                            <field name="checklist_display" widget="text" readonly="1" nolabel="1"/>
+                            <div class="alert alert-info" role="alert">
+                                <strong>Note:</strong> Checklist items are synced from Microsoft Planner. 
+                                Use the "Get Details" button to refresh checklist data.
+                            </div>
+                        </page>
+                        <page string="References">
+                            <field name="references_display" widget="text" readonly="1" nolabel="1"/>
+                            <div class="alert alert-info" role="alert">
+                                <strong>Note:</strong> References and links are synced from Microsoft Planner. 
+                                Use the "Get Details" button to refresh references data.
+                            </div>
+                        </page>
+                        <page string="Attachments">
+                            <field name="attachments_display" widget="text" readonly="1" nolabel="1"/>
+                            <div class="alert alert-info" role="alert">
+                                <strong>Note:</strong> Attachments are synced from Microsoft Planner. 
+                                Use the "Get Details" button to refresh attachments data.
+                            </div>
+                        </page>
+                        <page string="Advanced">
+                            <group>
+                                <group string="Preview Settings">
+                                    <field name="preview_type" readonly="1"/>
+                                </group>
+                                <group string="Conversation">
+                                    <field name="conversation_thread_id" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Sync Logs">
+                            <field name="id" invisible="1"/>
+                            <tree editable="false">
+                                <field name="last_sync"/>
+                                <field name="sync_status" widget="badge"/>
+                                <field name="sync_error"/>
+                            </tree>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.task search -->
+    <record id="view_microsoft_planner_task_search" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.task.search</field>
+        <field name="model">microsoft.planner.task</field>
+        <field name="arch" type="xml">
+            <search string="Search Microsoft Planner Tasks">
+                <field name="title"/>
+                <field name="description"/>
+                <field name="plan_id"/>
+                <field name="assigned_to_name"/>
+                <field name="odoo_user_id"/>
+                
+                <filter string="My Tasks" name="my_tasks" domain="[('odoo_user_id', '=', uid)]" />
+                <filter string="Overdue" name="overdue" domain="[('due_date', '&lt;', context_today())]" />
+                <filter string="No Due Date" name="no_due_date" domain="[('due_date', '=', False)]" />
+                <filter string="Completed" name="completed" domain="[('percent_complete', '=', 100)]" />
+                <filter string="In Progress" name="in_progress" domain="[('percent_complete', '&gt;', 0), ('percent_complete', '&lt;', 100)]" />
+                <filter string="Not Started" name="not_started" domain="[('percent_complete', '=', 0)]" />
+                <filter string="Synced" name="synced" domain="[('sync_status', '=', 'synced')]" />
+                <filter string="Error" name="error" domain="[('sync_status', '=', 'error')]" />
+                <filter string="Has Checklist" name="has_checklist" domain="[('checklist', '!=', False)]" />
+                <filter string="Has References" name="has_references" domain="[('references', '!=', False)]" />
+                <filter string="Has Attachments" name="has_attachments" domain="[('attachments', '!=', False)]" />
+                <filter string="Has Conversation" name="has_conversation" domain="[('conversation_thread_id', '!=', False)]" />
+                
+                <group expand="0" string="Group By">
+                    <filter string="Plan" name="plan"
+                        context="{'group_by': 'plan_id'}" />
+                    <filter string="Assigned To" name="assigned_to"
+                        context="{'group_by': 'assigned_to_name'}" />
+                    <filter string="Priority" name="priority"
+                        context="{'group_by': 'priority'}" />
+                    <filter string="Preview Type" name="preview_type"
+                        context="{'group_by': 'preview_type'}" />
+                    <filter string="Sync Status" name="sync_status"
+                        context="{'group_by': 'sync_status'}" />
+                    <filter string="Due Date" name="due_date"
+                        context="{'group_by': 'due_date'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action microsoft.planner.task -->
+    <record id="action_microsoft_planner_task" model="ir.actions.act_window">
+        <field name="name">Microsoft Planner Tasks</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">microsoft.planner.task</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_my_tasks': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Microsoft Planner Tasks found!
+            </p>
+            <p>
+                Tasks are automatically synced from Microsoft Planner when you enable
+                Planner synchronization in your user configuration.
+            </p>
+        </field>
+    </record>
+
+</odoo>

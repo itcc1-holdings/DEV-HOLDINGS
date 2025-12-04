@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Record Rule cho Manager: thấy được tất cả calendar events -->
+        <record id="calendar_event_rule_manager" model="ir.rule">
+            <field name="name">Calendar Event: Managers see all events</field>
+            <field name="model_id" ref="calendar.model_calendar_event" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('base.group_system'))]" />
+            <field name="perm_read" eval="True" />
+            <field name="perm_write" eval="True" />
+            <field name="perm_create" eval="True" />
+            <field name="perm_unlink" eval="True" />
+        </record>
+
+        <!-- Record Rule cho Internal User: chỉ thấy events của họ và chưa đồng bộ -->
+        <record id="calendar_event_rule_internal_user" model="ir.rule">
+            <field name="name">Calendar Event: Internal users see only their non-synced events</field>
+            <field name="model_id" ref="calendar.model_calendar_event" />
+            <field name="domain_force">['&amp;',
+                ('user_id', '=', user.id),
+                '|',
+                ('microsoft_event_id', '=', False),
+                ('microsoft_calendar_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]" />
+            <field name="perm_read" eval="True" />
+            <field name="perm_write" eval="True" />
+            <field name="perm_create" eval="True" />
+            <field name="perm_unlink" eval="True" />
+        </record>
+    </data>
+</odoo>

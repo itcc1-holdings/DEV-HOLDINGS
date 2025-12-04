@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <!-- Filepath: /bryntum_gantt/static/src/js/bryntum_gantt_renderer.xml -->
+    <t t-name="bryntum_gantt.Renderer">
+        <div t-att-id="props.id || 'bryntum_gantt'"/>
+    </t>
+
+    <!-- Filepath: /bryntum_gantt/static/src/js/bryuntum_gantt_controller.xml -->
+    <t t-name="bryntum_gantt.ControllerView">
+        <Layout display="props.display" className="'h-100 overflow-auto'">
+            <t t-component="props.Renderer" t-props="{id: this.moduleId}"/>
+        </Layout>
+    </t>
+</templates>

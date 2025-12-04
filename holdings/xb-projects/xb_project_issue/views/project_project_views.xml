@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="project_project_view_form_simplified_inherit_issue" model="ir.ui.view">
+        <field name="name">project.project.view.form.simplified.inherit.issue</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.project_project_view_form_simplified"/>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_settings_container')]" position="inside">
+                <field name="use_issues" nolabel="True"/>
+                <label for="use_issues"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_kanban_inherited" model="ir.ui.view">
+        <field name="name">project.project.kanban.inherited</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="action">action_kanban_view_records</attribute>
+            </xpath>
+            <xpath expr="//field[@name='display_name']" position="after">
+                <field name="use_issues"/>
+                <field name="issue_count"/>
+                <field name="issue_needaction_count"/>
+                <field name="label_issues"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_kanban_manage_reporting')]/div[last()]" position="after">
+                <div role="menuitem" invisible="not use_issues">
+                    <a name="%(action_project_issue_report_filtered)d" type="action">
+                        Issues Analysis
+                    </a>
+                </div>
+            </xpath>
+            <xpath expr="//div[hasclass('o_project_kanban_boxes')]/a[last()]" position="after">
+                <a class="o_project_kanban_box" invisible="not use_issues" name="action_view_issues" type="object">
+                    <div>
+                        <span class="o_value">
+                            <t t-esc="record.issue_count.raw_value"/>
+                        </span>
+                        <span class="o_label ms-1">
+                            <t t-esc="record.label_issues.raw_value"/>
+                        </span>
+                    </div>
+                </a>
+                <a context="{'search_default_message_needaction': 1}" name="action_view_issues" style="width: 33.33%;" t-if="record.issue_needaction_count.raw_value" type="object">
+                    <span class="o_value">
+                        <t t-esc="record.issue_needaction_count.raw_value"/>
+                    </span>
+                    <span class="o_label ms-1">
+                        Need Action
+                    </span>
+                </a>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_form_inherited" model="ir.ui.view">
+        <field name="name">project.project.form.inherited</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <xpath expr='//div[@class="oe_title"]' position="after">
+                <div name="options_active">
+                    <div>
+                        <field class="oe_inline" name="use_issues"/>
+                        <label class="oe_inline" for="use_issues"/>
+                        <span invisible="not use_issues">
+                            as
+                        </span>
+                        <field class="oe_inline oe_input_align" invisible="not use_issues" name="label_issues"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr='//div[@name="button_box"]' position="inside">
+                <button class="oe_stat_button" icon="fa-bug" invisible="use_issues == False" name="action_view_issues" type="object">
+                    <field name="issue_count" options="{'label_field': 'label_issues'}" string="Issues" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

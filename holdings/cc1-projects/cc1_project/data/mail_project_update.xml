@@ -1,0 +1,16 @@
+<odoo>
+
+    <record id="mail_template_project_update" model="mail.template">
+        <field name="name">Project Update: Confirmed Report</field>
+        <field name="model_id" ref="cc1_project.model_project_update"/>
+        <field name="subject">Project Update: Confirmed Report</field>
+        <field name="use_default_to" eval="True"/>
+        <field name="body_html" type="html">
+            <div>
+                Confirmed Project Update<br/>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+        <!-- <field name="user_signature" eval="True"/> -->
+    </record>
+</odoo>

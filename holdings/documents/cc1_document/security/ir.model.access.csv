@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_aaa_by_storage_use,access_aaa_by_storage_use,analytic.model_account_analytic_account,xb_office.document_group_office_user,1,0,0,0
+access_aaa_line_by_storage_use,access_aaa_line_by_storage_use,analytic.model_account_analytic_line,xb_office.document_group_office_user,1,0,0,0
+access_document_user_acess_request_by_user,access.document.user.access.request.by.user,model_document_user_access_request,base.group_user,1,1,1,1
+access_batch_document_owner_change_wizard,access.batch.document.owner.change.wizard,model_batch_document_owner_change_wizard,xb_document_base.document_group_user,1,1,1,1

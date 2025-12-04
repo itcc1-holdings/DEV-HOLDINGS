@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu Root -->
+        <menuitem id="menu_microsoft_planner_root"
+            name="Microsoft Planner"
+            parent="microsoft_office_base.menu_microsoft_office_base_root"
+            sequence="30" />
+
+        <!-- Menu Items -->
+        <!-- Dashboard menu removed -->
+
+        <!-- Configuration menu removed - now handled by Microsoft Office Base User Configurations -->
+
+        <menuitem id="menu_microsoft_planner_plans"
+            name="Plans"
+            parent="menu_microsoft_planner_root"
+            action="action_microsoft_planner_plan"
+            sequence="20" />
+
+        <menuitem id="menu_microsoft_planner_tasks"
+            name="Tasks"
+            parent="menu_microsoft_planner_root"
+            action="action_microsoft_planner_task"
+            sequence="30" />
+
+        <menuitem id="menu_microsoft_planner_buckets"
+            name="Buckets"
+            parent="menu_microsoft_planner_root"
+            action="action_microsoft_planner_bucket"
+            sequence="35" />
+
+        <menuitem id="menu_microsoft_planner_groups"
+            name="Groups"
+            parent="menu_microsoft_planner_root"
+            action="action_microsoft_planner_group"
+            sequence="40" />
+
+        <menuitem id="menu_microsoft_planner_sync_logs"
+            name="Sync Logs"
+            parent="menu_microsoft_planner_root"
+            action="action_microsoft_planner_sync_log"
+            sequence="50" />
+    </data>
+</odoo>

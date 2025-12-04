@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Microsoft User Config Tree View -->
+        <record id="view_microsoft_user_config_tree" model="ir.ui.view">
+            <field name="name">microsoft.user.config.tree</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="arch" type="xml">
+                <tree string="Microsoft User Configurations">
+                    <field name="name" optional="show" />
+                    <field name="user_id" optional="hide" />
+                    <field name="email" optional="show" />
+                    <field name="microsoft_user_id" optional="show" />
+                    <field name="is_active" optional="show" />
+                    <field name="is_connected" optional="hide" />
+                    <field name="last_connection_test" optional="show" />
+                    <field name="last_sync_date" optional="hide" />
+                    <field name="total_sync_count" optional="hide" />
+                    <field name="successful_sync_count" optional="hide" />
+                    <field name="failed_sync_count" optional="hide" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- Microsoft User Config Form View -->
+        <record id="view_microsoft_user_config_form" model="ir.ui.view">
+            <field name="name">microsoft.user.config.form</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="arch" type="xml">
+                <form string="Microsoft User Configuration">
+                    <header>
+                        <button name="action_test_connection" string="Test Connection" type="object"
+                            class="oe_highlight" />
+                        <button name="action_sync_all" string="Sync All" type="object" />
+                        <field name="is_connected" widget="boolean_toggle" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box"></div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Configuration Name" />
+                            </h1>
+                        </div>
+                        <group name="user_config_group">
+                            <group name="user_info_config_group" string="User Configuration">
+                                <field name="user_id" />
+                                <field name="email" />
+                                <field name="microsoft_user_id" readonly="1" />
+                                <field name="is_active" />
+                            </group>
+                            <group name="connection_status_group" string="Connection Status">
+                                <field name="last_connection_test" readonly="1" />
+                                <field name="connection_error" readonly="1" />
+                            </group>
+                        </group>
+                        <group name="sync_user_config"></group>
+                        <notebook>
+                            <page name="sync_statistics_page" string="Sync Statistics">
+                                <group string="General Information">
+                                    <group>
+                                        <field name="last_sync_date" readonly="1" />
+                                        <field name="total_sync_count" readonly="1" />
+                                    </group>
+                                    <group>
+                                        <field name="successful_sync_count" readonly="1" />
+                                        <field name="failed_sync_count" readonly="1" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <!-- Add chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" />
+                        <field name="activity_ids" widget="mail_activity" />
+                        <field name="message_ids" widget="mail_thread" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Microsoft User Config Search View -->
+        <record id="view_microsoft_user_config_search" model="ir.ui.view">
+            <field name="name">microsoft.user.config.search</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="arch" type="xml">
+                <search string="Search Microsoft User Configurations">
+                    <field name="name" />
+                    <field name="user_id" />
+                    <field name="email" />
+                    <field name="microsoft_user_id" />
+                    <filter string="Active" name="active" domain="[('is_active', '=', True)]" />
+                    <filter string="Connected" name="connected"
+                        domain="[('is_connected', '=', True)]" />
+                    <filter string="Not Connected" name="not_connected"
+                        domain="[('is_connected', '=', False)]" />
+                    <group expand="0" name="group_by" string="Group By">
+                        <filter string="User" name="user" context="{'group_by': 'user_id'}" />
+                        <filter string="Connection Status" name="connection_status"
+                            context="{'group_by': 'is_connected'}" />
+                        <filter string="Active" name="active_group"
+                            context="{'group_by': 'is_active'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Microsoft User Config Action -->
+        <record id="action_microsoft_user_config" model="ir.actions.act_window">
+            <field name="name">Microsoft User Configurations</field>
+            <field name="res_model">microsoft.user.config</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Microsoft User Configuration!
+                </p>
+                <p>
+                    Configure users for Microsoft Office integration and data synchronization.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Items -->
+        <menuitem id="menu_microsoft_office_base_root"
+            name="Microsoft Office"
+            web_icon="microsoft_office_base,static/description/icon.png"
+            sequence="50" />
+
+        <menuitem id="menu_microsoft_client_credentials"
+            name="Client Credentials"
+            parent="menu_microsoft_office_base_root"
+            action="action_microsoft_client_credentials"
+            sequence="10" />
+
+        <menuitem id="menu_microsoft_user_config"
+            name="User Configurations"
+            parent="menu_microsoft_office_base_root"
+            action="action_microsoft_user_config"
+            sequence="20" />
+    </data>
+</odoo>

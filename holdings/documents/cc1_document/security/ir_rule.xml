@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="xb_document_storage.documents_transfer_own_user_rule" model="ir.rule">
+        <field name="domain_force">[
+                '|',
+                '|',
+                '|',
+                ('create_uid', '=', user.id),
+                ('owner_id', '=', user.id),
+                ('sender_id', '=', user.partner_id.id),
+                ('receiver_id', '=', user.partner_id.id),
+            ]
+        </field>
+    </record>
+
+    <record id="documents_transfer_user_rule_follower" model="ir.rule">
+        <field name="name">Documents.transfer: followers</field>
+        <field name="model_id" ref="model_document_transfer"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">[('message_partner_ids', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="account_analytic_line_documentary_officer_view_all" model="ir.rule">
+        <field name="name">Documentary Officer View All</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line" />
+        <field name="groups" eval="[(4, ref('xb_office.document_group_office_user'))]" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="1" />
+        <field name="perm_write" eval="0" />
+        <field name="perm_create" eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
+    <record id="xb_office.document_document_rule_user" model="ir.rule">
+        <field name="domain_force">['|', '|', '|', ('user_id', '=', user.id), ('create_user_id', '=', user.id), ('message_partner_ids', 'in', [user.partner_id.id]), ('linked_task_ids.message_partner_ids', 'in', [user.partner_id.id])]</field>
+    </record>
+
+</odoo>

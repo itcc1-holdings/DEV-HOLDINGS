@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <menuitem id="office_documentary_menu_root" parent="xb_document_base.document_menu_root"  name="Documentary" sequence="15"/>
+    <menuitem id="official_notification_menu" parent="office_documentary_menu_root" action="xb_office.office_documentary_internal_action" name="Internal Notification" sequence="50"/>
+    <menuitem id="office_document_imcoming_menu" parent="office_documentary_menu_root" action="xb_office.office_documentary_imcoming_action" name="Incoming Documentary" sequence="60"/>
+    <menuitem id="office_document_outgoing_menu" parent="office_documentary_menu_root" action="xb_office.office_documentary_outgoing_action" name="Outgoing Documentary" sequence="70"/>
+
+    <menuitem id="office_documentary_type_config_menu" parent="xb_document_base.document_master_data_menu_root" action="xb_office.office_documentary_type_action" sequence="40"
+        groups="xb_document_base.document_group_user"/>
+    
+</odoo>

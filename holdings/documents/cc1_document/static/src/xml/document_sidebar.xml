@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-inherit="xb_document_base.DocumentRightSideBarComponent" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='_onGrantDocumentAccess']" position="after">
+            <button t-if="state.canShare" t-on-click="_onRequestDocumentsAccess" type="button"
+                    class="btn btn-outline-secondary" title="Request Document Access">
+                <i class="fa fa-user-plus"></i>
+            </button>
+        </xpath>
+    </t>
+</templates>

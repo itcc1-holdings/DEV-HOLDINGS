@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_document_transfer_code" model="ir.sequence">
+            <field name="name">Document Transfer Code</field>
+            <field name="code">document.transfer.code</field>
+            <field name="prefix">DTF</field>
+            <field name="padding">8</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="default_document_external_location" model="document.location" forcecreate="True">
+            <field name="name">Default External Location</field>
+            <field name="type">external</field>
+            <field name="code">EXT</field>
+        </record>
+
+        <!-- <record id="pdf_convert_supports" model="ir.config_parameter">
+            <field name="key">xb_document_base.pdf_convert_supports</field>
+            <field name="value">['.docx','.doc','.xlsx','.xls','.ods','.odt','.odp','.rtf','.pdf','.ppt','.dot','.dotx']</field>
+        </record> -->
+
+        <!-- <record id="document_code_sequence" model="ir.sequence">
+            <field name="name">Document document</field>
+            <field name="code">document.document</field>
+            <field name="prefix">DOC/</field>
+            <field name="padding">4</field>
+        </record> -->
+
+        <!-- <record id="default_move_trash_folder" model="document.workspace">
+            <field name="name">Trash </field>
+            <field name="active">False</field>
+            <field name="is_trash">True</field>
+        </record> -->
+<!-- 
+        <record id="max_fileupload_size" model="ir.config_parameter">
+            <field name="key">document.max_fileupload_size</field>
+            <field name="value" type="int">51</field>
+        </record> -->
+
+        <!-- <record id="max_size_limit" model="ir.config_parameter">
+            <field name="key">xb_document_base.max_size_limit</field>
+            <field name="value" type="int">250</field>
+        </record> -->
+<!-- 
+        <record id="document_upload_supports" model="ir.config_parameter">
+            <field name="key">xb_document_base.document_upload_supports</field>
+            <field name="value">doc,docx,ppt,xls,xlsx,odt,ods,odp,dot,dotx</field>
+        </record> -->
+
+    </data>
+</odoo>

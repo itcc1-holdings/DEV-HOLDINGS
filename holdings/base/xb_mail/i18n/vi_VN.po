@@ -1,0 +1,103 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_mail
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240826\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-07 08:00+0000\n"
+"PO-Revision-Date: 2025-10-07 15:05+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.6\n"
+
+#. module: xb_mail
+#: model:ir.model.fields,field_description:xb_mail.field_mail_activity__res_action_id
+msgid "Action"
+msgstr ""
+
+#. module: xb_mail
+#: model:ir.model,name:xb_mail.model_mail_activity
+msgid "Activity"
+msgstr ""
+
+#. module: xb_mail
+#: model:ir.model,name:xb_mail.model_base
+msgid "Base"
+msgstr ""
+
+#. module: xb_mail
+#: model:ir.model,name:xb_mail.model_mail_template
+msgid "Email Templates"
+msgstr ""
+
+#. module: xb_mail
+#: model:ir.model,name:xb_mail.model_mail_thread
+msgid "Email Thread"
+msgstr ""
+
+#. module: xb_mail
+#: model:ir.model,name:xb_mail.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr ""
+
+#. module: xb_mail
+#. odoo-javascript
+#: code:addons/xb_mail/static/src/web/enable_notifications_banner/enable_notifications_banner.xml:0
+#, python-format
+msgid "Enable notifications"
+msgstr "Bật thông báo"
+
+#. module: xb_mail
+#. odoo-javascript
+#: code:addons/xb_mail/static/src/web/activity/activity_renderer.xml:0
+#, python-format
+msgid "Filter"
+msgstr "Lọc"
+
+#. module: xb_mail
+#: model:ir.model.fields,field_description:xb_mail.field_mail_compose_message__force_notify_email
+#: model:ir.model.fields,field_description:xb_mail.field_mail_template__force_notify_email
+msgid "Force Notify Email"
+msgstr "Đảm bảo thông báo qua email"
+
+#. module: xb_mail
+#. odoo-javascript
+#: code:addons/xb_mail/static/src/web/activity/activity_renderer.xml:0
+#, python-format
+msgid "Has activities only"
+msgstr "Có hoạt động"
+
+#. module: xb_mail
+#: model:ir.model.fields,help:xb_mail.field_mail_template__force_notify_email
+msgid ""
+"If 'True', the email will be sent even if the recipient is not handled by "
+"the inbox."
+msgstr ""
+"Nếu kích hoạt, email sẽ được gửi bất kể người dùng thiết lập nhận thông báo "
+"trên hệ thống."
+
+#. module: xb_mail
+#: model:ir.model,name:xb_mail.model_mail_message
+msgid "Message"
+msgstr "Tin nhắn"
+
+#. module: xb_mail
+#. odoo-python
+#: code:addons/xb_mail/models/res_users.py:0
+#, python-format
+msgid "Other activities"
+msgstr "Hoạt động khác"
+
+#. module: xb_mail
+#. odoo-javascript
+#: code:addons/xb_mail/static/src/web/enable_notifications_banner/enable_notifications_banner.xml:0
+#, python-format
+msgid "The app requires your permission to enable notifications."
+msgstr "Ứng dụng cần được cấp quyền để bật thông báo trên màn hình."

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="view_microsoft_calendar_form" model="ir.ui.view">
+			<field name="name">microsoft.calendar.form</field>
+			<field name="model">microsoft.calendar</field>
+			<field name="arch" type="xml">
+				<form string="Microsoft Calendar">
+					<sheet>
+						<div class="oe_button_box" name="button_box">
+							<button name="action_view_events" type="object" class="oe_stat_button"
+								icon="fa-calendar">
+								<div class="o_field_widget o_stat_info">
+									<span class="o_stat_value">
+										<field name="event_count" widget="statinfo" string="Events" />
+									</span>
+								</div>
+							</button>
+						</div>
+						<group>
+							<group>
+								<field name="name" />
+								<field name="microsoft_id" readonly="1" />
+								<field name="owner_id" readonly="1" />
+								<field name="is_primary" />
+							</group>
+							<group>
+								<field name="color" />
+								<field name="can_share" />
+								<field name="can_view_private_items" />
+								<field name="can_edit" />
+							</group>
+						</group>
+						<group string="Sync">
+							<field name="sync_status" readonly="1" />
+							<field name="last_sync_date" readonly="1" />
+							<field name="sync_error" readonly="1" invisible="not sync_error" />
+						</group>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="view_microsoft_calendar_tree" model="ir.ui.view">
+			<field name="name">microsoft.calendar.tree</field>
+			<field name="model">microsoft.calendar</field>
+			<field name="arch" type="xml">
+				<tree>
+					<field name="name" />
+					<field name="owner_id" />
+					<field name="is_primary" />
+					<field name="event_count" />
+					<field name="sync_status" />
+					<field name="last_sync_date" />
+				</tree>
+			</field>
+		</record>
+	</data>
+</odoo>

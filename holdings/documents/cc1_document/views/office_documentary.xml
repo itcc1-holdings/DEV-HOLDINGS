@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record id="office_documentary_view_form_with_task" model="ir.ui.view">
+        <field name="name">office.documentary.view.form.with.task</field>
+        <field name="model">office.documentary</field>
+        <field name="inherit_id" ref="xb_office.office_documentary_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_set_to_draft']" position="after">
+                <button string="Sent a Task" name="action_send_task" invisible="linked_task_count > 0 or state not in ('approved', 'done') or (not is_responsible and not is_documentary_admin)" type="object" class="oe_highlight"/>
+            </xpath>
+            <xpath expr="//label[@for='internal_code']" position="after">
+                <label for="internal_code" string="Documentary code" invisible="type not in ('chairman_outgoing', 'company_outgoing')" readonly="state != 'draft'"/>
+            </xpath>
+            <xpath expr="//field[@name='internal_code']" position="after">
+                <field name="internal_code" placeholder="Documentary code" invisible="type not in ('chairman_outgoing', 'company_outgoing')" readonly="state != 'draft'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_tasks" class="oe_stat_button" icon="fa-tasks" type="object">
+                    <field name="linked_task_count" widget="statinfo" string="Linked Tasks" options="{'reload_on_button': true}"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="string">Responsible</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sender_id']" position="after">
+                <field name="analytic_account_id" options="{'no_open': True, 'no_create': True}" />
+            </xpath>
+            <xpath expr="//notebook" position="attributes">
+                <attribute name="notebook">False</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="office_documentary_view_list_inherit" model="ir.ui.view">
+        <field name="name">office.documentary.view.list.inherit</field>
+        <field name="model">office.documentary</field>
+        <field name="inherit_id" ref="xb_office.office_documentary_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="before">
+                <field name="linked_task_count"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cc1_office_documentary_view_kanban" model="ir.ui.view">
+        <field name="name">office.documentary.view.kanban.with.documentary.cc1</field>
+        <field name="model">office.documentary</field>
+        <field name="inherit_id" ref="xb_office.office_documentary_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="field[@name='priority']" position="after">
+                <field name="linked_task_count"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_kanban_record_bottom')]/span[@name='priority']" position="after">
+                <span style="margin-left: 4px"/>
+                <span t-if="record.linked_task_count.raw_value &gt; 0" class="badge bg-success text-white"><i class="fa fa-tasks mr-1"/>
+                    <field name="linked_represent_task_stage_id"/></span>
+                <span t-if="record.linked_task_count.raw_value == 0" class="badge bg-warning text-dark"><i class="fa fa-tasks mr-1"/>
+                    Not Allocated</span>
+                <t t-if="!(record.state.raw_value == 'done' || record.state.raw_value == 'refuse' || record.state.raw_value == 'cancel')">
+                    <span style="margin-left: 4px"/>
+                    <field name="linked_represent_task_deadline" widget="remaining_days"/>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="office_documentary_detail_view_tree" model="ir.ui.view">
+        <field name="name">office.documentary.detail.view.tree</field>
+        <field name="model">office.documentary</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree duplicate="0" default_order='receipt_date desc, internal_code desc'>
+                <field name="internal_code" column_invisible="context.get('default_type', '') != 'incoming'" string="No."/>
+                <field name="receipt_date" column_invisible="context.get('default_type', '') != 'incoming'" class="text-wrap"/>
+                <field name="code" class="text-truncate"/>
+                <field name="date_issued"/>
+                <field name="name" class="text-wrap mw-25" />
+                <field name="content" widget="html" class="text-wrap"/>
+                <field name="linked_task_person" widget="html" />
+                <field name="linked_task_status" widget="html" class="text-wrap"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="office_documentary_imcoming_detail_action" model="ir.actions.act_window">
+        <field name="name">Incoming Documentary Details</field>
+        <field name="res_model">office.documentary</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('type', '=', 'incoming')]</field>
+        <field name="context">{'default_type': 'incoming'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('cc1_document.office_documentary_detail_view_tree')})]"/>
+    </record>
+
+    <record id="office_documentary_company_outgoing_action" model="ir.actions.act_window">
+        <field name="name">Company Outgoing Documentary</field>
+        <field name="res_model">office.documentary</field>
+        <field name="view_mode">form</field>
+        <field name="domain">[('type', '=', 'company_outgoing')]</field>
+        <field name="context">{'default_type': 'company_outgoing'}</field>
+        <field name="view_ids" eval="[
+            (5,),
+            (0, 0, {'sequence': 10, 'view_mode': 'tree', 'view_id': ref('xb_office.office_documentary_view_outgoing_list')}),
+            (0, 0, {'sequence': 20, 'view_mode': 'kanban', 'view_id': ref('xb_office.office_documentary_view_outgoing_kanban')}),
+            (0, 0, {'sequence': 30, 'view_mode': 'form', 'view_id': ref('xb_office.office_documentary_view_form')}),
+        ]" />
+    </record>
+
+    <record id="office_documentary_chairman_outgoing_action" model="ir.actions.act_window">
+        <field name="name">Chairman Outgoing Documentary</field>
+        <field name="res_model">office.documentary</field>
+        <field name="view_mode">form</field>
+        <field name="domain">[('type', '=', 'chairman_outgoing')]</field>
+        <field name="context">{'default_type': 'chairman_outgoing'}</field>
+        <field name="view_ids" eval="[
+            (5,),
+            (0, 0, {'sequence': 10, 'view_mode': 'tree', 'view_id': ref('xb_office.office_documentary_view_outgoing_list')}),
+            (0, 0, {'sequence': 20, 'view_mode': 'kanban', 'view_id': ref('xb_office.office_documentary_view_outgoing_kanban')}),
+            (0, 0, {'sequence': 30, 'view_mode': 'form', 'view_id': ref('xb_office.office_documentary_view_form')}),
+        ]" />
+    </record>
+
+    <menuitem id="office_document_imcoming_detail_menu" parent="xb_office.office_documentary_menu_root" action="cc1_document.office_documentary_imcoming_detail_action" name="Incoming Documentary Details" sequence="80"/>
+    <menuitem id="office_document_imcoming_detail_menu" parent="xb_office.office_documentary_menu_root" action="cc1_document.office_documentary_company_outgoing_action" name="Company Documentary" sequence="90"/>
+    <menuitem id="office_document_chairman_detail_menu" parent="xb_office.office_documentary_menu_root" action="cc1_document.office_documentary_chairman_outgoing_action" name="Chairman Documentary" sequence="100"/>
+
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="mail_activity_type_data_to_review" model="mail.activity.type">
+        <field name="name">To Review</field>
+        <field name="res_model">document.document</field>
+    </record>
+
+    <record id="mail_document_activity_data_request_upload" model="mail.activity.type">
+        <field name="name">Requested Document</field>
+        <field name="category">upload_file</field>
+        <field name="res_model">document.document</field>
+        <field name="icon">fa-upload</field>
+        <!-- <field name="mail_template_ids" eval="[(4, ref('documents.mail_template_document_request_reminder'))]"/> -->
+    </record>
+
+</odoo>

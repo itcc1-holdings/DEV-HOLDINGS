@@ -1,0 +1,35 @@
+<odoo>
+	<data>
+		<menuitem id="approval_root_menu" name="Approval" sequence="21"
+			web_icon="xb_approvals,static/description/icon.png" >
+			<menuitem id="approvals_approval_menu" name="Overview" sequence="10">
+				<menuitem id="approval_request_type_menu" name="New Request"
+					action="approval_request_type_kanban" sequence="10"/>
+				<menuitem id="approval_request_menu_my" name="My Requests"
+					action="approval_request_action" sequence="10"/>
+			</menuitem>
+			<menuitem id="request_root_menu" name="Manager" sequence="20" >
+				<menuitem id="approval_request_to_review_menu" name="Approvals to Review"
+					sequence="10" action="approval_request_action_to_review" />
+				<menuitem id="approval_request_menu" name="All Approvals"
+					sequence="20" action="approval_request_action_all" />
+			</menuitem>
+			<menuitem id="approval_config_menu" name="Configuration"
+				groups="xb_approvals.group_approval_admin" sequence="100">
+				<menuitem id="approval_request_type_category_menu_configuration"
+					name="Approval Categories" action="approval_request_type_category_action"
+					groups="group_approval_admin" sequence="10" />
+				<menuitem id="approval_request_type_menu_configuration"
+					name="Approval Types" action="approval_request_type_action"
+					groups="group_approval_admin" sequence="20" />
+				<menuitem id="approvals_menu_product" name="Products" sequence="30">
+					<menuitem id="approvals_menu_product_template" name="Products"
+						action="product.product_template_action" sequence="10"/>
+					<menuitem id="approvals_menu_product_variant"
+						name="Product Variants" action="product.product_normal_action"
+						groups="product.group_product_variant" sequence="20"/>
+				</menuitem>
+			</menuitem>
+		</menuitem>
+	</data>
+</odoo>

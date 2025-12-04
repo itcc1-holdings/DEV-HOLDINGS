@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default OpenAI configuration -->
+        <record id="default_chatbot_config" model="chatbot.config">
+            <field name="name">Cấu hình OpenAI mặc định</field>
+            <field name="active">True</field>
+            <field name="provider_type">openai</field>
+            <field name="api_endpoint">https://api.openai.com/v1/chat/completions</field>
+            <field name="api_key">your-api-key-here</field>
+            <field name="api_model">gpt-3.5-turbo</field>
+            <field name="language">vi</field>
+            <field name="max_tokens">150</field>
+            <field name="temperature">0.7</field>
+            <field name="auto_reply">True</field>
+            <field name="greeting_message">Xin chào! Tôi là trợ lý AI. Tôi có thể giúp gì cho bạn?</field>
+            <field name="handoff_keywords">nhân viên,hỗ trợ,chuyển tiếp,human,agent,tư vấn viên</field>
+            <field name="system_prompt">Bạn là trợ lý AI hỗ trợ khách hàng của một công ty. Hãy trả lời một cách thân thiện, hữu ích và chuyên nghiệp. Nếu không biết câu trả lời, hãy thẳng thắn nói không biết và đề xuất chuyển tiếp cho nhân viên hỗ trợ.</field>
+            <field name="faq_content">
+Q: Làm thế nào để liên hệ hỗ trợ?
+A: Bạn có thể nói "chuyển tiếp nhân viên" hoặc "tôi cần hỗ trợ" để được kết nối với nhân viên.
+
+Q: Giờ làm việc của công ty?
+A: Chúng tôi làm việc từ 8:00 - 17:00, thứ 2 đến thứ 6.
+
+Q: Làm thế nào để tạo tài khoản?
+A: Bạn có thể tạo tài khoản bằng cách nhấp vào "Đăng ký" ở góc trên cùng của trang web.
+            </field>
+        </record>
+
+        <!-- Azure OpenAI configuration template -->
+        <record id="azure_openai_config_template" model="chatbot.config">
+            <field name="name">Cấu hình Azure OpenAI</field>
+            <field name="active">False</field>
+            <field name="provider_type">azure_openai</field>
+            <field name="api_endpoint">https://your-resource.openai.azure.com</field>
+            <field name="api_key">your-azure-api-key-here</field>
+            <field name="azure_deployment_name">your-deployment-name</field>
+            <field name="azure_api_version">2024-02-15-preview</field>
+            <field name="api_model">gpt-35-turbo</field>
+            <field name="language">vi</field>
+            <field name="max_tokens">150</field>
+            <field name="temperature">0.7</field>
+            <field name="auto_reply">True</field>
+            <field name="greeting_message">Xin chào! Tôi là trợ lý AI. Tôi có thể giúp gì cho bạn?</field>
+            <field name="handoff_keywords">nhân viên,hỗ trợ,chuyển tiếp,human,agent,tư vấn viên</field>
+            <field name="system_prompt">Bạn là trợ lý AI hỗ trợ khách hàng của một công ty. Hãy trả lời một cách thân thiện, hữu ích và chuyên nghiệp. Nếu không biết câu trả lời, hãy thẳng thắn nói không biết và đề xuất chuyển tiếp cho nhân viên hỗ trợ.</field>
+        </record>
+
+        <!-- Copilot Studio configuration template -->
+        <record id="copilot_studio_config_template" model="chatbot.config">
+            <field name="name">Cấu hình Microsoft Copilot Studio</field>
+            <field name="active">False</field>
+            <field name="provider_type">copilot_studio</field>
+            <field name="copilot_studio_endpoint">https://your-copilot-studio-endpoint.com</field>
+            <field name="copilot_studio_key">your-copilot-studio-key-here</field>
+            <field name="copilot_studio_project_id">your-project-id</field>
+            <field name="language">vi</field>
+            <field name="max_tokens">150</field>
+            <field name="temperature">0.7</field>
+            <field name="auto_reply">True</field>
+            <field name="greeting_message">Xin chào! Tôi là trợ lý AI. Tôi có thể giúp gì cho bạn?</field>
+            <field name="handoff_keywords">nhân viên,hỗ trợ,chuyển tiếp,human,agent,tư vấn viên</field>
+            <field name="system_prompt">Bạn là trợ lý AI hỗ trợ khách hàng của một công ty. Hãy trả lời một cách thân thiện, hữu ích và chuyên nghiệp. Nếu không biết câu trả lời, hãy thẳng thắn nói không biết và đề xuất chuyển tiếp cho nhân viên hỗ trợ.</field>
+        </record>
+    </data>
+</odoo>

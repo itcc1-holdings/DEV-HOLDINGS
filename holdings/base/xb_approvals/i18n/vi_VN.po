@@ -1,0 +1,1750 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_approvals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240730\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-08-23 02:34+0000\n"
+"PO-Revision-Date: 2024-08-27 10:41+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.1\n"
+
+#. module: xb_approvals
+#: model:res.groups,comment:xb_approvals.group_approval_officer
+msgid ""
+"\n"
+"\t\t\tA user that belongs to this group can approve their subordinates approval\n"
+"\t\t\trequests and the other requests that specify him as an approver"
+msgstr ""
+"\n"
+"\t\t\t\tNgười dùng thuộc nhóm này có thể duyệt các đề nghị phê duyệt của cấp dưới\n"
+"\t\t\t\tvà các đề nghị phê duyệt mà người đó được chỉ định duyệt"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "%(name)s"
+msgstr "%(name)s"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "<span class=\"fa fa-warning\" title=\"Invalid minimum approvals\"/>"
+msgstr "<span class=\"fa fa-warning\" title=\"Số phê duyệt tối thiểu không hợp lệ\"/>"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_needaction
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_needaction
+msgid "Action Needed"
+msgstr "Cần có hành động"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__active
+msgid "Active"
+msgstr "Có hiệu lực"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_ids
+msgid "Activities"
+msgstr "Hoạt động"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_mail_activity
+msgid "Activity"
+msgstr "Hoạt động"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Ngoại lệ của hoạt động"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_state
+msgid "Activity State"
+msgstr "Trạng thái hoạt động"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Kiểu biểu tượng hoạt động"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__has_product
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__has_product
+msgid "Additional products that should be specified on the request."
+msgstr "Các sản phẩm bổ sung cần được chỉ định trong yêu cầu."
+
+#. module: xb_approvals
+#: model:res.groups,name:xb_approvals.group_approval_admin
+msgid "Administrator"
+msgstr "Quản trị viên"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_all
+#: model:ir.ui.menu,name:xb_approvals.approval_request_menu
+msgid "All Approvals"
+msgstr "Tất cả đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__amount
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__has_reference
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__has_reference
+msgid "An additional reference that should be specified on the request."
+msgstr "Một tham chiếu bổ sung cần được chỉ định trong yêu cầu."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "An user may not be in the approver list multiple times."
+msgstr "Một nhân viên không được có trong danh sách phê duyệt nhiều lần."
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approval_root_menu
+#: model:mail.activity.type,name:xb_approvals.mail_act_approval
+#: model:mail.activity.type,name:xb_approvals.mail_activity_data_approval
+msgid "Approval"
+msgstr "Phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_type_category_action
+#: model:ir.ui.menu,name:xb_approvals.approval_request_type_category_menu_configuration
+msgid "Approval Categories"
+msgstr "Danh mục đề nghị phê duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.view_approval_request_confirm_wizard_form
+msgid "Approval Confirm"
+msgstr "Xác nhận"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Approval Process"
+msgstr "Quy trình phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__progress
+msgid "Approval Progress"
+msgstr "Tiến trình phê duyệt"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_approver.py:0
+#, python-format
+msgid "Approval Refuse"
+msgstr "Từ chối phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__approval_request_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__request_ids
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Approval Request"
+msgstr "Đề nghị phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_confirm
+msgid "Approval Request Confirm"
+msgstr "Trình Xác nhận Phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_type_action
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_tree_view
+msgid "Approval Request Types"
+msgstr "Kiểu đề nghị phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_type_2_request_all_action
+msgid "Approval Requests"
+msgstr "Đề nghị phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__title
+msgid "Approval Subject"
+msgstr "Chủ đề phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approval_type_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Approval Type"
+msgstr "Kiểu phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_type_approver
+msgid "Approval Type Approver"
+msgstr "Loại phê duyệt: người phê duyệt "
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_type_category
+msgid "Approval Type Categories"
+msgstr "Danh mục kiểu phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_type
+#: model:ir.ui.menu,name:xb_approvals.approval_request_type_menu_configuration
+msgid "Approval Types"
+msgstr "Loại phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__progress
+msgid "Approval progress of the current request in percentages."
+msgstr "Tiến trình phê duyệt của đề nghị phê duyệt tính theo phần trăm."
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.res_config_settings_view_form
+msgid "Approvals"
+msgstr "Phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_to_review
+#: model:ir.ui.menu,name:xb_approvals.approval_request_to_review_menu
+msgid "Approvals to Review"
+msgstr "Các phê duyệt cần xem xét"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_approved_from_type
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_to_review_from_type
+msgid "Approvals to review"
+msgstr "Các phê duyệt cần xem xét"
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/approval.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+#, python-format
+msgid "Approve"
+msgstr "Duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__approved
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__approved
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__approved
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__validate
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Approved"
+msgstr "Được phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approved_date
+msgid "Approved Date"
+msgstr "Ngày duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__approved_requests_count
+msgid "Approved Requests"
+msgstr "Đề nghị được duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "Approved:"
+msgstr "Được phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__user_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__approver_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__user_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Approver"
+msgstr "Người phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_confirm__type__refuse
+msgid "Approver Refuse"
+msgstr "Người phê duyệt từ chối"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__user_ids
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Approvers"
+msgstr "Người phê duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Attach Document"
+msgstr "Đính kèm tài liệu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_attachment_count
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số lượng tập tin đính kèm"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Back To New"
+msgstr "Trả về Mới"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__change_request_owner
+msgid "Can Change Request Owner"
+msgstr "Có thể thay đổi người yêu cầu phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__can_edit
+msgid "Can Edit"
+msgstr "Có thể thay đổi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__can_edit_user_id
+msgid "Can Edit User"
+msgstr "Có thể thay đổi nhân viên"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__cancel
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.view_approval_request_confirm_wizard_form
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__cancel
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__cancel
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__cancel
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__product_uom_category_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__category_id
+msgid "Category"
+msgstr "Danh mục"
+
+#. module: xb_approvals
+#: model:ir.model.constraint,message:xb_approvals.constraint_approval_request_type_category_unique_name
+msgid "Category name must be unique"
+msgstr "Tên danh mục phải là duy nhất"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__chief_officer_approval
+msgid "Chief Officer Approval"
+msgstr "Phê duyệt của Giám đốc điều hành"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequence_code
+msgid "Code"
+msgstr "Mã"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approval_config_menu
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "Configuration"
+msgstr "Cấu hình"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__partner_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Contact"
+msgstr "Liên hệ"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__manager_approval
+msgid ""
+"Control how the manager of the employee get involved in approval process of the requests of this type.\n"
+"* None: The manager will not involve.\n"
+"* Optional: The manager will be one of the approvers but he is not required to approve; The request still can get approved if all the required approvers approve it and the minimum approvals condition is met.\n"
+"* Required: The manager will be one of the required approvers of the request. It means that the request will not be able to get approved without the manager's approval.\n"
+"NOTE: An employee manager here mentioned here is a user who belongs to the group `Team Approver` and links to an employee that is either direct or indirect manager of the current employee. A manager that is not a member of Team Approver will not be able to approve requests."
+msgstr ""
+"Kiểm soát các thức người quản lý của nhân viên tham gia vào quá trình phê duyệt các đề nghị phê duyệt của kiểu này.\n"
+"* Không ai: Người quản lý của nhân viên sẽ không tham gia vào quá trình phê duyệt.\n"
+"* Tùy chọn: Người quản lý của nhân viên sẽ là một trong số những người phê duyệt nhưng không phải là người phê duyệt bắt buộc. Đề nghị vẫn có thể được duyệt nếu tất cả những người phê duyệt bắt buộc đã duyệt và thỏa mãn điều kiện tổng số người phê duyệt tối thiểu.\n"
+"* Bắt buộc: Người quản lý của nhân viên là một trong những người phê duyệt bắt buộc. Điều đó có nghĩa là nếu người quản lý không duyệt thì đề nghị sẽ không thể được duyệt.\n"
+"CHÚ Ý: Người quản lý đề cập ở đây là một người dùng thuộc nhóm `Duyệt cho Nhóm` và có liên kết đến một nhân viên mà là người quản lý trực tiếp hoặc gián tiếp đầu tiên của nhân viên. Người quản lý của nhân viên mà không có quyền Duyệt cho nhóm sẽ không được tính vào trong các đề nghị phê duyệt của nhân viên."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_product_line__product_uom_category_id
+msgid "Conversion between Units of Measure can only occur if they belong to the same category. The conversion will be made based on the ratios."
+msgstr "Chuyển đổi giữa các đơn vị tính chỉ có thể xảy ra nếu chúng thuộc cùng một loại. Việc chuyển đổi sẽ được thực hiện dựa trên tỷ lệ."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__count
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Count"
+msgstr "Số lượng (số đếm)"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__create_date
+msgid "Created on"
+msgstr "Thời điểm tạo"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__currency_id
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_type_kanban
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__date
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Date"
+msgstr "Ngày đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_confirmed
+msgid "Date Confirmed"
+msgstr "Ngày xác nhận"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_done
+msgid "Date Done"
+msgstr "Ngày hoàn thành"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_end
+msgid "Date end"
+msgstr "Ngày kết thúc"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_start
+msgid "Date start"
+msgstr "Ngày bắt đầu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__days_to_approve
+msgid "Days to Approve"
+msgstr "Số ngày để Duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__deadline
+msgid "Deadline"
+msgstr "Hạn chót"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+msgid "Delete"
+msgstr "Xóa"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__department_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__department_manager_approval
+msgid "Department Manager Approval"
+msgstr "Phê duyệt của Trưởng phòng ban"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__description
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__description
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__description
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#, python-format
+msgid "Discard"
+msgstr "Hủy bỏ"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__requirer_document
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__requirer_document
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Documents"
+msgstr "Tài liệu"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__done
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__done
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Done"
+msgstr "Hoàn thành"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__draft
+msgid "Draft"
+msgstr "Mới"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+msgid "Edit Request"
+msgstr "Sửa đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__employee_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__employee_id
+msgid "Employee who is responsible for this approval request"
+msgstr "Nhân viên chịu trách nhiệm cho đơn đề nghị phê duyệt này"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__existing_request_user_ids
+msgid "Existing Request User"
+msgstr "Existing Request User"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__existing_user_ids
+msgid "Existing User"
+msgstr "Existing User"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_line
+#: model:ir.model,name:xb_approvals.model_approval_state_mixin
+msgid "Exists for easy migrate model remove"
+msgstr "Dòng Phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_request_approval_user_line
+msgid "Exists for easy migrate model rename"
+msgstr "Yêu cầu người duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Fields"
+msgstr "Trường"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_follower_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_partner_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Các đối tác)"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font biểu tượng ví dụ: fa-tasks"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_confirm__type__force
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#, python-format
+msgid "Force Approval"
+msgstr "Buộc phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__forcing_approver_id
+msgid "Forcing Approver"
+msgstr "Người buộc phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__forcing_reason
+msgid "Forcing Reason"
+msgstr "Lý do buộc phê duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "From:"
+msgstr "Từ:"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/res_company.py:0
+#, python-format
+msgid "General"
+msgstr "Chung chung"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__type__generic
+msgid "Generic"
+msgstr "Chung"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_access_to_request
+msgid "Has Access To Request"
+msgstr "Có quyền can thiệp vào đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_amount
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_amount
+msgid "Has Amount"
+msgstr "Có số tiền"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_partner
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_partner
+msgid "Has Contact"
+msgstr "Có liên hệ"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_count
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_count
+msgid "Has Count"
+msgstr "Có số lượng (số đếm)"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_date
+msgid "Has Date"
+msgstr "Có ngày"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_location
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_location
+msgid "Has Location"
+msgstr "Có địa điểm"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_message
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_number
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_number
+msgid "Has Number"
+msgstr "Có số thứ tự/vị trí"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_payment_method
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_payment_method
+msgid "Has Payment"
+msgstr "Có thanh toán"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_period
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_period
+msgid "Has Period"
+msgstr "Có khoảng thời gian"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_product
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_product
+msgid "Has Product"
+msgstr "Có sản phẩm"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_quantity
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_quantity
+msgid "Has Quantity"
+msgstr "Có số lượng"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_reference
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_reference
+msgid "Has Reference"
+msgstr "Có tham chiếu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_to_location
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_to_location
+msgid "Has To Location"
+msgstr "Có điểm đến"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "I approved"
+msgstr "Tôi đã duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "I refused"
+msgstr "Tôi đã từ chối"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__id
+msgid "ID"
+msgstr "Định danh"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_exception_icon
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Biểu tượng để chỉ ra một hoạt động ngoại lệ."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_needaction
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu đánh dấu chọn, các thông điệp mới yêu cầu sự có mặt của bạn."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_has_error
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_has_sms_error
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_has_error
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu có đánh dấu, một số thông điệp có lỗi về việc gửi đi."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__sequential_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__sequential_approvals
+msgid "If enabled, approvers will be suggested to approve the requests of this type sequentially."
+msgstr "Nếu kích hoạt, những người phê duyệt sẽ được gợi ý phê duyệt các đề nghị duyệt của kiểu này một cách tuần tự."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__required
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type_approver__required
+msgid "If enabled, the related approval requests require this user to approve."
+msgstr "Nếu kích hoạt, các đề nghị phê duyệt liên quan yêu cầu bắt buộc người này duyệt."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approval_type_image
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__image
+msgid "Image"
+msgstr "Ảnh"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__next_approver_id
+msgid "In a sequential approval, the next approver to approve the request."
+msgstr "Người có quyền phê duyệt tiếp theo sẽ thực hiện phê duyệt."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_is_follower
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__last_approver_id
+msgid "Last Approver"
+msgstr "Người đã duyệt gần đây nhất"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối"
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "Let's go to the"
+msgstr "Hãy đi đến menu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__location
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Location"
+msgstr "Điểm đi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Tệp đính kèm chính"
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.request_root_menu
+msgid "Manager"
+msgstr "Quản lý"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__manager_approval
+msgid "Manager Approval"
+msgstr "Phê duyệt của Quản lý trực tiếp"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Mark as Done"
+msgstr "Đánh dấu hoàn thành"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_has_error
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Có Lỗi Gửi Thông điệp"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_ids
+msgid "Messages"
+msgstr "Thông điệp"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "Minimum Approval must be equal or superior to the sum of required Approvers."
+msgstr "Giá trị trường Phê duyệt tối thiểu phải bằng hoặc lớn hơn tổng số người phê duyệt đề nghị."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__minimum_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__minimum_approvals
+msgid "Minimum Approvals"
+msgstr "Số lượt phê duyệt tối thiểu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__minimum_approvals_exceed_warning
+msgid "Minimum Approvals Exceed Warning"
+msgstr "Cảnh báo vượt quá Số lượt phê duyệt tối thiểu"
+
+#. module: xb_approvals
+#: model:ir.model.constraint,message:xb_approvals.constraint_approval_request_type_minimum_approvals_check
+msgid "Minimum approvals must be greater than zero"
+msgstr "Số lượt phê duyệt tối thiểu phải lớn hơn không"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__minimum_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__minimum_approvals
+msgid ""
+"Minimum number of people authorized to approve.\n"
+"If the Creator Approval having Manager Required value is:\n"
+"* Required: minimum number of approvers plus one.\n"
+"* None or Optional : the number of approvers remains the same.\n"
+"NOTE: Minimum number of approvers must be greater than or equal to the total number of required approvers."
+msgstr ""
+"Số lượng tối thiểu người được ủy quyền phê duyệt.\n"
+"Nếu phê duyệt người tạo có giá trị Yêu cầu Quản lý là:\n"
+"* Yêu cầu: số lượng phê duyệt tối thiểu cộng với một.\n"
+"* Không hoặc Tùy chọn: số lượng phê duyệt vẫn giữ nguyên.\n"
+"LƯU Ý 1: Áp dụng tương tự với Yêu cầu Trưởng phòng và Giám đốc điều hành.\n"
+"LƯU Ý 2: Số lượng phê duyệt tối thiểu phải lớn hơn hoặc bằng tổng số người phê duyệt yêu cầu."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__last_approver_id
+msgid "Most recent approver : only take approvers agree approve."
+msgstr "Người phê duyệt gần đây nhất: chỉ lấy người phê duyệt chấp thuận phê duyệt."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Hạn hành động của tôi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__my_state
+msgid "My Approval Status"
+msgstr "Tình trạng tôi phê duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "My Approvals to Review"
+msgstr "Các phê duyệt cần tôi xem xét"
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action
+#: model:ir.ui.menu,name:xb_approvals.approval_request_menu_my
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "My Requests"
+msgstr "Đề nghị của tôi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__new
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__new
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+#, python-format
+msgid "New"
+msgstr "Mới"
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approval_request_type_menu
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "New Request"
+msgstr "Tạo đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện theo lịch cho hoạt động tiếp theo"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Hạn chót lần hành động kế tiếp"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Tóm tắt hoạt động tiếp theo"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Kiểu hành động kế tiếp"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__next_approver_id
+msgid "Next Approver"
+msgstr "Người phê duyệt tiếp theo"
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "No Approvals"
+msgstr "Không có phê duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+msgid "No Approvals Requests"
+msgstr "Không có đề nghị phê duyệt"
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_approved_from_type
+msgid "No approved approvals"
+msgstr "Không có phê duyệt cần xem xét"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.res_config_settings_view_form
+msgid "No available"
+msgstr "Không có sẵn"
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_to_review
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_to_review_from_type
+msgid "No new approvals to review"
+msgstr "Các phê duyệt cần tôi xem xét"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.res_config_settings_view_form
+msgid "No settings available for this module yet."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__chief_officer_approval__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__department_manager_approval__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_amount__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_count__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_date__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_location__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_number__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_partner__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_payment_method__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_period__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_product__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_quantity__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_reference__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_to_location__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__manager_approval__no
+msgid "None"
+msgstr "Không"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__number
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Number"
+msgstr "Số thứ tự/vị trí"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_needaction_counter
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng Hành động"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__attachment_number
+msgid "Number of Attachments"
+msgstr "Số lượng đính kèm"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_has_error_counter
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lượng lỗi"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_needaction_counter
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số thông điệp cần có hành động"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_has_error_counter
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số lượng các thông điệp có lỗi về gửi tin"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__request_to_validate_count
+msgid "Number of requests to validate"
+msgstr "Số lượng đề nghị cần xem xét"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__request_validated_count
+msgid "Number of requests validated"
+msgstr "Số lượng đề nghị đã duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__slots
+msgid "Number of slots for this approver"
+msgstr "Số lượng vị trí cho người phê duyệt này"
+
+#. module: xb_approvals
+#: model:res.groups,name:xb_approvals.group_approval_officer
+msgid "Officer"
+msgstr "Cán bộ"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Only requests that are not done can be canceled."
+msgstr "Chỉ các đề nghị chưa hoàn thành mới có thể bị hủy."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type_approver__user_id
+msgid "Only users that belong to the group Approval Officer can be added here."
+msgstr "Chỉ những người thuộc nhóm Cán bộ Phê duyệt mới có thể được thêm vào danh sách người phê duyệt."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Only users who are members of the group `%s` can force approval. Please contact your administrator."
+msgstr "Chỉ những người dùng là thành viên của nhóm %s mới có thể cưỡng chế phê duyệt. Vui lòng liên hệ với quản trị viên của bạn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Only users who are members of the group `%s` can set as not done. Please contact your administrator."
+msgstr "Chỉ những người dùng là thành viên của nhóm %s mới có thể thiết lập lại là chưa hoàn thành. Vui lòng liên hệ với quản trị viên của bạn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Operator `%s` not supported."
+msgstr "Toán tử `%s` không được hỗ trợ."
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__chief_officer_approval__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__department_manager_approval__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_amount__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_count__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_date__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_location__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_number__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_partner__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_payment_method__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_period__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_product__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_quantity__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_reference__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_to_location__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__manager_approval__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_description__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_document__optional
+msgid "Optional"
+msgstr "Tuỳ chọn"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Other Info"
+msgstr "Thông tin khác"
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approvals_approval_menu
+msgid "Overview"
+msgstr "Tổng quan"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Payment"
+msgstr "Thanh toán"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Period"
+msgstr "Giai đoạn"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Please define a sequence on the type \"%s\"."
+msgstr "Vui lòng tạo một mã trình tự trên loại \"%s\"."
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.view_approval_request_confirm_wizard_form
+msgid "Process"
+msgstr "Thực hiện"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Product"
+msgstr "Sản phẩm"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_product_line
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__product_line_ids
+msgid "Product Line"
+msgstr "Dòng sản phẩm"
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approvals_menu_product_variant
+msgid "Product Variants"
+msgstr "Biến thể sản phẩm"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__product_id
+#: model:ir.ui.menu,name:xb_approvals.approvals_menu_product
+#: model:ir.ui.menu,name:xb_approvals.approvals_menu_product_template
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_kanban_mobile_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_line_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_line_view_tree
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_line_view_tree_independent
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Products"
+msgstr "Sản phẩm"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__quantity
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__quantity
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__rating_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__reason
+#, python-format
+msgid "Reason"
+msgstr "Lý do"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__reference
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Reference"
+msgstr "Tham chiếu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequence_id
+msgid "Reference Sequence"
+msgstr "Reference Sequence"
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#: code:addons/xb_approvals/static/src/web/activity/approval.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+#, python-format
+msgid "Refuse"
+msgstr "Từ chối"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__refuse_reason
+msgid "Refuse Reason"
+msgstr "Lý do từ chối"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__refused
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__refused
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__refused
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__refuse
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Refused"
+msgstr "Bị từ chối"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__request_owner_id
+msgid "Related user name for the resource to manage its access."
+msgstr "Tên người dùng liên quan cho tài nguyên để quản lý quyền truy cập của nó."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__approval_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__approval_id
+msgid "Request"
+msgstr "Đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_approver
+msgid "Request Approval User"
+msgstr "Yêu cầu người duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approver_ids
+msgid "Request Approvers"
+msgstr "Yêu cầu người duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__requirer_description
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__requirer_description
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Request Description"
+msgstr "Mô tả đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__request_owner_id
+msgid "Request Owner"
+msgstr "Người đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__request_type_id
+msgid "Request Type"
+msgstr "Kiểu yêu cầu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__requests_count
+msgid "Requests Count"
+msgstr "SL Đề nghị"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__required
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__chief_officer_approval__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__department_manager_approval__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_amount__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_count__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_date__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_location__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_number__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_partner__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_payment_method__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_period__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_product__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_quantity__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_reference__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_to_location__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__manager_approval__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_description__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_document__required
+msgid "Required"
+msgstr "Bắt buộc"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_user_id
+msgid "Responsible User"
+msgstr "Người chịu trách nhiệm"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_has_sms_error
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Có lỗi gửi SMS"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__department_id
+msgid "Select a department of employee"
+msgstr "Chọn phòng ban của nhân viên"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__sequence
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequence
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__sequence
+#, python-format
+msgid "Sequence"
+msgstr "Thứ tự"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__sequential_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequential_approvals
+msgid "Sequential Approvals"
+msgstr "Duyệt theo trình tự"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "Sequential approvals is not allowed for the request type that has optional approvers."
+msgstr "Phê duyệt tuần tự không được phép cho loại đề nghị có người phê duyệt dạng tùy chọn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "Sequential approvals is not allowed for the request type that has optional chief officer approval."
+msgstr "Phê duyệt tuần tự không được phép cho loại đề nghị có phê duyệt của Giám đốc điều hành dạng tùy chọn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "Sequential approvals is not allowed for the request type that has optional department manager approval."
+msgstr "Phê duyệt tuần tự không được phép cho loại đề nghị có phê duyệt của Trưởng phòng dạng tùy chọn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "Sequential approvals is not allowed for the request type that has optional manager approval."
+msgstr "Phê duyệt tuần tự không được phép cho loại đề nghị có phê duyệt của Quản lý dạng tùy chọn."
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.action_xb_approvals_settings
+#: model:ir.ui.menu,name:xb_approvals.menu_xb_approvals_settings
+msgid "Settings"
+msgstr "Thiết lập"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Show requests that are waiting for your approval."
+msgstr "Hiển thị các đề nghị mà đang chờ bạn phê duyệt."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__can_edit_user_id
+msgid "Simple users should not be able to remove themselves as approvers because they will lose access to the record if they misclick."
+msgstr "Người dùng đơn giản không nên có khả năng loại bỏ chính họ khỏi danh sách phê duyệt vì họ sẽ mất quyền truy cập vào hồ sơ nếu nhấn nhầm."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__slots
+msgid "Slots"
+msgstr "Vị trí"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__approver_ids
+msgid "Specify approvers for requests of this type."
+msgstr "Xác định người phê duyệt cho các đề nghị phê duyệt của kiểu này."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_line__state
+msgid "State"
+msgstr "Tình trạng"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__state
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__state
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Status"
+msgstr "Tình trạng"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Trạng thái dựa trên hoạt động\n"
+"Quá hạn: Ngày đến hạn đã trôi qua\n"
+"Hôm nay: Hôm nay là ngày phải thực hiện\n"
+"Đã hoạch định: Các hoạt động trong tương lai."
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Submit"
+msgstr "Trình"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__pending
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Submitted"
+msgstr "Đã Trình"
+
+#. module: xb_approvals
+#: model:res.groups,name:xb_approvals.group_approval_team_leader
+msgid "Team Approver (Not Used)"
+msgstr "Duyệt cho Nhóm"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__my_state
+msgid "The approval status and progress of the person authorized to approve each request made."
+msgstr "Trạng thái phê duyệt và tiến độ phê duyệt của người được phân quyền phê duyệt với mỗi yêu cầu tạo ra."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__deadline
+msgid "The date by which this request should get fully approved."
+msgstr "Ngày mà tính đến đó đề nghị này phải được phê duyệt đầy đủ."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__date
+msgid "The latest date and time at which the approver takes action of either refusing or approving the request."
+msgstr "Ngày giờ gần nhất mà người duyệt này có hành động duyệt hoặc từ chối đề nghị phê duyệt."
+
+#. module: xb_approvals
+#: model:ir.model.constraint,message:xb_approvals.constraint_request_approval_user_line_check_slots
+msgid "The number of slots must be greater than 0."
+msgstr "Số lượng vị trí phải lớn hơn không."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__days_to_approve
+msgid "The required number of days for approvers to approve the requests of this type. In other words, this number will be used to calculate approval deadline for the requests of this type."
+msgstr "Tổng số ngày yêu cầu cho những người phê duyệt để có thể duyệt các đề nghị của kiểu này. Nói cách khác, đây chính là số ngày dùng để tính ra hạn chót phê duyệt đối với các đề nghị phê duyệt của kiểu này."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "The start date must be earlier than the end date."
+msgstr "Ngày bắt đầu phải sớm hơn ngày kết thúc."
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__forcing_approver_id
+msgid "The user who forced the request to be approved without waiting for others' action."
+msgstr "Người mà đã bắt buộc đề nghị này sang trạng thái được duyệt mà không đợi những người duyệt khác."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by the chief officer. The chief officer is not in the approvers list."
+msgstr "Đề nghị này cần được phê duyệt bởi giám đốc điều hành. Giám đốc điều hành không có trong danh sách người phê duyệt."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by the chief officer. There is no manager linked to the parent department."
+msgstr "Đề nghị này cần được phê duyệt bởi giám đốc điều hành. Không có Trưởng phòng liên kết với phòng ban cha."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by the chief officer. There is no parent department linked to the department."
+msgstr "Đề nghị này cần được phê duyệt bởi giám đốc điều hành. Không có phòng ban cha liên kết với phòng ban của người đề nghị."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by the chief officer. There is no user linked to the parent department manager."
+msgstr "Đề nghị này cần được phê duyệt bởi giám đốc điều hành. Không có người dùng liên kết với Trưởng phòng của phòng ban cha."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by the department manager. The department manager is not in the approvers list."
+msgstr "Đề nghị này cần được phê duyệt bởi trưởng phòng. Trưởng phòng không có trong danh sách người phê duyệt."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by the department manager. There is no manager linked to the department."
+msgstr "Đề nghị này cần được phê duyệt bởi trưởng phòng. Không có Trưởng phòng liên kết với phòng ban."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by the department manager. There is no user linked to the department manager."
+msgstr "Đề nghị này cần được phê duyệt bởi trưởng phòng. Không có người dùng liên kết với Trưởng phòng."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by your manager. There is no manager linked to your employee profile."
+msgstr "Đề nghị này cần được phê duyệt bởi quản lý của bạn. Không có quản lý liên kết với Hồ sơ nhân viên của bạn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by your manager. There is no user linked to your manager."
+msgstr "Đề nghị này cần được phê duyệt bởi quản lý của bạn. Không có người dùng liên kết với quản lý của bạn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "This request needs to be approved by your manager. Your manager is not in the approvers list."
+msgstr "Đề nghị này cần được phê duyệt bởi quản lý của bạn. Quản lý của bạn không có trong danh sách người phê duyệt."
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__name
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_tree_view
+msgid "Title"
+msgstr "Tiêu đề"
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/approval.xml:0
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__pending
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__pending
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__confirm
+#, python-format
+msgid "To Approve"
+msgstr "Chờ duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__to_location
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "To Location"
+msgstr "Điểm đến"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "To Review:"
+msgstr "Cần xem xét:"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__new
+msgid "To Submit"
+msgstr "Mới"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__type
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__type
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__type
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_tree_view
+msgid "Type"
+msgstr "Kiểu"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__type_approver
+msgid "Type Approver"
+msgstr "Người phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__approver_ids
+msgid "Type Approvers"
+msgstr "Danh sách người phê duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Loại hoạt động ngoại lệ trên hồ sơ."
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Undo"
+msgstr "Hoàn tác"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__product_uom_id
+msgid "Unit of Measure"
+msgstr "Đơn vị tính"
+
+#. module: xb_approvals
+#: model:res.groups,comment:xb_approvals.group_approval_team_leader
+msgid "Users belong to this group can approve their subordinates' approval requests"
+msgstr "Người dùng thuộc nhóm này có thể duyệt các đề nghị phê duyệt của cấp dưới"
+
+#. module: xb_approvals
+#: model:res.groups,comment:xb_approvals.group_approval_admin
+msgid "Users belong to this group have total control on this application"
+msgstr "Người dùng thuộc nhóm này sẽ có toàn quyền kiểm soát ứng dụng này"
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__waiting
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__waiting
+msgid "Waiting"
+msgstr "Chờ người khác duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__waiting_requests_count
+msgid "Waiting Approval Requests"
+msgstr "Đề nghị chờ duyệt"
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__website_message_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__website_message_ids
+msgid "Website Messages"
+msgstr "Thông báo trên trang web"
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__website_message_ids
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__website_message_ids
+msgid "Website communication history"
+msgstr "Lịch sử trao đổi qua trang web"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+msgid "Withdraw"
+msgstr "Rút lại"
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#, python-format
+msgid "Write Reason"
+msgstr "Viết lý do từ chối"
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You can only delete records which are in new status."
+msgstr "Bạn chỉ có thể xóa các bản ghi ở trạng thái mới."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You can only force approve requests that are in 'Submitted' status."
+msgstr "Bạn chỉ có thể cưỡng chế phê duyệt các yêu cầu ở trạng thái 'Đã trình'."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You can only reset requests that are in cancel status."
+msgstr "Bạn chỉ có thể đặt lại các đề nghị về mới ở trạng thái đã hủy."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You cannot approve before the previous approver."
+msgstr "Bạn không thể phê duyệt trước người phê duyệt trước đó."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You cannot assign the same approver multiple times on the same request."
+msgstr "Bạn không thể gán cùng một người phê duyệt nhiều lần cho cùng một đề nghị."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You have to add at least %s approvers to confirm your request."
+msgstr "Bạn cần có ít nhất %s người phê duyệt đề trình đề nghị phê duyệt của bạn."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You have to attach at lease one document."
+msgstr "Bạn phải đính kèm ít nhất một tài liệu."
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "Your minimum approval exceeds the total of default approvers. Please either reduce the Minimum Approvals or add more approvers."
+msgstr "Số lượt phê duyệt tối thiểu lớn hơn tổng số người phê duyệt mặc định trong danh sách người phê duyệt. Hãy giảm số lượt phê duyệt tối thiểu hoặc tăng số người trong danh sách phê duyệt."
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "e.g. Beijing"
+msgstr "ví dụ: Hồ Chí Minh"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "e.g. Procurement"
+msgstr "ví dụ: Mua sắm"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "e.g. Shanghai"
+msgstr "ví dụ: Hà Nội"
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "menu"
+msgstr "."
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "new request"
+msgstr "đề nghị mới"
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "to:"
+msgstr "đến:"

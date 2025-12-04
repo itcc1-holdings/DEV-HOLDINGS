@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extend Calendar Event Form -->
+        <record id="view_calendar_event_form_inherit" model="ir.ui.view">
+            <field name="name">calendar.event.form.inherit</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+            <field name="arch" type="xml">
+                <field name="categ_ids" position="after">
+                    <field name="microsoft_calendar_id"/>
+                    <field name="is_primary_calendar" readonly="1"/>
+                    <field name="is_readonly" readonly="1"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Extend Calendar Event Tree -->
+        <record id="view_calendar_event_tree_inherit" model="ir.ui.view">
+            <field name="name">calendar.event.tree.inherit</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_tree"/>
+            <field name="arch" type="xml">
+                <field name="start" position="after">
+                    <field name="microsoft_calendar_id"/>
+                    <field name="is_primary_calendar"/>
+                    <field name="is_readonly"/>
+                    <field name="microsoft_id"/>
+                </field>
+            </field>
+        </record>
+
+   
+    </data>
+</odoo> 

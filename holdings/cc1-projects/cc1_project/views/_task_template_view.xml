@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="task_template_form_view_inherit" model="ir.ui.view">
+        <field name="name">project.task.template.form.inherit</field>
+        <field name="model">project.task.template</field>
+        <field name="inherit_id" ref="xb_project_template.task_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='creator_id']" position="after">
+                <field name="report_to_ids" widget="many2many_tags"/>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="team_id"/>
+                <field name="domain_assigned_to" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="domain">domain_assigned_to</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

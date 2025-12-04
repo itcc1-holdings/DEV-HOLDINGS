@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="xb_document_base.DocumentListRenderer" owl="1" t-inherit-mode="primary" t-inherit="web.ListRenderer">
+        <!-- Before the first t-foreach -->
+        <!-- <xpath expr="//div[@t-ref='root']" position="after">
+            <RightSideBar/>
+            <ChatterContainer
+                    t-if="state.showChatter"
+                    hasActivities="true"
+                    hasFollowers="true"
+                    hasMessageList="true"
+                    isAttachmentBoxVisibleInitially="true"
+                    threadModel="threadModel"
+                    threadId="threadId"
+                    webRecord="state.webRecord"
+            />
+        </xpath> -->
+        <xpath expr="//div[@t-ref='root']" position="attributes">
+            <attribute
+                    name="class"
+                    add="document_list_renderer"
+                    separator=" "
+            />
+        </xpath>
+    </t>
+
+    <t t-name="xb_document_base.ListRenderer.RecordRow" owl="1" t-inherit-mode="primary"
+        t-inherit="web.ListRenderer.RecordRow">
+        <xpath expr="//CheckBox" position="attributes">
+            <attribute name="record">record</attribute>
+        </xpath>
+    </t>
+</templates>

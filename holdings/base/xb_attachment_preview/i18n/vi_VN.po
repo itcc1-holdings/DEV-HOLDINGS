@@ -1,0 +1,74 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_attachment_preview
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240513\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-30 02:01+0000\n"
+"PO-Revision-Date: 2024-07-30 11:13+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.1\n"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/js/attachment_preview.js:0
+#, python-format
+msgid "Accepted file extensions"
+msgstr "Định dạng tập tin được chấp nhận"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/xml/attachment_preview.xml:0
+#, python-format
+msgid "Attach"
+msgstr "Đính kèm"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/xml/attachment_preview.xml:0
+#, python-format
+msgid "Delete"
+msgstr "Xóa"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/xml/attachment_preview.xml:0
+#, python-format
+msgid "Preview"
+msgstr "Xem trước"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/js/attachment_preview.js:0
+#, python-format
+msgid "Preview PDF"
+msgstr "Xem trước PDF"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/xml/attachment_preview.xml:0
+#, python-format
+msgid "Uploaded"
+msgstr "Đã được tải lên"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/xml/attachment_preview.xml:0
+#, python-format
+msgid "Uploading"
+msgstr "Đang tải lên"
+
+#. module: xb_attachment_preview
+#. odoo-javascript
+#: code:addons/xb_attachment_preview/static/src/js/attachment_preview.js:0
+#, python-format
+msgid "Uploading error"
+msgstr "Tải lên bị lỗi"

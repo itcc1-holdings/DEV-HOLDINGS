@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_action_approval_rule_settings,Action Approval Rule (Settings),xb_web_approval.model_action_approval_rule,base.group_system,1,1,1,1
+access_action_approval_entry_user,Action Approval Entry (Users),xb_web_approval.model_action_approval_entry,base.group_user,1,0,1,1
+access_action_approval_entry_settings,Action Approval Entry (Settings),xb_web_approval.model_action_approval_entry,base.group_system,1,0,1,1
+access_action_approval_request_settings,Action Approval Requests (Settings),xb_web_approval.model_action_approval_request,base.group_system,1,1,1,1

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="microsoft_todo_task_view_form" model="ir.ui.view">
+            <field name="name">microsoft.todo.task.view.form</field>
+            <field name="model">microsoft.todo.task</field>
+            <field name="arch" type="xml">
+                <form string="Microsoft Todo Task View">
+                    <header>
+                        <!-- <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"/>
+                             <button name="action_cancel" string="Cancel" type="object"/>
+                             <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/> -->
+                     </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="due_date" />
+                            <field name="completed_date" />
+                            <field name="status" />
+                            <field name="importance" />
+                            <field name="sensitivity" />
+                        </group>
+                        <notebook>
+                            <page string="General Information">
+                                <group>
+                                    <group>
+                                        <field name="microsoft_task_id"/>
+                                        <field name="microsoft_sync_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="microsoft_sync_status"/>
+                                        <field name="todo_id"/>
+                                        <field name="is_deleted"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Notes">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        
+        <!-- List View -->
+        <record id="microsoft_todo_task_view_list" model="ir.ui.view">
+            <field name="name">microsoft.todo.task.view.list</field>
+            <field name="model">microsoft.todo.task</field>
+            <field name="arch" type="xml">
+                <tree string="Microsoft Todo Task View" decoration-info="status=='not_started'" decoration-success="status=='completed'" decoration-warning="status=='in_progress'">
+                    <field name="name"/>
+                    <field name="status"/>
+                    <field name="importance"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Search View -->
+        <record id="microsoft_todo_task_view_search" model="ir.ui.view">
+            <field name="name">microsoft.todo.task.view.search</field>
+            <field name="model">microsoft.todo.task</field>
+            <field name="arch" type="xml">
+                <search string="Search Microsoft Todo Task View">
+                    <field name="name"/>
+                    <field name="microsoft_task_id"/>
+                    <separator/>
+                    <filter string="Not Started" name="not_started" domain="[('status','=','not_started')]"/>
+                    <filter string="In Progress" name="in_progress" domain="[('status','=','in_progress')]"/>
+                    <filter string="Completed" name="completed" domain="[('status','=','completed')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Status" name="groupby_status" context="{'group_by': 'status'}"/>
+                        <filter string="Creation Date" name="groupby_create_date" context="{'group_by': 'create_date:month'}"/>
+                        <filter string="Todo List" name="groupby_todo_list" context="{'group_by': 'todo_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Kanban View -->
+        <record id="microsoft_todo_task_view_kanban" model="ir.ui.view">
+            <field name="name">microsoft.todo.task.view.kanban</field>
+            <field name="model">microsoft.todo.task</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="Status" class="o_kanban_small_column" sample="1">
+                    <field name="name"/>
+                    <field name="importance"/>
+                    <field name="due_date"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="o_kanban_tags_section">
+                                        <ul>
+                                            <li><field name="importance"/></li>
+                                            <li><field name="due_date"/></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Actions -->
+        <record id="action_microsoft_todo_task_view" model="ir.actions.act_window">
+            <field name="name">Microsoft Todo Task View</field>
+            <field name="res_model">microsoft.todo.task</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="context">{"group_by": ["todo_id", "status"]}</field>
+            <field name="search_view_id" ref="microsoft_todo_task_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first microsoft todo_task_view!
+                </p>
+            </field>
+        </record>
+        
+        <!-- Menu -->
+        <menuitem id="menu_microsoft_todo_task_view"
+                  parent="microsoft_office_base.menu_microsoft_office_base_root"
+                  name="Tasks"
+                  action="action_microsoft_todo_task_view"
+                  sequence="50"/>
+    </data>
+</odoo>

@@ -1,0 +1,654 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_approvals_configuration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-10-28 07:09+0000\n"
+"PO-Revision-Date: 2024-10-28 07:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid ""
+"\n"
+"Approval Type is not configured properly, contact your administrator for help!\n"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid ""
+"<code style=\"white-space: pre-wrap\">\n"
+"partner_name = record.name + '_code'\n"
+"env['res.partner'].create({'name': partner_name})\n"
+"</code>"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid ""
+"<code>UserError</code>: UserError Exception to use with <code>raise</code>"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "<code>env</code>: Odoo Environment on which the action is triggered"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid ""
+"<code>log(message, level='info')</code>:logging function to record debug "
+"information in <code>ir.logging</code> table"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid ""
+"<code>model</code>: Odoo Model of the record on which the action is "
+"triggered; is a void recordset"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid ""
+"<code>record</code>: record on which the action is triggered; may be be void"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__apply_for_model
+msgid "Apply for Model?"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model,name:xb_approvals_configuration.model_approval_request
+msgid "Approval Request"
+msgstr "Đề nghị Phê duyệt"
+
+#. module: xb_approvals_configuration
+#: model:ir.model,name:xb_approvals_configuration.model_approval_request_type
+msgid "Approval Types"
+msgstr "Kiểu phê duyệt"
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__test_approval__state__approve
+msgid "Approved"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__approve_python_code
+msgid "Approved Action"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.rework_approval_view_form
+msgid "Are you sure you want to rework this document ?"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__approval_request_type__next_move_policy__auto
+msgid "Automatically"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model,name:xb_approvals_configuration.model_base
+msgid "Base"
+msgstr "Cơ sở"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_popup
+msgid ""
+"Can not detect a state (or stage or status) field in Domain ! Please select "
+"it."
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.actions.act_window,name:xb_approvals_configuration.cancel_approval_action
+#: model:ir.model,name:xb_approvals_configuration.model_cancel_approval_wizard
+msgid "Cancel Approval"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.cancel_approval_view_form
+msgid "Cancel Request"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.actions.act_window,name:xb_approvals_configuration.change_approver_action
+#: model:ir.model,name:xb_approvals_configuration.model_change_approver
+msgid "Change Approver"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.cancel_approval_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.change_approver_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.request_approval_view_form
+msgid "Close"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_popup
+msgid "Configure"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__is_configured
+msgid "Configured?"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__constraint_field_names
+msgid "Constraint Field Names"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__constraint_field_ids
+msgid "Constraint Fields"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_cancel_approval_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__create_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_cancel_approval_wizard__create_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__create_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__create_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__create_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/wizard/request_approval.py:0
+#: code:addons/xb_approvals_configuration/wizard/request_approval.py:0
+#: code:addons/xb_approvals_configuration/wizard/rework_approval.py:0
+#, python-format
+msgid "Data is changed! Please refresh your browser in order to continue !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__group_ids
+msgid "Deputy Groups"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__description
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.request_approval_view_form
+msgid "Description"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Description Template"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_popup
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.rework_approval_view_form
+msgid "Discard"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_cancel_approval_wizard__display_name
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__display_name
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__display_name
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__display_name
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__domain
+msgid "Domain"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Domain is required !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Domain of an Approval type is not set properly!"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__test_approval__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Example of Python code"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__is_free_create
+msgid "Free Create?"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__group_ids
+msgid "Groups"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Help"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Help with Python expressions"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__hide_button
+msgid "Hide Buttons from Model View?"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__request_approval_wizard__priority__2
+msgid "High"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_cancel_approval_wizard__id
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__id
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__id
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__id
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Invalid python syntax"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__is_global
+msgid "Is Global"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_cancel_approval_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__write_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_cancel_approval_wizard__write_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__write_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__write_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__write_date
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__approval_request_type__next_move_policy__manu
+msgid "Manually"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__request_approval_wizard__priority__1
+msgid "Medium"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__model_id
+msgid "Model"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Model Settings"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/wizard/request_approval.py:0
+#, python-format
+msgid "My Requests"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__name
+msgid "Name"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__new_pic_id
+msgid "New Approver"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.test_approval_view_form3
+msgid "New name"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__next_move_ids
+msgid "Next Move"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__next_move_policy
+msgid "Next Move Policy"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__request_approval_wizard__priority__0
+msgid "Normal"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/wizard/change_approver.py:0
+#, python-format
+msgid "Not a Deputy user"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Not found the action !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.actions.server,name:xb_approvals_configuration.action_open_request
+msgid "Open My Approval Requests"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request__origin_ref
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__origin_ref
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__origin_ref
+msgid "Origin"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Possible Next Moves"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__priority
+msgid "Priority"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Python code"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_cancel_approval_wizard__reason
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_change_approver__reason
+msgid "Reason"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__test_approval__state__refuse
+msgid "Refused"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__refuse_python_code
+msgid "Refused Action"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.actions.act_window,name:xb_approvals_configuration.request_approval_action
+#: model:ir.model,name:xb_approvals_configuration.model_request_approval_wizard
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_4980
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.request_approval_view_form
+msgid "Request Approval"
+msgstr "Gửi yêu cầu phê duyệt"
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__request_date
+msgid "Request Date"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__request_tmpl
+msgid "Request Tmpl"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/wizard/request_approval.py:0
+#, python-format
+msgid "Request approval for {}"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/wizard/request_approval.py:0
+#, python-format
+msgid "Request has been created before !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_4980
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.rework_approval_view_form
+msgid "Rework"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.actions.act_window,name:xb_approvals_configuration.rework_approval_action
+#: model:ir.model,name:xb_approvals_configuration.model_rework_approval_wizard
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.rework_approval_view_form
+msgid "Rework Approval"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "Security"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Select State Field"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Something is wrong !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Something wrong !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_test_approval__state
+msgid "State"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_popup
+msgid "State (or stage or status) field is required in Domain !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_approval_request_type__state_field_id
+msgid "State / Stage Field"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.request_approval_view_form
+msgid "Submit Request"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Submitted Requests"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model,name:xb_approvals_configuration.model_test_approval
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.test_approval_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.test_approval_view_form2
+msgid "Test Approval"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_4980
+msgid "This document has been approved !"
+msgstr "Đã được phê duyệt !"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_4980
+msgid "This document has been refused !"
+msgstr "Đã bị từ chối !"
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "This document has been refused by manager !"
+msgstr "Đã bị từ chối bởi quản lý !"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_4980
+msgid "This document need to be approved !"
+msgstr "Đối tượng này cần phải được phê duyệt"
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "This document need to be approved by manager !"
+msgstr "Đối tượng này cần phải được phê duyệt bởi quản lý"
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "This model has no form view !"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "This type has been configured!"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__name
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.request_approval_view_form
+msgid "Title"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__test_approval__state__to_approve
+msgid "To Approved"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__test_approval__state__to_approve_2
+msgid "To Approved 2"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid "To return an action, assign: <code>action = {...}</code>"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_request_approval_wizard__type_id
+#: model:ir.model.fields,field_description:xb_approvals_configuration.field_rework_approval_wizard__type_id
+msgid "Type"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.change_approver_view_form
+msgid "Update"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model,name:xb_approvals_configuration.model_res_users
+msgid "User"
+msgstr "Người dùng"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.multi_approval_type_view_form_inherit
+msgid ""
+"Various fields may use Python code or Python expressions. The following "
+"variables can <code>only</code> be used:"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model.fields.selection,name:xb_approvals_configuration.selection__request_approval_wizard__priority__3
+msgid "Very High"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#: model:ir.model,name:xb_approvals_configuration.model_ir_ui_view
+msgid "View"
+msgstr "Chế độ xem"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_4980
+msgid "View Approval"
+msgstr "Xem phiếu phê duyệt"
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/wizard/request_approval.py:0
+#, python-format
+msgid "this object"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval.py:0
+#, python-format
+msgid "{name} has refused this document due to this reason: {reason}"
+msgstr ""
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval.py:0
+#, python-format
+msgid "{} has approved this document !"
+msgstr ""

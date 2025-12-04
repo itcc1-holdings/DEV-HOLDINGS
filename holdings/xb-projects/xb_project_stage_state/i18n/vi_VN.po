@@ -1,0 +1,81 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_project_stage_state
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240513\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-30 02:01+0000\n"
+"PO-Revision-Date: 2024-07-30 16:44+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.1\n"
+
+#. module: xb_project_stage_state
+#: model:ir.model.fields,field_description:xb_project_stage_state.field_project_task__finished_status
+msgid "Finished Status"
+msgstr "Trạng thái kết thúc"
+
+#. module: xb_project_stage_state
+#: model:ir.model.fields,field_description:xb_project_stage_state.field_project_task__is_closed
+msgid "Is Closed"
+msgstr "Là Đóng"
+
+#. module: xb_project_stage_state
+#: model:ir.model.fields,field_description:xb_project_stage_state.field_task_next_stage__new_stage_state
+msgid "New State"
+msgstr "Trạng thái mới"
+
+#. module: xb_project_stage_state
+#: model:ir.model.fields,field_description:xb_project_stage_state.field_project_task_type__state
+msgid "State"
+msgstr "Tỉnh/TP"
+
+#. module: xb_project_stage_state
+#: model:ir.model,name:xb_project_stage_state.model_project_task_type
+msgid "Task Stage"
+msgstr "Giai đoạn của nhiệm vụ"
+
+#. module: xb_project_stage_state
+#. odoo-python
+#: code:addons/xb_project_stage_state/models/project_task.py:0
+#: code:addons/xb_project_stage_state/wizard/task_next_stage_wizard.py:0
+#, python-format
+msgid "The done date must be the past. We will reset old data"
+msgstr "Ngày hoàn thành phải là ngày trong quá khứ. Chúng tôi sẽ đặt lại dữ liệu cũ"
+
+#. module: xb_project_stage_state
+#. odoo-python
+#: code:addons/xb_project_stage_state/models/project_task.py:0
+#: code:addons/xb_project_stage_state/wizard/task_next_stage_wizard.py:0
+#, python-format
+msgid "Warning"
+msgstr "Cảnh báo"
+
+#. module: xb_project_stage_state
+#. odoo-python
+#: code:addons/xb_project_stage_state/models/project_task.py:0
+#, python-format
+msgid "You can't change next stage for task %s"
+msgstr "Bạn không thể thay đổi giai đoạn tiếp theo cho nhiệm vụ %s"
+
+#. module: xb_project_stage_state
+#: model:ir.model.fields.selection,name:xb_project_stage_state.selection__project_task__finished_status__a_ok
+msgid "a. OK"
+msgstr "a. OK"
+
+#. module: xb_project_stage_state
+#: model:ir.model.fields.selection,name:xb_project_stage_state.selection__project_task__finished_status__b_late
+msgid "b. Late"
+msgstr "b. Trễ"
+
+#. module: xb_project_stage_state
+#: model:ir.model.fields.selection,name:xb_project_stage_state.selection__project_task__finished_status__c_not_yet
+msgid "c. Not Yet"
+msgstr "c. Chưa"

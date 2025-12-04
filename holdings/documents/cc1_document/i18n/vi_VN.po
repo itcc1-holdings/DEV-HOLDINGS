@@ -1,0 +1,1082 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cc1_document
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20250115\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-12 06:21+0000\n"
+"PO-Revision-Date: 2025-06-12 13:27+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.6\n"
+
+#. module: cc1_document
+#: model:ir.actions.report,print_report_name:cc1_document.action_report_document_document_qr_code
+msgid "'Document - %s' % (object.name)"
+msgstr "'Tệp - %s' % (object.name)"
+
+#. module: cc1_document
+#: model:ir.actions.report,print_report_name:cc1_document.action_report_document_location_qr_code
+msgid "'Location - %s' % (object.name)"
+msgstr "'Vị trí - %s' % (object.name)"
+
+#. module: cc1_document
+#: model:ir.actions.report,print_report_name:cc1_document.action_report_document_transfer_qr_code
+msgid "'Transfer - %s' % (object.name)"
+msgstr "'Tài liệu - %s' % (object.name)"
+
+#. module: cc1_document
+#: model:ir.actions.report,print_report_name:cc1_document.action_report_document_workspace_qr_code
+msgid "'Workspace - %s' % (object.name)"
+msgstr "'Thư mục - %s' % (object.name)"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/office_documentary.py:0
+#, python-format
+msgid "<b>Assigned By:</b>"
+msgstr "<b>Được giao bởi:</b>"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/office_documentary.py:0
+#, python-format
+msgid "<b>Assignees:</b>"
+msgstr "<b>Phân công cho:</b>"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/office_documentary.py:0
+#, python-format
+msgid "<b>Report To:</b>"
+msgstr "<b>Người nhận thông tin:</b>"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/office_documentary.py:0
+#, python-format
+msgid "<b>Supporters:</b>"
+msgstr "<b>Người hỗ trợ:</b>"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid ""
+"<br/>\n"
+"                                            <b>Hạn chót:</b>"
+msgstr ""
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/office_documentary.py:0
+#, python-format
+msgid "<div class='text-primary'><i>Deadline: "
+msgstr "<div class='text-primary'><i>Hạn chót: "
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/office_documentary.py:0
+#, python-format
+msgid "<div><span class='badge bg-success text-white'>Allocated</span></div>"
+msgstr "<div><span class='badge bg-success text-white'>Đã phân bổ</span></div>"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/office_documentary.py:0
+#, python-format
+msgid ""
+"<div><span class='badge bg-warning text-dark'>Not Allocated</span></div>"
+msgstr ""
+"<div><span class='badge bg-warning text-dark'>Chưa phân bổ</span></div>"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.cc1_office_documentary_view_kanban
+msgid ""
+"<i class=\"fa fa-tasks mr-1\"/>\n"
+"                    Not Allocated"
+msgstr ""
+"<i class=\"fa fa-tasks mr-1\"/>\n"
+"                    Chưa phân bổ"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/wizard/batch_document_owner_change_wizard.py:0
+#, python-format
+msgid "<i class=\"text-danger\">No changes will be made</i>"
+msgstr "<i class=\"text-danger\">Không có thay đổi nào được thực hiện</i>"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/wizard/batch_document_owner_change_wizard.py:0
+#, python-format
+msgid "<li><b>%d</b> document(s)</li>"
+msgstr "<li><b>%d</b> tài liệu</li>"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/wizard/batch_document_owner_change_wizard.py:0
+#, python-format
+msgid "<li><b>%d</b> folder(s)</li>"
+msgstr "<li><b>%d</b> thư mục</li>"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/wizard/batch_document_owner_change_wizard.py:0
+#, python-format
+msgid ""
+"<p>This action will change the owner of all documents and folders from "
+"<b>%s</b> to <b>%s</b>, including:</p>"
+msgstr ""
+"<p>Hành động này sẽ thay đổi chủ sở hữu của tất cả tài liệu và thư mục từ "
+"<b>%s</b> sang <b>%s</b>, bao gồm:</p>"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "<span class=\"badge bg-secondary\">Chưa phẩn bổ</span>"
+msgstr "<span class=\"badge bg-secondary\">Chưa phân bổ</span>"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "<span class=\"badge bg-secondary\">Đã phân bổ</span>"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_transfer__access_request_id
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access__access_request_id
+msgid "Access Request"
+msgstr "Yêu cầu"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_mail_activity_type__category
+msgid "Action"
+msgstr "Hành động"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_needaction
+msgid "Action Needed"
+msgstr "Cần thực hiện"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_mail_activity_type__category
+msgid ""
+"Actions may trigger specific behavior like opening calendar view or "
+"automatically mark as done when a document is uploaded"
+msgstr ""
+"Tác vụ có thể kích hoạt thao tác cụ thể như mở chế độ xem lịch hoặc tự động "
+"đánh dấu là hoàn thành khi tài liệu được tải lên"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_ids
+msgid "Activities"
+msgstr "Hoạt động"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_mail_activity
+msgid "Activity"
+msgstr "Hoạt động"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Trang trí ngoại lệ hoạt động"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_state
+msgid "Activity State"
+msgstr "Trạng thái hoạt động"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_mail_activity_type
+msgid "Activity Type"
+msgstr "Loại hoạt động"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Biểu tượng loại hoạt động"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__analytic_account_id
+msgid "Analytic/Project"
+msgstr "Công trình/Vụ việc"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Approve"
+msgstr "Duyệt"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__document_user_access_request__state__approved
+msgid "Approved"
+msgstr "Đã duyệt"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.batch_document_owner_change_wizard_view_form
+msgid ""
+"Are you sure you want to change the owner for folder(s) and document(s)?"
+msgstr ""
+"Bạn có chắc chắn muốn thay đổi chủ sở hữu của các thư mục và các tài liệu "
+"không?"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số lượng tệp đính kèm"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_tag__automatic_storage_location_id
+msgid "Automatic Storage Location"
+msgstr "Vị trí lưu trữ tự động"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.action_open_batch_document_owner_change_wizard
+#: model:ir.model,name:cc1_document.model_batch_document_owner_change_wizard
+#: model:ir.ui.menu,name:cc1_document.menu_batch_document_owner_change
+#: model_terms:ir.ui.view,arch_db:cc1_document.batch_document_owner_change_wizard_view_form
+msgid "Batch Document Owner Change"
+msgstr "Thay đổi chủ sở hữu tài liệu hàng loạt"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_transfer_view_form_request
+msgid "Borrower"
+msgstr "Người mượn"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Bình thường"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__can_adjust_access
+msgid "Can Adjust Access"
+msgstr "Có thể cấp quyền"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/document_user_access_request.py:0
+#, python-format
+msgid "Can not find employee for %s"
+msgstr "Không tìm thấy nhân viên cho %s"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.batch_document_owner_change_wizard_view_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__document_user_access_request__state__canceled
+msgid "Canceled"
+msgstr "Hủy"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__office_documentary__type__chairman_outgoing
+msgid "Chairman"
+msgstr "HĐQT"
+
+#. module: cc1_document
+#: model:document.workspace,name:cc1_document.document_workspace_chairman_documentary
+#: model:ir.ui.menu,name:cc1_document.office_document_chairman_detail_menu
+msgid "Chairman Documentary"
+msgstr "Quyết Định HĐQT"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.office_documentary_chairman_outgoing_action
+msgid "Chairman Outgoing Documentary"
+msgstr "Quyết Định HĐQT"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.batch_document_owner_change_wizard_view_form
+msgid "Change Owner"
+msgstr "Thay đổi chủ sở hữu"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__code
+msgid "Code"
+msgstr "Mã"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__office_documentary__type__company_outgoing
+msgid "Company"
+msgstr "Công ty"
+
+#. module: cc1_document
+#: model:document.workspace,name:cc1_document.document_workspace_company_documentary
+#: model:ir.ui.menu,name:cc1_document.office_document_imcoming_detail_menu
+msgid "Company Documentary"
+msgstr "Quyết Định CC1"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.office_documentary_company_outgoing_action
+msgid "Company Outgoing Documentary"
+msgstr "Quyết Định CC1"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__create_uid
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__create_uid
+msgid "Created by"
+msgstr "Tạo bởi"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__create_date
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__create_date
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Cấp bách"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__description
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__display_name
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_document
+msgid "Document"
+msgstr "Tài liệu"
+
+#. module: cc1_document
+#: model:ir.actions.report,name:cc1_document.action_report_document_document_qr_code
+msgid "Document Document Report QR Code"
+msgstr "Bảng in mã QR vị trí lưu trữ"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_hash_qr_mixin
+msgid "Document Hash QR Mixin"
+msgstr "Document Hash QR Mixin"
+
+#. module: cc1_document
+#: model:ir.actions.report,name:cc1_document.action_report_document_location_qr_code
+msgid "Document Location Report QR Code"
+msgstr "Báo cáo in mã QR vị trí lưu trữ"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_transfer__owner_id
+msgid "Document Owner"
+msgstr "Người quản lý nội dung"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.document_user_access_request_action_request
+#: model:ir.actions.act_window,name:cc1_document.document_user_access_request_action_view
+msgid "Document Request"
+msgstr "Yêu cầu tài liệu"
+
+#. module: cc1_document
+#: model:approval.request.type,name:cc1_document.document_request_approval_with_configuration
+msgid "Document Request Approval"
+msgstr "Phê duyệt yêu cầu tài liệu"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__document_request_domain
+msgid "Document Request Domain"
+msgstr "Miền lọc để yêu cầu tài liệu"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_location
+msgid "Document Storage Location"
+msgstr "Vị trí lưu trữ"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_tag
+msgid "Document Tag"
+msgstr "Thẻ cho tài liệu"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_transfer
+msgid "Document Transfer"
+msgstr "Phiếu điều chuyển"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__document_transfer_count
+msgid "Document Transfer Count"
+msgstr "Phiếu mượn"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_transfer_line
+msgid "Document Transfer Line"
+msgstr "Dòng chuyển tài liệu"
+
+#. module: cc1_document
+#: model:ir.actions.report,name:cc1_document.action_report_document_transfer_qr_code
+msgid "Document Transfer Report QR Code"
+msgstr "Bảng in mã QR tài liệu cứng"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_user_access
+msgid "Document User Access"
+msgstr "Quyền truy cập của người dùng tài liệu"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__document_user_access_count
+msgid "Document User Access Count"
+msgstr "Cấp quyền truy cập"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_user_access_request
+msgid "Document User Access Request"
+msgstr "Yêu cầu quyền truy cập"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_document_workspace
+msgid "Document Workspace"
+msgstr "Thư mục Tài liệu"
+
+#. module: cc1_document
+#: model:ir.actions.report,name:cc1_document.action_report_document_workspace_qr_code
+msgid "Document Workspace Report QR Code"
+msgstr "Bảng in mã QR thư mục"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_project_task__office_documentary_id
+msgid "Documentary"
+msgstr "Công văn"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_project_task__office_documentary_code
+msgid "Documentary Code"
+msgstr "Công văn"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.office_documentary_view_form_with_task
+msgid "Documentary code"
+msgstr "Mã công văn"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.document_document_action_quick_view
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__document_ids
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Documents"
+msgstr "Tài liệu"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__document_user_access_request__state__draft
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__document_user_access_request__share_option__writer
+msgid "Editor"
+msgstr "Chỉnh sửa"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__extra_document_ids
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Extra Documents"
+msgstr "Tài liệu bổ sung"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Biểu tượng Font awesome, ví dụ: fa-tasks"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Generate Access"
+msgstr "Cấp quyền truy cập"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Generate Lend"
+msgstr "Tạo phiếu mượn"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__mail_activity_type__category__grant_document_access
+msgid "Grant Document Access"
+msgstr "Cấp quyền truy cập"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_ir_http
+msgid "HTTP Routing"
+msgstr "Định tuyến HTTP"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_document__hash_qr_code
+#: model:ir.model.fields,field_description:cc1_document.field_document_hash_qr_mixin__hash_qr_code
+#: model:ir.model.fields,field_description:cc1_document.field_document_transfer__hash_qr_code
+#: model:ir.model.fields,field_description:cc1_document.field_document_workspace__hash_qr_code
+msgid "Hash QR Code"
+msgstr "Mã giá trị của QR"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__id
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__id
+msgid "ID"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_exception_icon
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Biểu tượng để chỉ ra một hoạt động ngoại lệ."
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_batch_document_owner_change_wizard__include_trash
+msgid ""
+"If checked, documents in trash will also be included when changing owner"
+msgstr ""
+"Nếu được chọn, các tài liệu trong thùng rác cũng sẽ được bao gồm khi thay "
+"đổi chủ sở hữu"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu được chọn, tin nhắn mới cần sự chú ý của bạn."
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__message_has_error
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu được chọn, một số tin nhắn có lỗi gửi."
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__include_trash
+msgid "Include Documents in Trash"
+msgstr "Bao gồm tài liệu trong thùng rác"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.office_documentary_imcoming_detail_action
+msgid "Incoming Documentary Details"
+msgstr "Chi tiết công văn đến"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_transfer__is_owner
+msgid "Is Owner"
+msgstr "Là chủ sở hữu"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Khẩn cấp"
+msgstr ""
+
+#. module: cc1_document
+#: model:document.workspace,name:cc1_document.document_workspace_knowledge
+msgid "Knowledge"
+msgstr "Kho kiến thức"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__write_uid
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__write_date
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Lends"
+msgstr "Mượn"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__linked_task_count
+msgid "Linked Task Count"
+msgstr "Số lượng nhiệm vụ liên kết"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__linked_task_ids
+#: model_terms:ir.ui.view,arch_db:cc1_document.office_documentary_view_form_with_task
+msgid "Linked Tasks"
+msgstr "Các nhiệm vụ liên kết"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_location__location_qr_hash_code
+msgid "Location QR Hash Code"
+msgstr "Mã giá trị của QR vị trí lưu trữ"
+
+#. module: cc1_document
+#: model:ir.ui.menu,name:cc1_document.document_user_access_request_menu
+msgid "Make Request"
+msgstr "Yêu cầu của tôi"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Hạn chót hoạt động của tôi"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_search
+msgid "My related request"
+msgstr "Các yêu cầu liên quan đến tôi"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_search
+msgid "My request"
+msgstr "Yêu cầu của tôi"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__need_access
+msgid "Need Access"
+msgstr "Cấp quyền truy cập"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__need_transfer
+msgid "Need Transfer"
+msgstr "Mượn tài liệu"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__new_owner_id
+msgid "New Owner"
+msgstr "Chủ sở hữu mới"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện lịch hoạt động tiếp theo"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Hạn chót hoạt động tiếp theo"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "Tóm tắt hoạt động tiếp theo"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "Loại hoạt động tiếp theo"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Ngày nhận"
+msgstr ""
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Ngày phát hành"
+msgstr ""
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Người hỗ trợ:"
+msgstr ""
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Người nhận thông tin:"
+msgstr ""
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/wizard/batch_document_owner_change_wizard.py:0
+#, python-format
+msgid "No changes will be made"
+msgstr "Không có thay đổi nào được thực hiện"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.office_documentary_detail_view_tree
+msgid "No."
+msgstr "STT"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__notification_message
+msgid "Notification Message"
+msgstr "Thông báo"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng hành động"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lỗi"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn cần xử lý"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn gặp lỗi gửi"
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_office_documentary
+msgid "Office Documentary"
+msgstr "Công văn"
+
+#. module: cc1_document
+#: model:ir.actions.report,name:cc1_document.action_report_office_documentary_list
+#: model:ir.model,name:cc1_document.model_report_cc1_document_report_office_documentary_list
+msgid "Office Documentary List Report"
+msgstr "Báo cáo danh sách công văn"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_batch_document_owner_change_wizard__old_owner_id
+msgid "Old Owner"
+msgstr "Chủ sở hữu cũ"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__people_in_charge_ids
+msgid "People in charge"
+msgstr "Người phụ trách nội dung"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__linked_task_person
+msgid "Person in Charge"
+msgstr "Người liên quan"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Phân công cho:"
+msgstr ""
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Phụ trách"
+msgstr ""
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/document_user_access_request.py:0
+#, python-format
+msgid "Please select at least one document or people in charge"
+msgstr "Vui lòng chọn ít nhất 1 tài liệu hoặc người phụ trách"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_tag__prevent_documentary_automatic_storage
+msgid "Prevent Documentary Automatic Storage"
+msgstr "Chặn tự động khai báo vị trí lưu trữ"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_location__qr_code_location
+msgid "QR Code Location"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_transfer__qr_code_transfer
+msgid "QR Code Value"
+msgstr ""
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_document_hash_qr_code_mixin
+msgid "QRcode image"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Reject"
+msgstr "Từ chối"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__document_user_access_request__state__rejected
+msgid "Rejected"
+msgstr "Từ chối"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__linked_represent_task_deadline
+msgid "Represent Task Deadline"
+msgstr "Hạn chót"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__linked_represent_task_stage_id
+msgid "Represent Task Stage"
+msgstr "Tình trạng"
+
+#. module: cc1_document
+#: model:ir.ui.menu,name:cc1_document.document_user_access_request_menu_root
+msgid "Request"
+msgstr "Yêu cầu"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.document_user_access_request_action_view_approved
+msgid "Request Approved"
+msgstr "Yêu cầu được duyệt"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__request_date
+msgid "Request Date"
+msgstr "Ngày tạo yêu cầu"
+
+#. module: cc1_document
+#. odoo-javascript
+#: code:addons/cc1_document/static/src/xml/document_sidebar.xml:0
+#: model:mail.activity.type,name:cc1_document.mail_document_activity_type_request_access
+#, python-format
+msgid "Request Document Access"
+msgstr "Yêu cầu cấp quyền"
+
+#. module: cc1_document
+#: model:ir.ui.menu,name:cc1_document.document_user_access_request_menu_in_process
+msgid "Request In Process"
+msgstr "Yêu cầu đã duyệt"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Request access to document?"
+msgstr "Cấp quyền truy cập vào tài liệu(mềm)"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Request borrow document?"
+msgstr "Mượn tài liệu(cứng)"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__user_id
+msgid "Requester"
+msgstr "Người yêu cầu"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.office_documentary_view_form_with_task
+msgid "Responsible"
+msgstr "Người phụ trách"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__activity_user_id
+msgid "Responsible User"
+msgstr "Người phụ trách"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.office_documentary_view_form_with_task
+msgid "Sent a Task"
+msgstr "Tạo nhiệm vụ"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.task_action_forward_by_documentary
+msgid "Sent a task"
+msgstr "Tạo nhiệm vụ"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_tag__sequence
+msgid "Sequence"
+msgstr "Trình tự"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__share_option
+msgid "Share as"
+msgstr "Cho phép ở mức"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__linked_task_status
+msgid "Status"
+msgstr "Tình trạng"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Trạng thái dựa trên hoạt động\n"
+"Quá hạn: Ngày đến hạn đã qua\n"
+"Hôm nay: Hoạt động diễn ra hôm nay\n"
+"Kế hoạch: Hoạt động trong tương lai."
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_transfer_view_form_request
+msgid "Storage Holder"
+msgstr "Người quản lý lưu trữ"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Submit"
+msgstr "Gửi"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__document_user_access_request__state__submitted
+msgid "Submitted"
+msgstr "Đã gửi"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__supporter_id
+msgid "Supporter"
+msgstr "Người hổ trợ"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid ""
+"Số CV đến\n"
+"                                <br/>"
+msgstr ""
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid ""
+"Số phát hành\n"
+"                                <br/>"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model,name:cc1_document.model_project_task
+msgid "Task"
+msgstr "Nhiệm vụ"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/document_user_access_request.py:0
+#, python-format
+msgid ""
+"The document request has been locked either by lending or by approving "
+"access."
+msgstr "Yêu cầu tài liệu liên quan đã được duyệt cấp quyền hoặc mượn."
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/wizard/batch_document_owner_change_wizard.py:0
+#, python-format
+msgid "The old owner and new owner must be different."
+msgstr "Chủ sở hữu cũ và mới phải khác nhau."
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/document_user_access_request.py:0
+#, python-format
+msgid "The request must choose at least one option (either access or lend)"
+msgstr "Yêu cầu phải là mượn bản cứng hoặc mềm"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__document_transfer_ids
+msgid "Transfers"
+msgstr "Phiếu điều chuyển"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Trích yếu"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_office_documentary__type
+msgid "Type"
+msgstr "Loại"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Loại hoạt động ngoại lệ trên bản ghi."
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Tình trạng"
+msgstr ""
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Tóm tắt nội dung"
+msgstr ""
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__document_user_access_ids
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_user_access_request_view_form
+msgid "Users Access"
+msgstr "Quyền truy cập"
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_document_view_form_quick_view
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_location_view_form_cc1
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_transfer_view_form_request
+#: model_terms:ir.ui.view,arch_db:cc1_document.document_workspace_view_form_extend_info
+msgid "View QR"
+msgstr "Xem QR"
+
+#. module: cc1_document
+#: model:ir.model.fields.selection,name:cc1_document.selection__document_user_access_request__share_option__reader
+msgid "Viewer"
+msgstr "Chỉ xem"
+
+#. module: cc1_document
+#: model:ir.model.fields,field_description:cc1_document.field_document_user_access_request__website_message_ids
+msgid "Website Messages"
+msgstr "Tin nhắn website"
+
+#. module: cc1_document
+#: model:ir.model.fields,help:cc1_document.field_document_user_access_request__website_message_ids
+msgid "Website communication history"
+msgstr "Lịch sử giao tiếp website"
+
+#. module: cc1_document
+#: model:ir.actions.act_window,name:cc1_document.document_workspace_action_quick_view
+msgid "Workspaces"
+msgstr "Thư mục"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/document_user_access_request.py:0
+#, python-format
+msgid "You can only delete a draft request !"
+msgstr "Chỉ được xoá yêu cầu ở trạng thái nháp"
+
+#. module: cc1_document
+#. odoo-python
+#: code:addons/cc1_document/models/document_workspace.py:0
+#, python-format
+msgid "You cannot delete the knowledge workspace."
+msgstr "Bạn không thể xóa thư mục 'Kho kiến thức'."
+
+#. module: cc1_document
+#: model_terms:ir.ui.view,arch_db:cc1_document.report_office_documentary_list
+msgid "Được giao bởi:"
+msgstr ""

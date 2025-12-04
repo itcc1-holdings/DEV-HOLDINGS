@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_microsoft_planner_plan,microsoft_planner_plan,model_microsoft_planner_plan,base.group_user,1,1,1,1
+access_microsoft_planner_task,microsoft_planner_task,model_microsoft_planner_task,base.group_user,1,1,1,1
+access_microsoft_planner_bucket,microsoft_planner_bucket,model_microsoft_planner_bucket,base.group_user,1,1,1,1
+access_microsoft_planner_group,microsoft_planner_group,model_microsoft_planner_group,base.group_user,1,1,1,1
+access_microsoft_planner_sync_log,microsoft_planner_sync_log,model_microsoft_planner_sync_log,base.group_user,1,1,1,1

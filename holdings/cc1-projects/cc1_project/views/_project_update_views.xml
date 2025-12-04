@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_update_view_tree_inherit" model="ir.ui.view">
+        <field name="name">project.update.inherit.view.tree</field>
+        <field name="model">project.update</field>
+        <field name="inherit_id" ref="xb_project_update.project_update_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="progress_percentage" position="attributes">
+                <attribute name="invisible">1</attribute></field>
+            <field name="status" position="attributes">
+                <attribute name="invisible">1</attribute></field></field>
+    </record>
+    <record id="project_update_view_form" model="ir.ui.view">
+        <field name="name">project.update.view.form.inherit</field>
+        <field name="model">project.update</field>
+        <field name="inherit_id" ref="xb_project_update.project_update_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='date']" position="replace">
+                <field domain="[('project_type', '=', 'project_task')]" name="project_id" readonly="state != 'draft'"/>
+                <field name="type" readonly="state != 'draft'" required="1"/>
+                <field force_save="1" name="date_start" readonly="type != 'custom' or state != 'draft'" required="type == 'custom'"/>
+                <field force_save="1" name="date" readonly="type != 'custom' or state != 'draft'" required="type == 'custom'"/>
+            </xpath>
+            <xpath expr="//field[@name='progress']" position="after">
+                <field invisible="1" name="report_data"/>
+                <field name="report_to_ids" widget="many2many_tags"/>
+                <field name="user_id" readonly="state != 'draft'" widget="many2one_avatar_user"/>
+                <field name="date_implement" readonly="state != 'draft'"/>
+            </xpath>
+            <!-- <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath> -->
+            <field name="progress" position="attributes">
+                <attribute name="invisible">1</attribute></field>
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button groups="cc1_project.group_project_administrator" invisible="state != 'confirm'" name="set_to_draft" string="Set to draft" type="object"/>
+                    <button groups="cc1_project.group_project_supervisor" invisible="state != 'draft'" name="print_report" string="Print Report" type="object"/>
+                    <button class="btn-primary" groups="cc1_project.group_project_supervisor" invisible="state != 'draft'" name="set_to_confirm" string="Confirm" type="object"/>
+                    <button name="send_email" string="Send Email" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+            </xpath>
+            <field name="status" position="attributes">
+                <attribute name="readonly">state != 'draft'</attribute>
+                <attribute name="invisible">1</attribute></field></field>
+    </record>
+    <record id="xb_project_update.project_update_action" model="ir.actions.act_window">
+        <field name="context">{'create': True, 'edit': True}</field>
+    </record>
+</odoo>

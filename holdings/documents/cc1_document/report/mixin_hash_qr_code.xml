@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+    <template id="report_document_hash_qr_code_mixin">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div style="text-align:center">
+                        <img t-att-src="image_data_uri(o._get_hash_qr_code_img())" style="height:400px;width:400px " alt="QRcode image"/>
+                        <h3>
+                            <t t-esc="o._get_hash_qr_title()"/> 
+                        </h3>
+                    </div>
+                    <hr/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</data>
+</odoo>

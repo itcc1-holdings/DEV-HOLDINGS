@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    
+    <record id="document_document_kanban_view_inherit_storage_location" model="ir.ui.view">
+        <field name="name">document.document.view.form.storage.location</field>
+        <field name="model">document.document</field>
+        <field name="inherit_id" ref="xb_document_base.document_document_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='previewable_with_pdf']" position="after">
+                <field name="expiry_date" />
+                <field name="location_id" />
+                <field name="holder_id" />
+                <field name="root_location_id" />
+                <field name="storage_owner_id" />
+                <field name="storage_status" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="document_document_view_form_transfer_history" model="ir.ui.view">
+        <field name="name">document.document.view.form.transfer.history</field>
+        <field name="model">document.document</field>
+        <field name="priority">88</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field nolabel="1" name="location_history_ids" colspan="2" readonly="1">
+                            <tree default_order="create_date desc">
+                                <field name="type" />
+                                <field name="date" />
+                                <field name="sender_id" />
+                                <field name="receiver_id" />
+                                <field name="location_dst_id" />
+                            </tree>
+                        </field>
+                    </group>
+                    <footer>
+                        <button string="Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_document_view_tree_simple" model="ir.ui.view">
+        <field name="name">document.document.view.tree.simple</field>
+        <field name="model">document.document</field>
+        <field name="inherit_id" ref="xb_document_base.document_document_view_tree"/>
+        <field name="mode">primary</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='open_resource_record']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='res_model'][@groups='base.group_no_one']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='res_id'][@groups='base.group_no_one']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Calendar Permissions Form View -->
+        <record id="view_calendar_permissions_form" model="ir.ui.view">
+            <field name="name">calendar.permissions.form</field>
+            <field name="model">calendar.permissions</field>
+            <field name="arch" type="xml">
+                <form string="Calendar Permission">
+                    <sheet>
+                        <group>
+                            <field name="calendar_id"/>
+                            <field name="user_id"/>
+                            <field name="external_user_name"/>
+                            <field name="external_user_email"/>
+                            <field name="permission_type"/>
+                            <field name="is_synced_from_microsoft"/>
+                            <field name="microsoft_role" invisible="not is_synced_from_microsoft"/>
+                            <field name="microsoft_permission_id" invisible="not is_synced_from_microsoft"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Calendar Permissions Tree View -->
+        <record id="view_calendar_permissions_tree" model="ir.ui.view">
+            <field name="name">calendar.permissions.tree</field>
+            <field name="model">calendar.permissions</field>
+            <field name="arch" type="xml">
+                <tree string="Calendar Permissions">
+                    <field name="calendar_id"/>
+                    <field name="user_id"/>
+                    <field name="external_user_name"/>
+                    <field name="external_user_email"/>
+                    <field name="permission_type"/>
+                    <field name="is_synced_from_microsoft"/>
+                    <field name="microsoft_role"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Calendar Permissions Action -->
+        <record id="action_calendar_permissions" model="ir.actions.act_window">
+            <field name="name">Calendar Permissions</field>
+            <field name="res_model">calendar.permissions</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create calendar permissions
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo> 

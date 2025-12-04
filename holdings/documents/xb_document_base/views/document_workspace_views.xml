@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="document_workspace_view_tree" model="ir.ui.view">
+        <field name="name">document.workspace.view.tree</field>
+        <field name="model">document.workspace</field>
+        <field name="arch" type="xml">
+            <tree sample="1">
+                <field name="complete_name"/>
+                <field name="parent_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="document_workspace_view_form" model="ir.ui.view">
+        <field name="name">document.workspace.view.form</field>
+        <field name="model">document.workspace</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="active" invisible="1"/>
+                <field name="is_template" invisible="1"/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_documents" string="Documents"
+                            class="oe_stat_button" type="object" icon="fa-file-o">
+                            <div class="o_stat_info">
+                                <field name="document_count"  class="o_stat_value"/>
+                                <span class="o_stat_text"><i>Documents</i></span>
+                            </div>
+                        </button>
+
+                        <button name="action_view_folders" string="Folders"
+                            class="oe_stat_button" type="object" icon="fa-folder" >
+                            <div class="o_stat_info">
+                                <field class="o_stat_value" name="children_folder_count"/>
+                                <span class="o_stat_text"><i>Folders</i></span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="parent_id" domain="[('is_template', '=', is_template)]" />
+                            <field name="unique_doc_name"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="description" string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page name="properties" string="Properties">
+                            <field name="user_can_write" invisible="1"/>
+                            <field name="self_reference_id" invisible="1"/>
+                            <field name="illusion_document_id" invisible="1"/>
+                            <field name="document_properties" invisible="1"/>
+                            <widget name="document_properties_panel"/>
+                        </page>
+                        <page name="actions" string="Actions">
+                            <field name="action_ids"/>
+                        </page>
+                        <page name="access_right" string="Access Right">
+                            <group>
+                                <group name="team_access_right" string="Teams">
+                                    <field name="write_team_ids" widget="many2many_tags"/>
+                                    <field name="read_team_ids" widget="many2many_tags"/>
+                                    <field name="specific_team_ids" widget="many2many_tags"/>
+                                </group>
+                                <group name="user_access_right" string="Users">
+                                    <field name="write_user_ids" widget="many2many_tags"/>
+                                    <field name="read_user_ids" widget="many2many_tags"/>
+                                    <field name="specific_user_ids" widget="many2many_tags"/>
+                                </group>
+                                <group name="group_access_right" string="Groups">
+                                    <field name="write_group_ids" widget="many2many_tags"/>
+                                    <field name="read_group_ids" widget="many2many_tags"/>
+                                    <field name="specific_group_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="childrent_workspace" string="Sub-Workspaces">
+                            <field name="child_ids" context="{'parent_workspace_id': id}">
+                                <tree>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="message_ids" />
+                    <field name="activity_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_workspace_view_form_simple" model="ir.ui.view">
+        <field name="name">document.workspace.view.form</field>
+        <field name="model">document.workspace</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="active" invisible="1" />
+                    <field name="parent_id" invisible="1" />
+                    <h1>
+                        <field name="name" required="1" placeholder="workspace" />
+                    </h1>
+                    <field name="code" placeholder="code" />
+                    <group name="description" string="Description">
+                        <field name="description" nolabel="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_workspace_view_kanban" model="ir.ui.view" >
+        <field name="name">document.workspace.kanban</field>
+        <field name="model">document.workspace</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="children_folder_count"/>
+                <field name="document_count"/>
+                <field name="parent_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content" style="display:flex;">
+                                <div class="mk_directory_kanban_actions" style="display:flex;">
+                                    <div class="mk_directory_kanban_actions_wrapper">
+                                        <a type="object" name="action_view_folders" role="button" class="btn btn-sm btn-outline-primary mk_directory_kanban_directories" style="width: 40px; height: 30px; display: flex; align-items: center; justify-content: center;" t-att-title="record.children_folder_count.value">
+                                            <i class="fa fa-lg fa-folder"/>
+                                        </a>
+                                        <a type="object" name="action_view_documents" role="button" class="btn btn-sm btn-outline-primary mk_directory_kanban_files" style="width: 40px; height: 30px; display: flex; align-items: center; justify-content: center;" t-att-title="record.document_count.value">
+                                            <i class="fa fa-lg fa-file"/>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_image" style="padding-left: 20px;width: 90px;">
+                                    <div class="o_kanban_image_wrapper">
+                                        <img alt="folder" src="/xb_document_base/static/src/img/icon_folder.png" width="70" height="60"/>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_details" style="padding-left: 20px;">
+                                    <div class="o_kanban_details_wrapper">
+                                        <div>
+                                            <strong>
+                                                <field name="name"/>
+                                            </strong>
+                                            <a t-if="record.parent_id.value" name="open_parent_folder" type="object">
+                                                <div>
+                                                    <i class="fa fa-code-fork"/>
+                                                    <span class="o_value">
+                                                        <t t-esc="record.parent_id.value"/>
+                                                    </span>
+                                                </div>
+                                            </a>
+                                            <p t-else="record.parent_id.value">
+                                                <div>
+                                                    <p/>
+                                                </div>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="document_workspace_view_form_access_permission" model="ir.ui.view">
+        <field name="name">document.workspace.form.access.permission</field>
+        <field name="model">document.workspace</field>
+        <field name="priority">66</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <div class="mb-3 d-flex flex-end justify-content-end">
+                        <field name="is_private" widget="boolean_toggle" invisible="1" />
+                        <label class="badge bg-warning" for="is_private" invisible="not is_private" string="Private Document" />
+                        <label class="badge bg-light" for="is_private" invisible="is_private" string="Normal Document" />
+                        <button name="action_put_to_private_document" help="Set this workspace as private" type="object" class="btn btn-sm btn-primary fa fa-eye-slash" string="" invisible="is_private">
+                        </button>
+                        <button name="action_put_to_normal_document" help="Set this workspace as normal" type="object" class="btn btn-sm btn-primary fa fa-eye" string="" invisible="not is_private">
+                        </button>
+                    </div>
+                    <group>
+                        <group name="user_access_right" string="Users">
+                            <field name="read_user_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="write_user_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                        <group name="team_access_right" string="Teams">
+                            <field name="read_team_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="write_team_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                        <group name="group_access_right" string="Groups" groups="xb_document_base.document_group_manager">
+                            <field name="read_group_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="write_group_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_workspace_view_search" model="ir.ui.view">
+        <field name="name">document.workspace.view.search</field>
+        <field name="model">document.workspace</field>
+        <field name="arch" type="xml">
+            <search string="Document Workspaces">
+                <field name="name" />
+                <field name="parent_id" />
+                <filter name="ftr_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Parent Workspace" name="grp_parent_id" domain="[]" context="{'group_by':'parent_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="document_workspace_action" model="ir.actions.act_window">
+        <field name="name">Workspaces</field>
+        <field name="res_model">document.workspace</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="document_workspace_action_view_create_edit" model="ir.actions.act_window">
+        <field name="name">Workspace</field>
+        <field name="res_model">document.workspace</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_ids" eval="[[5], [0, 0, {'view_mode': 'form', 'view_id': ref('document_workspace_view_form_simple')}]]" />
+    </record>
+
+    <menuitem id="document_workspace_menu" parent="document_master_data_menu_root" action="document_workspace_action" sequence="10"/>
+
+</odoo>

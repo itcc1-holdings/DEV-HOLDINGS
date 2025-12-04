@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="message_user_support">
+        <p style="margin: 0px;">
+            <span>Dear <t t-esc="object.supporter_id.sudo().name"/>,</span><br />
+            <span style="margin-top: 8px;">You have been support to the <t t-esc="model_description or 'document'"/> <t t-esc="object.display_name"/>.</span>
+        </p>
+        <p style="margin-top: 24px; margin-bottom: 16px;">
+            <a t-att-href="'/mail/view?model=%s&amp;res_id=%s' % (object._name, object.id)" style="background-color:#875A7B; padding: 10px; text-decoration: none; color: #fff; border-radius: 5px;">
+                    View <t t-esc="model_description or 'document'"/>
+            </a>
+        </p>
+    </template>
+
+    <template id="message_user_create">
+        <p style="margin: 0px;">
+            <span>Dear <t t-esc="object.creator_id.sudo().name"/>,</span><br />
+            <span style="margin-top: 8px;">You have been add to the <t t-esc="model_description or 'document'"/> <t t-esc="object.display_name"/>.</span>
+        </p>
+        <p style="margin-top: 24px; margin-bottom: 16px;">
+            <a t-att-href="'/mail/view?model=%s&amp;res_id=%s' % (object._name, object.id)" style="background-color:#875A7B; padding: 10px; text-decoration: none; color: #fff; border-radius: 5px;">
+                    View <t t-esc="model_description or 'document'"/>
+            </a>
+        </p>
+    </template>
+
+    <template id="message_user_supports">
+        <p style="margin: 0px;">
+            <span>Dear Supporters,</span><br />
+            <span style="margin-top: 8px;"><t t-esc="object.env.user.sudo().name"/> had update list Supporters to the <t t-esc="model_description or 'document'"/> <t t-esc="object.display_name"/>.</span>
+        </p>
+        <ul>
+            <t t-foreach="object.supporter_ids" t-as="supporter">
+                <li><t t-esc="supporter.sudo().name"/></li>
+            </t>
+        </ul>
+        <p style="margin-top: 24px; margin-bottom: 16px;">
+            <a t-att-href="'/mail/view?model=%s&amp;res_id=%s' % (object._name, object.id)" style="background-color:#875A7B; padding: 10px; text-decoration: none; color: #fff; border-radius: 5px;">
+                    View <t t-esc="model_description or 'document'"/>
+            </a>
+        </p>
+    </template>
+
+    <template id="message_next_stage">
+        <p style="margin: 0px;">
+            <span>Dear <t t-esc="object.user_id.sudo().name"/>,</span><br />
+            <span style="margin-top: 8px;"><t t-esc="model_description or 'document'"/> <t t-esc="object.display_name"/> have changed <t t-esc="object.stage_id.display_name"/> stage.</span>
+        </p>
+        <p style="margin-top: 24px; margin-bottom: 16px;">
+            <a t-att-href="'/mail/view?model=%s&amp;res_id=%s' % (object._name, object.id)" style="background-color:#875A7B; padding: 10px; text-decoration: none; color: #fff; border-radius: 5px;">
+                    View <t t-esc="model_description or 'document'"/>
+            </a>
+        </p>
+    </template>
+
+    <template id="message_add_member_project">
+        <p style="margin: 0px;">
+            <span>Dear <t t-esc="object.user_id.sudo().name"/>,</span><br />
+            <span style="margin-top: 8px;">You have been add to the <t t-esc="model_description or 'document'"/> <t t-esc="object.display_name"/>.</span>
+        </p>
+        <p style="margin-top: 24px; margin-bottom: 16px;">
+            <a t-att-href="'/mail/view?model=%s&amp;res_id=%s' % (object._name, object.id)" style="background-color:#875A7B; padding: 10px; text-decoration: none; color: #fff; border-radius: 5px;">
+                    View <t t-esc="model_description or 'document'"/>
+            </a>
+        </p>
+    </template>
+
+    <data>
+        <record id="update_task_email_template" model="mail.template">
+            <field name="name">Update Task</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="subject">${object.name or 'Task'} has updated</field>
+            <field name="email_from">"${object.company_id.name|safe}" &lt;${(object.company_id.email)|safe}&gt;</field>
+            <field name="partner_to">${', '.join(object.message_follower_ids.mapped('partner_id').ids)}</field>
+            <field name="body_html" type="html">
+                <div><h2>Update Task: ${object.name}</h2></div>
+            </field>
+        </record>
+    </data>
+</odoo>

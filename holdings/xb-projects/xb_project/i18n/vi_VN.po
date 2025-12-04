@@ -1,0 +1,199 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240513\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-30 02:01+0000\n"
+"PO-Revision-Date: 2024-07-30 15:15+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.1\n"
+
+#. module: xb_project
+#: model:mail.template,subject:xb_project.update_task_email_template
+msgid "${object.name or 'Task'} has updated"
+msgstr "${object.name or 'Nhiệm vụ'} đã được cập nhật"
+
+#. module: xb_project
+#: model:mail.template,body_html:xb_project.update_task_email_template
+msgid ""
+"<div><h2>Update Task: ${object.name}</h2></div>\n"
+"            "
+msgstr ""
+"<div><h2>Cập nhật nhiệm vụ: ${object.name}</h2></div>\n"
+"            "
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_user_supports
+msgid "<span>Dear Supporters,</span><br/>"
+msgstr "<span>Dear Supporters,</span><br/>"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__creator_id
+msgid "Assigned By"
+msgstr "Được gán bởi"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__user_ids
+msgid "Assignees"
+msgstr "Người được phân công"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.xb_quick_create_task_form
+msgid "Created By"
+msgstr "Tạo bởi"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.view_task_tree2_creator
+msgid "Creator By"
+msgstr "Được tạo bởi"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__date_deadline
+msgid "Deadline"
+msgstr "Hạn chót"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_add_member_project model_terms:ir.ui.view,arch_db:xb_project.message_next_stage model_terms:ir.ui.view,arch_db:xb_project.message_user_create
+#: model_terms:ir.ui.view,arch_db:xb_project.message_user_support
+msgid "Dear"
+msgstr "Thân gửi"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__date_finished
+msgid "Done Date"
+msgstr "Ngày hoàn tất"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_project__members
+msgid "Extra Members"
+msgstr "Thành viên bổ sung"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task_type__is_closed
+msgid "Is a close stage"
+msgstr "Là giai đoạn đóng"
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__members model_terms:ir.ui.view,arch_db:xb_project.project_team_view
+msgid "Members"
+msgstr "Thành viên"
+
+#. module: xb_project
+#: model:ir.model.fields,help:xb_project.field_project_task__privacy_visibility
+msgid ""
+"People to whom this project and its tasks will be visible.\n"
+"\n"
+"- Invited internal users: when following a project, internal users will get access to all of its tasks without distinction. Otherwise, they will only get access to the specific tasks they are following.\n"
+" A user with the project > administrator access right level can still access this project and its tasks, even if they are not explicitly part of the followers.\n"
+"\n"
+"- All internal users: all internal users can access the project and all of its tasks without distinction.\n"
+"\n"
+"- Invited portal users and all internal users: all internal users can access the project and all of its tasks without distinction.\n"
+"When following a project, portal users will get access to all of its tasks without distinction. Otherwise, they will only get access to the specific tasks they are following.\n"
+"\n"
+"When a project is shared in read-only, the portal user is redirected to their portal. They can view the tasks, but not edit them.\n"
+"When a project is shared in edit, the portal user is redirected to the kanban and list views of the tasks. They can modify a selected number of fields on the tasks.\n"
+"\n"
+"In any case, an internal user with no project access rights can still access a task, provided that they are given the corresponding URL (and that they are part of the followers if the project is private)."
+msgstr ""
+"Những người có thể thấy được dự án này và các nhiệm vụ dự án.\n"
+"\n"
+"- Người dùng nội bộ được mời: khi theo dõi một dự án, người dùng nội bộ sẽ có quyền truy cập vào tất cả nhiệm vụ dự án mà không có sự phân biệt. Nếu không, họ sẽ chỉ có quyền truy cập vào các nhiệm vụ nhất định "
+"mà họ đang theo dõi.\n"
+"Người dùng có cấp độ quyền truy cập quản trị viên dự án vẫn có thể truy cập dự án này và các nhiệm vụ dự án, ngay cả khi rõ ràng họ không phải là một người theo dõi.\n"
+"\n"
+"- Tất cả người dùng nội bộ: tất cả người dùng nội bộ đều có thể truy cập vào dự án và tất cả nhiệm vụ dự án mà không có sự phân biệt.\n"
+"\n"
+"- Người dùng cổng thông tin được mời và tất cả người dùng nội bộ: tất cả người dùng nội bộ có thể truy cập dự án và tất cả nhiệm vụ dự án mà không có sự phân biệt.\n"
+"Khi theo dõi một dự án, người dùng cổng thông tin sẽ có quyền truy cập vào tất cả nhiệm vụ dự án mà không có sự phân biệt. Nếu không, họ sẽ chỉ có quyền truy cập vào các nhiệm vụ nhất định mà họ đang theo dõi.\n"
+"\n"
+"Khi một dự án được chia sẻ ở chế độ chỉ đọc, người dùng cổng thông tin sẽ được chuyển hướng đến cổng thông tin của họ. Họ có thể xem nhiệm vụ nhưng không thể chỉnh sửa chúng.\n"
+"Khi một dự án được chia sẻ trong chế độ chỉnh sửa, người dùng cổng thông tin sẽ được chuyển hướng đến chế độ xem kanban và chế độ xem danh sách của nhiệm vụ. Họ có thể sửa đổi một số trường đã chọn trong nhiệm "
+"vụ.\n"
+"\n"
+"Trong mọi trường hợp, nếu người dùng nội bộ không có quyền truy cập dự án nhưng được cung cấp URL nhiệm vụ (và họ là một người theo dõi, nếu dự án ở chế độ riêng tư), thì họ vẫn có thể truy cập nhiệm vụ tương ứng."
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__privacy_visibility
+msgid "Privacy"
+msgstr "Tính riêng tư"
+
+#. module: xb_project
+#: model:ir.model.fields,help:xb_project.field_project_project__members
+msgid "Project's members are users who can have an access to the tasks related to this project."
+msgstr "Thành viên của dự án là những người có thể truy cập vào các nhiệm vụ liên quan đến dự án này."
+
+#. module: xb_project
+#: model:ir.model.fields,field_description:xb_project.field_project_task__supporter_ids
+msgid "Supporters"
+msgstr "Người hỗ trợ"
+
+#. module: xb_project
+#: model:ir.model.fields,help:xb_project.field_project_task_type__is_closed
+msgid "Tasks in this stage are considered as closed."
+msgstr "Các nhiệm vụ trong giai đoạn này được xem như là đóng."
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.project_team_view
+msgid "Team Members"
+msgstr "Thành viên"
+
+#. module: xb_project
+#: model:mail.template,name:xb_project.update_task_email_template
+msgid "Update Task"
+msgstr "Cập nhật nhiệm vụ"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_add_member_project model_terms:ir.ui.view,arch_db:xb_project.message_next_stage model_terms:ir.ui.view,arch_db:xb_project.message_user_create
+#: model_terms:ir.ui.view,arch_db:xb_project.message_user_support model_terms:ir.ui.view,arch_db:xb_project.message_user_supports
+msgid "View"
+msgstr "Chế độ xem"
+
+#. module: xb_project
+#: model:ir.actions.act_window,name:xb_project.action_project_task_worklog_graph model:ir.ui.menu,name:xb_project.menu_project_report_task_log_analysis
+msgid "Worklog Analysis"
+msgstr "Phân tích nhật ký công việc"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.view_project_task_worklog_pivot
+msgid "Worklogs"
+msgstr "Nhật ký công việc"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_add_member_project model_terms:ir.ui.view,arch_db:xb_project.message_user_create
+msgid "You have been add to the"
+msgstr "Bạn đã được thêm vào"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_user_support
+msgid "You have been support to the"
+msgstr "Bạn đã được hỗ trợ cho"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_user_supports
+msgid "had update list Supporters to the"
+msgstr "đã cập nhật danh sách Người hỗ trợ cho"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_next_stage
+msgid "have changed"
+msgstr "đã thay đổi"
+
+#. module: xb_project
+#: model_terms:ir.ui.view,arch_db:xb_project.message_next_stage
+msgid "stage."
+msgstr "giai đoạn."

@@ -1,0 +1,32 @@
+<odoo>
+    <record id="batch_document_owner_change_wizard_view_form" model="ir.ui.view">
+        <field name="name">batch.document.owner.change.wizard.view.form</field>
+        <field name="model">batch.document.owner.change.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Batch Document Owner Change">
+                <group>
+                    <group>
+                        <field name="old_owner_id" widget="many2one_avatar_user"/>
+                        <field name="new_owner_id" widget="many2one_avatar_user"/>
+                        <field name="include_trash"/>
+                    </group>
+                </group>
+                <field name="notification_message" widget="html" nolabel="1" invisible="not notification_message"/>
+                <footer>
+                    <button name="action_change_owner" string="Change Owner" confirm="Are you sure you want to change the owner for folder(s) and document(s)?" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_batch_document_owner_change_wizard" model="ir.actions.act_window">
+        <field name="name">Batch Document Owner Change</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">batch.document.owner.change.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_batch_document_owner_change" name="Batch Document Owner Change" parent="xb_document_base.document_master_data_menu_root" action="cc1_document.action_open_batch_document_owner_change_wizard" sequence="90" groups="xb_document_base.document_group_user"/>
+</odoo>

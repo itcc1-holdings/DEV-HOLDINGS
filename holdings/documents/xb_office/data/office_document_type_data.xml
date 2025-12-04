@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="office_document_type_documentary" model="office.documentary.type">
+        <field name="name">Documentary</field>
+    </record>
+    <record id="office_document_type_decision" model="office.documentary.type">
+        <field name="name">Decision</field>
+    </record>
+    <record id="office_document_type_workflow" model="office.documentary.type">
+        <field name="name">Workflow</field>
+    </record>
+    <record id="office_document_type_minutes" model="office.documentary.type">
+        <field name="name">Minutes</field>
+    </record>
+    <record id="office_document_type_contract" model="office.documentary.type">
+        <field name="name">Contract</field>
+    </record>
+    <record id="office_document_type_power_of_attorney" model="office.documentary.type">
+        <field name="name">Power of attorney</field>
+    </record>
+    <record id="office_document_type_letter_of_introduction" model="office.documentary.type">
+        <field name="name">Letter of introductionn</field>
+    </record>
+</odoo>

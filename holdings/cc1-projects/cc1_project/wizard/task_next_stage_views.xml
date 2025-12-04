@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="task_next_stage_inherit_view_form" model="ir.ui.view">
+        <field name="name">task.next.stage.inherit.view.form</field>
+        <field name="model">task.next.stage</field>
+        <field name="inherit_id" ref="xb_project_stage_state.task_next_stage_inherit_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_finished']" position="attributes">
+                <attribute name="required">new_stage_state == 'done'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_finished']" position="after">
+                <field invisible="1" name="attach_report"/>
+                <field invisible="attach_report != True" name="file_ids" widget="many2many_binary"/>
+                <field invisible="attach_report != True" name="comment"/>
+            </xpath>
+            <!-- <xpath expr="//footer" position="before">
+                <center>
+                    <h5 style="color: red;">
+                        Note : Please fill Done Date before moving Stage of Task to Review
+                    </h5>
+                </center>
+            </xpath> -->
+            <xpath expr="//field[@name='new_user_id']" position="attributes">
+                <attribute name="domain">[]</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

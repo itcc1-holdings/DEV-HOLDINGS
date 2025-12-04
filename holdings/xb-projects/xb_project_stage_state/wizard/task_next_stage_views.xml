@@ -1,0 +1,28 @@
+<odoo>
+
+    <!-- task.next.stage inherit form view -->
+    <record id="task_next_stage_inherit_view_form" model="ir.ui.view">
+        <field name="name">task.next.stage.inherit.view.form</field>
+        <field name="model">task.next.stage</field>
+        <field name="inherit_id" ref="xb_project_task_assign.task_assign_to_next_stage_view"/>
+        <field name="arch" type="xml">
+            <field name="task_id" position="after">
+                <field name="next_stage_domain" invisible="1"/>
+            </field>
+
+            <field name="new_stage_id" position="attributes">
+                <attribute name="domain">next_stage_domain</attribute>
+            </field>
+            <xpath expr="//field[@name='new_stage_id']" position="after">
+                <field name="new_stage_state" invisible="1"/>
+                <field name="date_finished" required="new_stage_state == 'done'" invisible="new_stage_state != 'done'"/>
+            </xpath>
+            <xpath expr="//field[@name='new_user_id']" position="attributes">
+                <attribute name="required">0</attribute>
+                <attribute name="invisible">new_stage_state in ('done', 'cancelled')</attribute>
+                <attribute name="required">new_stage_state not in ('done', 'cancelled')</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

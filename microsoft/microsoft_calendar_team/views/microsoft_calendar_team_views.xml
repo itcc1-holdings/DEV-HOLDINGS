@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Microsoft Calendar Team Tree View -->
+        <record id="view_microsoft_calendar_team_tree" model="ir.ui.view">
+            <field name="name">microsoft.calendar.team.tree</field>
+            <field name="model">microsoft.calendar.team</field>
+            <field name="arch" type="xml">
+                <tree string="Microsoft Calendar Team Integrations">
+                    <field name="name"/>
+                    <field name="calendar_id"/>
+                    <field name="teams_id"/>
+                    <field name="sync_direction"/>
+                    <field name="auto_create_teams_meetings"/>
+                    <field name="auto_update_teams_meetings"/>
+                    <field name="sync_status"/>
+                    <field name="total_events"/>
+                    <field name="synced_events"/>
+                    <field name="failed_events"/>
+                    <field name="last_sync_date"/>
+                    <field name="is_active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Microsoft Calendar Team Form View -->
+        <record id="view_microsoft_calendar_team_form" model="ir.ui.view">
+            <field name="name">microsoft.calendar.team.form</field>
+            <field name="model">microsoft.calendar.team</field>
+            <field name="arch" type="xml">
+                <form string="Microsoft Calendar Team Integration">
+                    <header>
+                        <button name="action_sync_integration" string="Sync Integration" type="object" class="oe_highlight"/>
+                        <button name="action_view_events" string="View Events" type="object"/>
+                        <button name="action_create_teams_meeting_for_all" string="Create Teams Meetings for All" type="object"/>
+                        <field name="sync_status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Integration Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="calendar_id"/>
+                                <field name="teams_id"/>
+                                <field name="sync_direction"/>
+                            </group>
+                            <group>
+                                <field name="is_active"/>
+                                <field name="last_sync_date"/>
+                                <field name="total_events"/>
+                                <field name="synced_events"/>
+                                <field name="failed_events"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Auto Sync Settings">
+                                <group>
+                                    <field name="auto_create_teams_meetings"/>
+                                    <field name="auto_update_teams_meetings"/>
+                                    <field name="auto_delete_teams_meetings"/>
+                                </group>
+                            </page>
+                            <page string="Sync Information">
+                                <group>
+                                    <field name="sync_error" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Microsoft Calendar Team Search View -->
+        <record id="view_microsoft_calendar_team_search" model="ir.ui.view">
+            <field name="name">microsoft.calendar.team.search</field>
+            <field name="model">microsoft.calendar.team</field>
+            <field name="arch" type="xml">
+                <search string="Search Microsoft Calendar Team Integrations">
+                    <field name="name"/>
+                    <field name="calendar_id"/>
+                    <field name="teams_id"/>
+                    <filter string="My Integrations" name="my_integrations" domain="[('calendar_id.owner_id', '=', uid)]"/>
+                    <filter string="Active" name="active" domain="[('is_active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('is_active', '=', False)]"/>
+                    <separator/>
+                    <filter string="Sync Status" name="sync_status">
+                        <filter string="Pending" name="pending" domain="[('sync_status', '=', 'pending')]"/>
+                        <filter string="Syncing" name="syncing" domain="[('sync_status', '=', 'syncing')]"/>
+                        <filter string="Success" name="success" domain="[('sync_status', '=', 'success')]"/>
+                        <filter string="Error" name="error" domain="[('sync_status', '=', 'error')]"/>
+                    </filter>
+                    <group expand="0" string="Group By">
+                        <filter string="Calendar" name="calendar" context="{'group_by': 'calendar_id'}"/>
+                        <filter string="Teams" name="teams" context="{'group_by': 'teams_id'}"/>
+                        <filter string="Sync Direction" name="sync_direction" context="{'group_by': 'sync_direction'}"/>
+                        <filter string="Sync Status" name="sync_status_group" context="{'group_by': 'sync_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Microsoft Calendar Team Action -->
+        <record id="action_microsoft_calendar_team" model="ir.actions.act_window">
+            <field name="name">Calendar Team Integrations</field>
+            <field name="res_model">microsoft.calendar.team</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_my_integrations': 1, 'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Calendar Team integration!
+                </p>
+                <p>
+                    Connect your Microsoft Calendar with Microsoft Teams to automatically create and manage Teams meetings.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Item -->
+        <menuitem id="menu_microsoft_calendar_team_integrations"
+                  name="Integrations"
+                  parent="menu_microsoft_calendar_team_root"
+                  action="action_microsoft_calendar_team"
+                  sequence="30"/>
+    </data>
+</odoo>

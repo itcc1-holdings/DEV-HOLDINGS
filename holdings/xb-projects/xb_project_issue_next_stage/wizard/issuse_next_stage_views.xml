@@ -1,0 +1,34 @@
+<odoo>
+
+    <record id="issue_assign_to_next_stage_view" model="ir.ui.view">
+        <field name="name">issue.assign.to.next.stage</field>
+        <field name="model">issue.next.stage</field>
+        <field name="arch" type="xml">
+            <form string="Next Stage">
+                <group>
+                    <group>
+                        <field name="issue_id" invisible="1"/>
+                        <field name="task_id" invisible="1"/>
+                        <field name="project_id" invisible="1"/>
+                        <field name="stage_id" invisible="1"/>
+                        <field name="next_stage_domain" invisible="1"/>
+                        <field name="new_stage_id" domain="next_stage_domain" options="{'no_create_edit': True, 'no_open': True}" required="1"/>
+                        <field name="new_stage_state" invisible="1"/>
+                        <field name="date_finished" required="new_stage_state == 'done'"/>
+                    </group>
+                    <group>
+                        <field name="user_id" invisible="1"/>
+                        <field name="new_user_id" options="{'no_create_edit': True, 'no_open': True}" invisible="1"/>
+                    </group>
+                </group>
+                <center>
+                    <h5 style="color: red;">Note: Please fill Done Date before moving Stage of Issues to Review</h5>
+                </center>
+                <footer>
+                    <button name="assign_to_next_stage" invisible="not new_user_id and not new_stage_id" string="Confirm" class='oe_highlight' type='object'/>
+                    <button special="cancel" string="Cancel" type="object" class="btn btn-default oe_inline"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

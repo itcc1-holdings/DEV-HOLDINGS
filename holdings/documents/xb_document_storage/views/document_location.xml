@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Document Storage Location -->
+
+    <record id="view_document_location_tree" model="ir.ui.view">
+        <field name="name">document.location.tree</field>
+        <field name="model">document.location</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_document_location_form" model="ir.ui.view">
+        <field name="name">document.location.form</field>
+        <field name="model">document.location</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_open_documents" type="object" icon="fa-files-o">
+                            <field string="Documents" name="document_count" widget="statinfo" />
+                        </button>
+                        <button class="oe_stat_button" name="action_open_children_locations" type="object" icon="fa-map-marker">
+                            <field string="Children Locations" name="child_count" widget="statinfo" />
+                        </button>
+                    </div>
+                    <field name="qr_code_location" nolabel="1" widget="image" class="oe_avatar" />
+                    <div name="title" class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                        <h4>
+                            <field name="code" placeholder="Code..."/>
+                            <span class="oe_read_only"> - </span>
+                            <field name="type" widget="radio" options="{'horizontal': true}"/>
+                        </h4>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id"/>
+                            <field name="parent_domain" invisible="1"/>
+                            <field name="user_id" options="{'no_create': true, 'no_quick_create': true}" invisible="type == 'virtual'"/>
+                            <field name="partner_id" invisible="1"/>
+                            <field name="company_id" options="{'no_create': True}" />
+                            <field name="control_group_ids" widget="many2many_tags" options="{'no_create': true, 'no_quick_create': true}" invisible="type == 'virtual'"/>
+                            <field name="control_excluded" string="Exclude from Parent Access" invisible="not parent_id" />
+                        </group>
+                        <group>
+                            <field name="location_x" invisible="type == 'virtual'"/>
+                            <field name="location_y" invisible="type == 'virtual'"/>
+                            <field name="location_z" invisible="type == 'virtual'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_document_location" model="ir.actions.act_window">
+        <field name="name">Document Storage Location</field>
+        <field name="res_model">document.location</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+    </record>
+
+
+    <menuitem id="menu_config_document_location"
+        parent="xb_document_base.document_master_data_menu_root" name="Storage Locations"
+        groups="xb_document_storage.group_document_storage_user"
+        action="action_document_location" sequence="20"/>
+
+</odoo>

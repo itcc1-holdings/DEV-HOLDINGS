@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Microsoft Teams Security Group -->
+        <record id="group_microsoft_teams_user" model="res.groups">
+            <field name="name">Microsoft Teams User</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Microsoft Teams Manager Group -->
+        <record id="group_microsoft_teams_manager" model="res.groups">
+            <field name="name">Microsoft Teams Manager</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('group_microsoft_teams_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <!-- Record Rules -->
+        
+        <!-- Microsoft Teams: Users can only see their own teams -->
+        <record id="rule_microsoft_teams_user" model="ir.rule">
+            <field name="name">Microsoft Teams: Users can only see their own teams</field>
+            <field name="model_id" ref="model_microsoft_teams"/>
+            <field name="domain_force">[('owner_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_microsoft_teams_user'))]"/>
+        </record>
+
+        <!-- Microsoft Teams: Managers can see all teams -->
+        <record id="rule_microsoft_teams_manager" model="ir.rule">
+            <field name="name">Microsoft Teams: Managers can see all teams</field>
+            <field name="model_id" ref="model_microsoft_teams"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_microsoft_teams_manager'))]"/>
+        </record>
+
+        <!-- Microsoft Calendar Team: Users can only see their own integrations -->
+        <record id="rule_microsoft_calendar_team_user" model="ir.rule">
+            <field name="name">Microsoft Calendar Team: Users can only see their own integrations</field>
+            <field name="model_id" ref="model_microsoft_calendar_team"/>
+            <field name="domain_force">[('calendar_id.owner_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_microsoft_teams_user'))]"/>
+        </record>
+
+        <!-- Microsoft Calendar Team: Managers can see all integrations -->
+        <record id="rule_microsoft_calendar_team_manager" model="ir.rule">
+            <field name="name">Microsoft Calendar Team: Managers can see all integrations</field>
+            <field name="model_id" ref="model_microsoft_calendar_team"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_microsoft_teams_manager'))]"/>
+        </record>
+
+        <!-- Calendar Event: Users can only see events in their teams -->
+        <record id="rule_calendar_event_teams_user" model="ir.rule">
+            <field name="name">Calendar Event: Users can only see events in their teams</field>
+            <field name="model_id" ref="calendar.model_calendar_event"/>
+            <field name="domain_force">[('teams_id.owner_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_microsoft_teams_user'))]"/>
+        </record>
+
+        <!-- Calendar Event: Managers can see all events -->
+        <record id="rule_calendar_event_teams_manager" model="ir.rule">
+            <field name="name">Calendar Event: Managers can see all events</field>
+            <field name="model_id" ref="calendar.model_calendar_event"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_microsoft_teams_manager'))]"/>
+        </record>
+    </data>
+</odoo>

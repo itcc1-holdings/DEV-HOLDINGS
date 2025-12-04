@@ -1,0 +1,62 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_approvals_configuration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-10-29 11:04+0000\n"
+"PO-Revision-Date: 2024-10-29 11:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: xb_approvals_configuration
+#: model:ir.actions.act_window,name:xb_approvals_configuration.request_approval_action
+#: model:ir.model,name:xb_approvals_configuration.model_request_approval_wizard
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_1
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.request_approval_view_form
+msgid "Request Approval"
+msgstr "Gửi yêu cầu phê duyệt"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_1
+msgid "This document has been approved !"
+msgstr "Đã được phê duyệt !"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_1
+msgid "This document has been refused !"
+msgstr "Đã bị từ chối !"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_1
+msgid "This document need to be approved !"
+msgstr "Đối tượng này cần phải được phê duyệt"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_1
+msgid "View Approval"
+msgstr "Xem phiếu phê duyệt"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.approval_view_extend_1
+msgid "View Approval"
+msgstr "Xem phiếu phê duyệt"
+
+#. module: xb_approvals_configuration
+#: model_terms:ir.ui.view,arch_db:xb_approvals_configuration.request_approval_view_form
+msgid "Submit Request"
+msgstr "Gửi yêu cầu"
+
+#. module: xb_approvals_configuration
+#. odoo-python
+#: code:addons/xb_approvals_configuration/models/multi_approval_type.py:0
+#, python-format
+msgid "Submitted Requests"
+msgstr "Gửi yêu cầu"
+

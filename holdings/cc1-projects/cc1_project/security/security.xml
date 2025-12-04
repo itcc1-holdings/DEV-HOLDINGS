@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="group_project_supervisor" model="res.groups">
+            <field name="name">Supervisor</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="category_id" ref="base.module_category_project_management"/>
+        </record>
+
+        <record id="group_project_administrator" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="category_id" ref="base.module_category_project_management"/>
+        </record>
+
+        <record id="group_allow_create_project_update" model="res.groups">
+            <field name="name">Allow Create Project Update</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_allow_edit_project_member" model="res.groups">
+            <field name="name">Allow Edit Project Members</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="edit_project_member_rule" model="ir.rule">
+            <field name="name">Edit project member rule</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('cc1_project.group_allow_edit_project_member'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="project_task_project_user_can_see_task_rule" model="ir.rule">
+            <field name="name">Project User has can see task</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="domain_force">['|','|','|','|','|',('tag_ids.name','=','HDSD'),('report_to_ids.user_ids','in',[user.id]),('user_ids','in',[user.id]),('supporter_ids.user_ids', 'in', [user.id]),('message_partner_ids', 'in', [user.partner_id.id]),('project_id.members', 'in', [user.id])]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="project_task_project_user_full_rule_their_task" model="ir.rule">
+            <field name="name">Project User has full rule in their task</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="domain_force">['|', ('create_uid','=',user.id),('project_id.user_id', '=',user.id)]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="project_task_supervisor_can_see_their_task_rule" model="ir.rule">
+            <field name="name">Supervisor can see task</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="domain_force">[('report_to_ids.user_ids','in',[user.id])]</field>
+            <field name="groups" eval="[(4, ref('cc1_project.group_project_supervisor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="project_task_manager_can_see_all_task_rule" model="ir.rule">
+            <field name="name">Manager can see all task</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+
+        <record id="project_task_administrator_rule" model="ir.rule">
+            <field name="name">Administrator Rule</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('cc1_project.group_project_administrator'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+
+        <record id="project_user_rule" model="ir.rule">
+            <field name="name">User Rule</field>
+            <field name="model_id" ref="project.model_project_project"/>
+            <field name="domain_force">['|',('user_id', '=',user.id),('members', 'in',[user.id])]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="project_manager_rule" model="ir.rule">
+            <field name="name">Manager Rule</field>
+            <field name="model_id" ref="project.model_project_project"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+        </record>
+
+        <record id="project_administrator_rule" model="ir.rule">
+            <field name="name">Administrator Rule</field>
+            <field name="model_id" ref="project.model_project_project"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('cc1_project.group_project_administrator'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+
+        <record id="project_user_can_see_issue" model="ir.rule">
+            <field name="name">Issue User Rule</field>
+            <field name="model_id" ref="xb_project_issue.model_project_issue"/>
+            <field name="domain_force">['|','|','|','|',('solver_ids','in',[user.id]),('user_id','=',user.id),('creator_id.user_ids', 'in', [user.id]),('message_partner_ids', 'in', [user.partner_id.id]),('project_id.members', 'in', [user.id])]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="project_user_can_see_project_update" model="ir.rule">
+            <field name="name">Project Update User Rule</field>
+            <field name="model_id" ref="cc1_project.model_project_update"/>
+            <field name="domain_force">['|',('user_id','=',user.id),('report_to_ids', 'in', [user.partner_id.id])]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="project_user_can_create_project_update" model="ir.rule">
+            <field name="name">Project Update Allow Create User Rule</field>
+            <field name="model_id" ref="cc1_project.model_project_update"/>
+            <field name="domain_force">[('create_uid','=',user.id)]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+
+    </data>
+</odoo>

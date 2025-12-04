@@ -1,0 +1,471 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cc1_project_issue
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-13 02:41+0000\n"
+"PO-Revision-Date: 2024-11-13 02:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid "   + Assigned to is required!<br/>"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid ""
+"   + Assigned to not valid! You must be a team member or project member<br/>"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid "   + Date Start cannot be greater than Date Done!<br/>"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid "   + Date Start cannot be greater than Date End!<br/>"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid "   + Date Start cannot be greater than Deadline!<br/>"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid " Days"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue___domain_partner_as_internal_user
+msgid " Domain Partner As Internal User"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid ""
+"<span class=\"o_stat_text\">\n"
+"                            Tasks\n"
+"                        </span>"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/_project_issue_checklist.py:0
+#, python-format
+msgid "Add checklist for "
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__allow_next_stage_user
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__allow_next_stage_user_ids
+msgid "Allow Next Stage User"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_account_analytic_account
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Analytic Account"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__approver_id
+msgid "Approver"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__assigned_by_leader
+msgid "Assigned By Leader"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Assigned by leader"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__category_id
+msgid "Category"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/_project_issue_checklist.py:0
+#, python-format
+msgid "Checklists"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_task_team__code
+msgid "Code"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue_category__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue_category__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid "Day"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__date_deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields.selection,name:cc1_project_issue.selection__project_task_type__need_approved_by__create_dept_director
+msgid "Director/Leader of raise issue department"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields.selection,name:cc1_project_issue.selection__project_task_type__need_approved_by__resolve_dept_director
+msgid "Director/Leader of resolve issue department"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue_category__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__date_finished
+msgid "Done Date"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__due_warning
+msgid "Due Warning"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__date_end
+msgid "Ending Date"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue_category__id
+msgid "ID"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__is_internal_project
+msgid "Internal Project?"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__rel_stage_closed
+msgid "Is Closed Stage"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__is_done
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__is_readonly_basic_info
+msgid "Is Done"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__is_error
+msgid "Is Error"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_issue_next_stage__is_refuse
+msgid "Is Refuse"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_task_type__issue_move_next_by_receiver
+msgid "Issue - Move next stage by receiver"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.actions.act_window,name:cc1_project_issue.project_issue_category_action
+#: model:ir.ui.menu,name:cc1_project_issue.project_issue_menu
+msgid "Issue Categories"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_issue_next_stage
+msgid "Issue Next Stage"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:project.project,name:cc1_project_issue.project_project_issue
+msgid "Issue Project"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_account_analytic_account__issue_transfer_limit_employee_level
+msgid "Issue Transfer Limit Employee Level"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__can_transfer_to_task
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_task_type__issue_can_transfer_to_task
+msgid "Issue can transfer to task"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_task_type__issue_move_to_stage_ids
+msgid "Issue next stages"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_task_type__issue_refuse_move_to_stage_id
+msgid "Issue refuse move to stage"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_task_type__issue_transfer_task_to_project_id
+msgid "Issue transfer to task with project"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue_category__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue_category__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__level_tree
+msgid "Level"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__move_stage_by_approver_only
+msgid "Move stage by approver only"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue_category__name
+msgid "Name"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_task_type__need_approved_by
+msgid "Need Approved By"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Next Stage"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields.selection,name:cc1_project_issue.selection__project_issue__due_warning__overdue
+msgid "OverDue"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__is_late
+msgid "Overdue"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__parent_id
+msgid "Parent Issue"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__parent_path
+msgid "Parent Path"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__progress_checklist
+msgid "Progress Checklist"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_project_project
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__analytic_account_id
+msgid "Project"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_project_issue
+msgid "Project Issue"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_project_issue_category
+msgid "Project Issue Category"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_project_task_team
+msgid "Project Task Team"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__proposal
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Proposal"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Proposal And Assigned"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Raise by"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__is_readonly_done_date
+msgid "Readonly Done Date"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_issue_next_stage__reason
+msgid "Reason"
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid "Receiver is missing, can not transfer issue to tasks"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Refuse"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__remaning_duration
+msgid "Remaning Duration"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__report_to_ids
+msgid "Report To"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__resolve_approver_id
+msgid "Resolve Approver"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields.selection,name:cc1_project_issue.selection__project_issue__due_warning__soon_due
+msgid "Soon Due"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__stage_id
+msgid "Stage"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__date_start
+msgid "Starting Date"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__supporter_ids
+msgid "Supporters"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_project_task
+msgid "Task"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_task_next_stage
+msgid "Task Next Stage"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model,name:cc1_project_issue.model_project_task_type
+msgid "Task Stage"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:project.project,label_tasks:cc1_project_issue.project_project_issue
+msgid "Tasks"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,help:cc1_project_issue.field_project_issue__rel_stage_closed
+msgid "Tasks in this stage are considered as closed."
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__team_id
+msgid "Team"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__text_error
+msgid "Text Error"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model_terms:ir.ui.view,arch_db:cc1_project_issue.project_issue_inherit_view_form
+msgid "Transfer to task"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,field_description:cc1_project_issue.field_project_issue__transferred_task_id
+msgid "Transferred Task"
+msgstr ""
+
+#. module: cc1_project_issue
+#: model:ir.model.fields,help:cc1_project_issue.field_project_task_type__issue_move_to_stage_ids
+msgid "Use when user need to choice next stage when move stage."
+msgstr ""
+
+#. module: cc1_project_issue
+#. odoo-python
+#: code:addons/cc1_project_issue/models/project_issue.py:0
+#, python-format
+msgid "You are not allow to approve this issue"
+msgstr ""

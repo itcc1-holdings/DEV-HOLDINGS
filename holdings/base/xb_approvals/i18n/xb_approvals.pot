@@ -1,0 +1,1787 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_approvals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240826\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-09-25 04:15+0000\n"
+"PO-Revision-Date: 2024-09-25 04:15+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: xb_approvals
+#: model:res.groups,comment:xb_approvals.group_approval_officer
+msgid ""
+"\n"
+"\t\t\tA user that belongs to this group can approve their subordinates approval\n"
+"\t\t\trequests and the other requests that specify him as an approver"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "%(name)s"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "<span class=\"fa fa-warning\" title=\"Invalid minimum approvals\"/>"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_needaction
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__active
+msgid "Active"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_mail_activity
+msgid "Activity"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__has_product
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__has_product
+msgid "Additional products that should be specified on the request."
+msgstr ""
+
+#. module: xb_approvals
+#: model:res.groups,name:xb_approvals.group_approval_admin
+msgid "Administrator"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_all
+#: model:ir.ui.menu,name:xb_approvals.approval_request_menu
+msgid "All Approvals"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__amount
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Amount"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__has_reference
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__has_reference
+msgid "An additional reference that should be specified on the request."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid "An user may not be in the approver list multiple times."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approval_root_menu
+#: model:mail.activity.type,name:xb_approvals.mail_act_approval
+#: model:mail.activity.type,name:xb_approvals.mail_activity_data_approval
+msgid "Approval"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_type_category_action
+#: model:ir.ui.menu,name:xb_approvals.approval_request_type_category_menu_configuration
+msgid "Approval Categories"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.view_approval_request_confirm_wizard_form
+msgid "Approval Confirm"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Approval Process"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__progress
+msgid "Approval Progress"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_approver.py:0
+#, python-format
+msgid "Approval Refuse"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__approval_request_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__request_ids
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Approval Request"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_confirm
+msgid "Approval Request Confirm"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_type_action
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_tree_view
+msgid "Approval Request Types"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_type_2_request_all_action
+msgid "Approval Requests"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__title
+msgid "Approval Subject"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approval_type_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Approval Type"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_type_approver
+msgid "Approval Type Approver"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_type_category
+msgid "Approval Type Categories"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_type
+#: model:ir.ui.menu,name:xb_approvals.approval_request_type_menu_configuration
+msgid "Approval Types"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__progress
+msgid "Approval progress of the current request in percentages."
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.res_config_settings_view_form
+msgid "Approvals"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_to_review
+#: model:ir.ui.menu,name:xb_approvals.approval_request_to_review_menu
+msgid "Approvals to Review"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_approved_from_type
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action_to_review_from_type
+msgid "Approvals to review"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/approval.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+#, python-format
+msgid "Approve"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__approved
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__approved
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__approved
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__validate
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Approved"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approved_date
+msgid "Approved Date"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__approved_requests_count
+msgid "Approved Requests"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "Approved:"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__user_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__approver_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__user_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Approver"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_confirm__type__refuse
+msgid "Approver Refuse"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__user_ids
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Approvers"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Archived"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Attach Document"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_attachment_count
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Back To New"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__change_request_owner
+msgid "Can Change Request Owner"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__can_edit
+msgid "Can Edit"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__can_edit_user_id
+msgid "Can Edit User"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__cancel
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__cancel
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__cancel
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.view_approval_request_confirm_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__cancel
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Cancelled"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__product_uom_category_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__category_id
+msgid "Category"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.constraint,message:xb_approvals.constraint_approval_request_type_category_unique_name
+msgid "Category name must be unique"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__chief_officer_approval
+msgid "Chief Officer Approval"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequence_code
+msgid "Code"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__company_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__company_id
+msgid "Company"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approval_config_menu
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "Configuration"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__partner_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Contact"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__manager_approval
+msgid ""
+"Control how the manager of the employee get involved in approval process of the requests of this type.\n"
+"* None: The manager will not involve.\n"
+"* Optional: The manager will be one of the approvers but he is not required to approve; The request still can get approved if all the required approvers approve it and the minimum approvals condition is met.\n"
+"* Required: The manager will be one of the required approvers of the request. It means that the request will not be able to get approved without the manager's approval.\n"
+"NOTE: An employee manager here mentioned here is a user who belongs to the group `Team Approver` and links to an employee that is either direct or indirect manager of the current employee. A manager that is not a member of Team Approver will not be able to approve requests."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_product_line__product_uom_category_id
+msgid ""
+"Conversion between Units of Measure can only occur if they belong to the "
+"same category. The conversion will be made based on the ratios."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__count
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Count"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__create_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__create_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_type_kanban
+msgid "Dashboard"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__date
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Date"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_confirmed
+msgid "Date Confirmed"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_done
+msgid "Date Done"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_end
+msgid "Date end"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__date_start
+msgid "Date start"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__days_to_approve
+msgid "Days to Approve"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+msgid "Delete"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__department_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Department"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__department_manager_approval
+msgid "Department Manager Approval"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__description
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__description
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__description
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Description"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#, python-format
+msgid "Discard"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__display_name
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__requirer_document
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__requirer_document
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Documents"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__done
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__done
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+#, python-format
+msgid "Done"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+msgid "Edit Request"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__employee_id
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Employee"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__employee_id
+msgid "Employee who is responsible for this approval request"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__existing_request_user_ids
+msgid "Existing Request User"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__existing_user_ids
+msgid "Existing User"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_line
+#: model:ir.model,name:xb_approvals.model_approval_state_mixin
+msgid "Exists for easy migrate model remove"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_request_approval_user_line
+msgid "Exists for easy migrate model rename"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Fields"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_follower_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_partner_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_confirm__type__force
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#, python-format
+msgid "Force Approval"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__forcing_approver_id
+msgid "Forcing Approver"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__forcing_reason
+msgid "Forcing Reason"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "From:"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/res_company.py:0
+#, python-format
+msgid "General"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__type__generic
+msgid "Generic"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Group By"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_access_to_request
+msgid "Has Access To Request"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_amount
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_amount
+msgid "Has Amount"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_partner
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_partner
+msgid "Has Contact"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_count
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_count
+msgid "Has Count"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_date
+msgid "Has Date"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_location
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_location
+msgid "Has Location"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_message
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_number
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_number
+msgid "Has Number"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_payment_method
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_payment_method
+msgid "Has Payment"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_period
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_period
+msgid "Has Period"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_product
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_product
+msgid "Has Product"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_quantity
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_quantity
+msgid "Has Quantity"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_reference
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_reference
+msgid "Has Reference"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__has_to_location
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__has_to_location
+msgid "Has To Location"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "I approved"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "I refused"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_needaction
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_has_error
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_has_sms_error
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_has_error
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__sequential_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__sequential_approvals
+msgid ""
+"If enabled, approvers will be suggested to approve the requests of this type"
+" sequentially."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__required
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type_approver__required
+msgid ""
+"If enabled, the related approval requests require this user to approve."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approval_type_image
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__image
+msgid "Image"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__next_approver_id
+msgid "In a sequential approval, the next approver to approve the request."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_is_follower
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__last_approver_id
+msgid "Last Approver"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__write_uid
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__write_date
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "Let's go to the"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__location
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Location"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.request_root_menu
+msgid "Manager"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__manager_approval
+msgid "Manager Approval"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Mark as Done"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_has_error
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid ""
+"Minimum Approval must be equal or superior to the sum of required Approvers."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__minimum_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__minimum_approvals
+msgid "Minimum Approvals"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__minimum_approvals_exceed_warning
+msgid "Minimum Approvals Exceed Warning"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.constraint,message:xb_approvals.constraint_approval_request_type_minimum_approvals_check
+msgid "Minimum approvals must be greater than zero"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__minimum_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__minimum_approvals
+msgid ""
+"Minimum number of people authorized to approve.\n"
+"If the Creator Approval having Manager Required value is:\n"
+"* Required: minimum number of approvers plus one.\n"
+"* None or Optional : the number of approvers remains the same.\n"
+"NOTE: Minimum number of approvers must be greater than or equal to the total number of required approvers."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__last_approver_id
+msgid "Most recent approver : only take approvers agree approve."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__my_state
+msgid "My Approval Status"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "My Approvals to Review"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.approval_request_action
+#: model:ir.ui.menu,name:xb_approvals.approval_request_menu_my
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "My Requests"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_category__name
+msgid "Name"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__new
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__new
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+#, python-format
+msgid "New"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approval_request_type_menu
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "New Request"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__next_approver_id
+msgid "Next Approver"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "No Approvals"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+msgid "No Approvals Requests"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_approved_from_type
+msgid "No approved approvals"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.res_config_settings_view_form
+msgid "No available"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_to_review
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_to_review_from_type
+msgid "No new approvals to review"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.res_config_settings_view_form
+msgid "No settings available for this module yet."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__chief_officer_approval__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__department_manager_approval__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_amount__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_count__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_date__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_location__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_number__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_partner__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_payment_method__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_period__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_product__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_quantity__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_reference__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_to_location__no
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__manager_approval__no
+msgid "None"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__number
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Number"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_needaction_counter
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__attachment_number
+msgid "Number of Attachments"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_has_error_counter
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_needaction_counter
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__message_has_error_counter
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__request_to_validate_count
+msgid "Number of requests to validate"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__request_validated_count
+msgid "Number of requests validated"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__slots
+msgid "Number of slots for this approver"
+msgstr ""
+
+#. module: xb_approvals
+#: model:res.groups,name:xb_approvals.group_approval_officer
+msgid "Officer"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Only requests that are not done can be canceled."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type_approver__user_id
+msgid ""
+"Only users that belong to the group Approval Officer can be added here."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"Only users who are members of the group `%s` can force approval. Please "
+"contact your administrator."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"Only users who are members of the group `%s` can set as not done. Please "
+"contact your administrator."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Operator `%s` not supported."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__chief_officer_approval__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__department_manager_approval__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_amount__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_count__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_date__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_location__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_number__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_partner__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_payment_method__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_period__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_product__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_quantity__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_reference__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_to_location__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__manager_approval__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_description__optional
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_document__optional
+msgid "Optional"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Other Info"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approvals_approval_menu
+msgid "Overview"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Payment"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Period"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "Please define a sequence on the type \"%s\"."
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.view_approval_request_confirm_wizard_form
+msgid "Process"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Product"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_product_line
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__product_line_ids
+msgid "Product Line"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.ui.menu,name:xb_approvals.approvals_menu_product_variant
+msgid "Product Variants"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__product_id
+#: model:ir.ui.menu,name:xb_approvals.approvals_menu_product
+#: model:ir.ui.menu,name:xb_approvals.approvals_menu_product_template
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_kanban_mobile_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_line_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_line_view_tree
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_product_line_view_tree_independent
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Products"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__quantity
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__quantity
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Quantity"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__rating_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__reason
+#, python-format
+msgid "Reason"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__reference
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Reference"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequence_id
+msgid "Reference Sequence"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#: code:addons/xb_approvals/static/src/web/activity/approval.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+#, python-format
+msgid "Refuse"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__refuse_reason
+msgid "Refuse Reason"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__refused
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__refused
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__refused
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__refuse
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Refused"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__request_owner_id
+msgid "Related user name for the resource to manage its access."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__approval_id
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__approval_id
+msgid "Request"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model,name:xb_approvals.model_approval_request_approver
+msgid "Request Approval User"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__approver_ids
+msgid "Request Approvers"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__requirer_description
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__requirer_description
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "Request Description"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__request_owner_id
+msgid "Request Owner"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__request_type_id
+msgid "Request Type"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__requests_count
+msgid "Requests Count"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__required
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__chief_officer_approval__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__department_manager_approval__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_amount__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_count__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_date__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_location__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_number__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_partner__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_payment_method__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_period__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_product__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_quantity__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_reference__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__has_to_location__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__manager_approval__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_description__required
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_type__requirer_document__required
+msgid "Required"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__message_has_sms_error
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__department_id
+msgid "Select a department of employee"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__sequence
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequence
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type_approver__sequence
+#, python-format
+msgid "Sequence"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__sequential_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__sequential_approvals
+msgid "Sequential Approvals"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid ""
+"Sequential approvals is not allowed for the request type that has optional "
+"approvers."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid ""
+"Sequential approvals is not allowed for the request type that has optional "
+"chief officer approval."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid ""
+"Sequential approvals is not allowed for the request type that has optional "
+"department manager approval."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid ""
+"Sequential approvals is not allowed for the request type that has optional "
+"manager approval."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.actions.act_window,name:xb_approvals.action_xb_approvals_settings
+#: model:ir.ui.menu,name:xb_approvals.menu_xb_approvals_settings
+msgid "Settings"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Show requests that are waiting for your approval."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__can_edit_user_id
+msgid ""
+"Simple users should not be able to remove themselves as approvers because "
+"they will lose access to the record if they misclick."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__slots
+msgid "Slots"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__approver_ids
+msgid "Specify approvers for requests of this type."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_line__state
+msgid "State"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__state
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__state
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Status"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Submit"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__pending
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+msgid "Submitted"
+msgstr ""
+
+#. module: xb_approvals
+#: model:res.groups,name:xb_approvals.group_approval_team_leader
+msgid "Team Approver (Not Used)"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__my_state
+msgid ""
+"The approval status and progress of the person authorized to approve each "
+"request made."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__deadline
+msgid "The date by which this request should get fully approved."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_approver__date
+msgid ""
+"The latest date and time at which the approver takes action of either "
+"refusing or approving the request."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.constraint,message:xb_approvals.constraint_request_approval_user_line_check_slots
+msgid "The number of slots must be greater than 0."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__days_to_approve
+msgid ""
+"The required number of days for approvers to approve the requests of this "
+"type. In other words, this number will be used to calculate approval "
+"deadline for the requests of this type."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "The start date must be earlier than the end date."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__forcing_approver_id
+msgid ""
+"The user who forced the request to be approved without waiting for others' "
+"action."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by the chief officer. The chief officer is"
+" not in the approvers list."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by the chief officer. There is no manager "
+"linked to the parent department."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by the chief officer. There is no parent "
+"department linked to the department."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by the chief officer. There is no user "
+"linked to the parent department manager."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by the department manager. The department "
+"manager is not in the approvers list."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by the department manager. There is no "
+"manager linked to the department."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by the department manager. There is no "
+"user linked to the department manager."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by your manager. There is no manager "
+"linked to your employee profile."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by your manager. There is no user linked "
+"to your manager."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"This request needs to be approved by your manager. Your manager is not in "
+"the approvers list."
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__name
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_tree_view
+msgid "Title"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/approval.xml:0
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__pending
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__pending
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_line__state__confirm
+#, python-format
+msgid "To Approve"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__to_location
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "To Location"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_view_kanban
+msgid "To Review:"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__state__new
+msgid "To Submit"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__type
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_confirm__type
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__type
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_search_view
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_tree_view
+msgid "Type"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_approver__type_approver
+msgid "Type Approver"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__approver_ids
+msgid "Type Approvers"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "Undo"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_product_line__product_uom_id
+msgid "Unit of Measure"
+msgstr ""
+
+#. module: xb_approvals
+#: model:res.groups,comment:xb_approvals.group_approval_team_leader
+msgid ""
+"Users belong to this group can approve their subordinates' approval requests"
+msgstr ""
+
+#. module: xb_approvals
+#: model:res.groups,comment:xb_approvals.group_approval_admin
+msgid "Users belong to this group have total control on this application"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request__my_state__waiting
+#: model:ir.model.fields.selection,name:xb_approvals.selection__approval_request_approver__state__waiting
+msgid "Waiting"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__waiting_requests_count
+msgid "Waiting Approval Requests"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request__website_message_ids
+#: model:ir.model.fields,field_description:xb_approvals.field_approval_request_type__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: xb_approvals
+#: model:ir.model.fields,help:xb_approvals.field_approval_request__website_message_ids
+#: model:ir.model.fields,help:xb_approvals.field_approval_request_type__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_kanban
+msgid "Withdraw"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-javascript
+#: code:addons/xb_approvals/static/src/web/activity/activity_refuse_reason_popover.xml:0
+#, python-format
+msgid "Write Reason"
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You can only delete records which are in new status."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You can only force approve requests that are in 'Submitted' status."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You can only reset requests that are in cancel status."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You cannot approve before the previous approver."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid ""
+"You cannot assign the same approver multiple times on the same request."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You have to add at least %s approvers to confirm your request."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request.py:0
+#, python-format
+msgid "You have to attach at lease one document."
+msgstr ""
+
+#. module: xb_approvals
+#. odoo-python
+#: code:addons/xb_approvals/models/approval_request_type.py:0
+#, python-format
+msgid ""
+"Your minimum approval exceeds the total of default approvers. Please either "
+"reduce the Minimum Approvals or add more approvers."
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "e.g. Beijing"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_type_form_view
+msgid "e.g. Procurement"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "e.g. Shanghai"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "menu"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action
+#: model_terms:ir.actions.act_window,help:xb_approvals.approval_request_action_all
+msgid "new request"
+msgstr ""
+
+#. module: xb_approvals
+#: model_terms:ir.ui.view,arch_db:xb_approvals.approval_request_view_form
+msgid "to:"
+msgstr ""

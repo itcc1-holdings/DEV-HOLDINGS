@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View microsoft.planner.sync.log View Tree -->
+    <record id="view_microsoft_planner_sync_log_tree" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.sync.log.tree</field>
+        <field name="model">microsoft.planner.sync.log</field>
+        <field name="arch" type="xml">
+            <tree string="Microsoft Planner Sync Logs">
+                <field name="name"/>
+                <field name="sync_type"/>
+                <field name="sync_direction"/>
+                <field name="status" widget="badge"/>
+                <field name="items_processed"/>
+                <field name="items_synced"/>
+                <field name="items_failed"/>
+                <field name="duration"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.sync.log form -->
+    <record id="view_microsoft_planner_sync_log_form" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.sync.log.form</field>
+        <field name="model">microsoft.planner.sync.log</field>
+        <field name="arch" type="xml">
+            <form string="Microsoft Planner Sync Log">
+                <header>
+                    <button name="action_retry_sync" string="Retry Sync" type="object"
+                        invisible="status != 'error'" class="oe_highlight" />
+                    <field name="status" widget="statusbar" statusbar_visible="success,error,partial" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Sync Log Entry..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Sync Information">
+                            <field name="sync_type"/>
+                            <field name="sync_direction"/>
+                            <field name="status"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Statistics">
+                            <field name="items_processed"/>
+                            <field name="items_synced"/>
+                            <field name="items_failed"/>
+                            <field name="duration"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Timing">
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                        </group>
+                        <group string="Related Records">
+                            <field name="plan_id"/>
+                            <field name="task_id"/>
+                            <field name="user_config_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Error Details">
+                            <field name="error_message" widget="text" nolabel="1"/>
+                            <field name="error_details" widget="text" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View microsoft.planner.sync.log search -->
+    <record id="view_microsoft_planner_sync_log_search" model="ir.ui.view">
+        <field name="name">view.microsoft.planner.sync.log.search</field>
+        <field name="model">microsoft.planner.sync.log</field>
+        <field name="arch" type="xml">
+            <search string="Search Microsoft Planner Sync Logs">
+                <field name="name"/>
+                <field name="sync_type"/>
+                <field name="user_id"/>
+                
+                <filter string="Success" name="success" domain="[('status', '=', 'success')]" />
+                <filter string="Error" name="error" domain="[('status', '=', 'error')]" />
+                <filter string="Partial" name="partial" domain="[('status', '=', 'partial')]" />
+                <filter string="Plan Sync" name="plan" domain="[('sync_type', '=', 'plan')]" />
+                <filter string="Task Sync" name="task" domain="[('sync_type', '=', 'task')]" />
+                <filter string="Full Sync" name="full" domain="[('sync_type', '=', 'full')]" />
+                
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="status"
+                        context="{'group_by': 'status'}" />
+                    <filter string="Sync Type" name="sync_type"
+                        context="{'group_by': 'sync_type'}" />
+                    <filter string="User" name="user"
+                        context="{'group_by': 'user_id'}" />
+                    <filter string="Date" name="date"
+                        context="{'group_by': 'create_date:day'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action microsoft.planner.sync.log -->
+    <record id="action_microsoft_planner_sync_log" model="ir.actions.act_window">
+        <field name="name">Microsoft Planner Sync Logs</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">microsoft.planner.sync.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_success': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Microsoft Planner Sync Logs found!
+            </p>
+            <p>
+                Sync logs are automatically created when synchronization operations are performed.
+                Use the "Export Logs" button to download logs as CSV file.
+            </p>
+        </field>
+    </record>
+
+    <!-- Server Action for Export Logs -->
+    <record id="action_export_sync_logs" model="ir.actions.server">
+        <field name="name">Export Sync Logs</field>
+        <field name="model_id" ref="model_microsoft_planner_sync_log"/>
+        <field name="binding_model_id" ref="model_microsoft_planner_sync_log"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_export_logs()
+        </field>
+    </record>
+
+</odoo>

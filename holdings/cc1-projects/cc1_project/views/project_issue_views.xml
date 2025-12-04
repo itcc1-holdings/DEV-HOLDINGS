@@ -1,0 +1,101 @@
+<odoo>
+
+    <record id="project_issue_wizard" model="ir.ui.view">
+        <field name="name">project.issue.inherit.view.wizard</field>
+        <field name="model">project.issue</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="date_open"/>
+                <field name="date_closed"/>
+                <field name="partner_id"/>
+                <field name="display_solving"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="project_issue_inherit_view_form" model="ir.ui.view">
+        <field name="name">project.issue.inherit.view.form</field>
+        <field name="model">project.issue</field>
+        <field name="inherit_id" ref="xb_project_issue.project_issue_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_show_issue_solving_task']" position="attributes">
+                <attribute name="icon">fa-gavel</attribute>
+            </xpath>
+            <field name="tag_ids" position="replace">
+            </field>
+            <field name="create_uid" position="replace">
+            </field>
+            <field name="date_closed" position="after">
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"/>
+            </field>
+            <field name="user_id" position="attributes">
+                <attribute name="options">{'color_field': 'color', 'no_create_edit': True}</attribute>
+            </field>
+            <field name="user_id" position="after">
+                <field name="solver_ids" widget="many2many_tags" options="{'no_edit': True, 'no_create_edit': True}"/>
+                <field name="creator_id" options="{'no_edit': True, 'no_create_edit': True}"/>
+            </field>
+            <field name="email_from" position="after">
+                <field name="create_uid"/>
+            </field>
+            <header position="inside">
+                <field name="can_see_next_stage" invisible="1"/>
+            </header>
+            <field name="description" position="attributes">
+                <attribute name="widget">html</attribute>
+            </field>
+            <field name="stage_id" position="attributes">
+                <attribute name="options">{'clickable': False, 'fold_field': 'fold'}</attribute>
+            </field>
+            <xpath expr="//notebook/page[@name='page_extra_info']" position="after">
+                <page string="All Attachments" name="attachments">
+                    <separator name="attachments" string="Attachments"/>
+                    <field name="attachment_ids" mode="kanban" nolabel="1" context="{'kanban_view_ref': 'mail.view_document_file_kanban'}"/>
+                    <separator name="additional_attachments" string="Additional Attachments"/>
+                    <field name="other_attachment_ids" mode="kanban" nolabel="1" context="{'kanban_view_ref': 'mail.view_document_file_kanban'}"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- project.issue inherit kanban view -->
+    <record id="kanban_issue_inherit" model="ir.ui.view">
+        <field name="name">project.issue.inherit.view.kanban</field>
+        <field name="model">project.issue</field>
+        <field name="inherit_id" ref="xb_project_issue.project_issue_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div/div/field[@name='activity_ids']" position="after">
+                <a class="o_activity_btn" type="object" name="open_next_stage">
+                    <span class="fa fa-paper-plane fa-lg fa-fw" title="Next stage"/>
+                </a>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- project.issue inherit search view -->
+    <record id="project_issue_inherit" model="ir.ui.view">
+        <field name="name">project.issue.inherit.view.search</field>
+        <field name="model">project.issue</field>
+        <field name="inherit_id" ref="xb_project_issue.view_project_issue_filter"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="solver_ids"/>
+                <field name="creator_id"/>
+            </field>
+            <xpath expr="//filter[@name='my_issues']" position="after">
+                <filter string="Raise issues by me" name="raise_issues_by_me" domain="[('creator_id', '=', uid)]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='unassigned']" position="after">
+                <separator/>
+                <filter string="No solving issue" name="raise_issues_by_me" domain="[('task_ids', '=', False)]"/>
+                <filter string="Has solving isse" name="raise_issues_by_me" domain="[('task_ids', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

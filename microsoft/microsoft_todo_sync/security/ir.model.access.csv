@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_microsoft_todo_user,microsoft.todo user,model_microsoft_todo,base.group_user,1,1,1,1
+access_microsoft_todo_manager,microsoft.todo manager,model_microsoft_todo,base.group_system,1,1,1,1
+access_microsoft_todo_manager,microsoft.todo manager,model_microsoft_todo_task,base.group_user,1,1,1,1

@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_project_issue_next_stage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240513\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-18 07:28+0000\n"
+"PO-Revision-Date: 2024-07-18 07:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__new_user_id
+msgid "Assign to"
+msgstr "Giao cho"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__user_id
+msgid "Assignee"
+msgstr "Người được giao"
+
+#. module: xb_project_issue_next_stage
+#: model_terms:ir.ui.view,arch_db:xb_project_issue_next_stage.issue_assign_to_next_stage_view
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#. module: xb_project_issue_next_stage
+#: model_terms:ir.ui.view,arch_db:xb_project_issue_next_stage.issue_assign_to_next_stage_view
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__date_finished
+msgid "Done Date"
+msgstr "Ngày hoàn thành"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__issue_id
+msgid "Issue"
+msgstr "Vấn đề"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model,name:xb_project_issue_next_stage.model_issue_next_stage
+msgid "Issue Next Stage"
+msgstr "Trạng thái vấn đề tiếp theo"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__new_stage_id
+msgid "Move to"
+msgstr "Chuyển qua"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__new_stage_state
+msgid "New State"
+msgstr "Trạng thái mới"
+
+#. module: xb_project_issue_next_stage
+#. odoo-python
+#: code:addons/xb_project_issue_next_stage/models/project_issue.py:0
+#: model_terms:ir.ui.view,arch_db:xb_project_issue_next_stage.issue_assign_to_next_stage_view
+#: model_terms:ir.ui.view,arch_db:xb_project_issue_next_stage.project_issue_inherit_view_form
+#, python-format
+msgid "Next Stage"
+msgstr "Chuyển bước"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__next_stage_domain
+msgid "Next Stage Domain"
+msgstr ""
+
+#. module: xb_project_issue_next_stage
+#: model_terms:ir.ui.view,arch_db:xb_project_issue_next_stage.issue_assign_to_next_stage_view
+msgid "Note: Please fill Done Date before moving Stage of Issues to Review"
+msgstr "Lưu ý: Vui lòng điền Ngày hoàn thành trước khi chuyển Giai đoạn vấn đề sang xem xét"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__project_id
+msgid "Project"
+msgstr "Dự án"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_project_issue__creator_id
+msgid "Raised by"
+msgstr "Được nêu bởi"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__stage_id
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,field_description:xb_project_issue_next_stage.field_issue_next_stage__task_id
+msgid "Task"
+msgstr "Tác vụ"
+
+#. module: xb_project_issue_next_stage
+#. odoo-python
+#: code:addons/xb_project_issue_next_stage/wizard/issuse_next_stage_wizard.py:0
+#, python-format
+msgid "The done date must be the past"
+msgstr "Ngày hoàn thành phải là thời điểm quá khứ"
+
+#. module: xb_project_issue_next_stage
+#. odoo-python
+#: code:addons/xb_project_issue_next_stage/wizard/issuse_next_stage_wizard.py:0
+#, python-format
+msgid "Warning"
+msgstr "Cảnh báo"
+
+#. module: xb_project_issue_next_stage
+#: model:ir.model.fields,help:xb_project_issue_next_stage.field_issue_next_stage__task_id
+msgid ""
+"You can link this issue to an existing task or directly create a new one "
+"from here"
+msgstr "Bạn có thể liên kết vấn đề này với một nhiệm vụ hiện có hoặc trực tiếp tạo một nhiệm vụ mới từ đây"

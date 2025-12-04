@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_team_view_form_issue" model="ir.ui.view">
+        <field name="name">project.task.team.view.form.inherit</field>
+        <field name="model">project.task.team</field>
+        <field name="inherit_id" ref="xb_project_task_team.project_task_team_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='manager_id']" position="before">
+                <field name="code" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

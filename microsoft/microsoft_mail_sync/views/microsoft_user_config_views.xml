@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Microsoft User Config Form View - Inherit -->
+        <record id="view_microsoft_user_config_form_mail" model="ir.ui.view">
+            <field name="name">microsoft.user.config.form.mail</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id" ref="microsoft_office_base.view_microsoft_user_config_form" />
+            <field name="arch" type="xml">
+                <!-- <xpath expr="//button[@name='action_sync_all']" position="after">
+                     </xpath> -->
+                <xpath expr="//group[@name='sync_user_config']" position="inside">
+                    <group>
+                        <field name="sync_mail" />
+                    </group>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page name="sync_mail_statistics" string="Mail Statistics"
+                        invisible="not sync_mail">
+                        <header>
+                            <button name="action_fetch_mail" string="Pull Mail" type="object"
+                                class="oe_highlight" />
+                            <button name="action_push_mail" string="Push Mail" type="object" />
+                        </header>
+                        <group>
+                            <field name="sync_frequency_mail" />
+                            <field name="mail_sync_status" readonly="1" />
+                            <field name="mail_last_sync" readonly="1" />
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//page[@name='sync_statistics_page']" position="inside">
+                    <group string="Sync Mail Information" invisible="not sync_mail">
+                        <group>
+                            <field name="total_emails" readonly="1" />
+                            <field name="synced_emails" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="failed_emails" readonly="1" />
+                            <field name="mail_sync_error" readonly="1" />
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Microsoft User Config Tree View - Inherit -->
+        <record id="view_microsoft_user_config_tree_mail" model="ir.ui.view">
+            <field name="name">microsoft.user.config.tree.mail</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id" ref="microsoft_office_base.view_microsoft_user_config_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='failed_sync_count']" position="after">
+                    <field name="sync_mail" optional="show" />
+                    <field name="mail_sync_status" optional="hide" />
+                    <field name="mail_last_sync" optional="hide" />
+                    <field name="total_emails" optional="hide" />
+                    <field name="synced_emails" optional="hide" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Microsoft User Config Search View - Inherit -->
+        <record id="view_microsoft_user_config_search_mail" model="ir.ui.view">
+            <field name="name">microsoft.user.config.search.mail</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id" ref="microsoft_office_base.view_microsoft_user_config_search" />
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='not_connected']" position="after">
+                    <filter string="Mail Sync Enabled" name="mail_sync_enabled"
+                        domain="[('sync_mail', '=', True)]" />
+                    <filter string="Mail Sync Disabled" name="mail_sync_disabled"
+                        domain="[('sync_mail', '=', False)]" />
+                </xpath>
+                <xpath expr="//group[@name='group_by']" position="inside">
+                    <filter string="Mail Sync" name="mail_sync" context="{'group_by': 'sync_mail'}" />
+                    <filter string="Mail Sync Status" name="mail_sync_status"
+                        context="{'group_by': 'mail_sync_status'}" />
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Smart Buttons for Mail Sync -->
+        <record id="view_microsoft_user_config_form_mail_buttons" model="ir.ui.view">
+            <field name="name">microsoft.user.config.form.mail.buttons</field>
+            <field name="model">microsoft.user.config</field>
+            <field name="inherit_id" ref="microsoft_mail_sync.view_microsoft_user_config_form_mail" />
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_view_emails" type="object" class="oe_stat_button"
+                        icon="fa-envelope"
+                        invisible="not sync_mail">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                <field name="total_emails" widget="statinfo" string="Emails" />
+                            </span>
+                        </div>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

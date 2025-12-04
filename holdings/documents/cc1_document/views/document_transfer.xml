@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record id="document_transfer_view_form_request" model="ir.ui.view">
+        <field name="name">document.transfer.view.form.request</field>
+        <field name="model">document.transfer</field>
+        <field name="inherit_id" ref="xb_document_storage.view_document_transfer_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='qr_code_transfer']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qr_code_transfer']" position="after">
+                <button name="action_view_hash_qr_code" type="object" class="oe_avatar" icon="fa-qrcode">View QR</button>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="access_request_id" invisible="1" />
+                <field name="is_owner" invisible="1" />
+            </xpath>
+
+            <xpath expr="//field[@name='sender_id']" position="attributes">
+                <attribute name="invisible">type == 'lend'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='receiver_id']" position="attributes">
+                <attribute name="invisible">type in ('destroy', 'lend')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sender_id']" position="before">
+                <field name="owner_id" invisible="type != 'lend'" readonly="(access_request_id and not is_owner) or state != 'draft'"/>
+            </xpath>
+            <xpath expr="//field[@name='sender_id']" position="after">
+                <field name="sender_id" string="Storage Holder" invisible="type != 'lend'" readonly="(access_request_id and not is_owner) or state != 'draft'"/>
+            </xpath>
+            <xpath expr="//field[@name='receiver_id']" position="after">
+                <field name="receiver_id" string="Borrower" invisible="type != 'lend'" readonly="(access_request_id and not is_transfer_admin and (not is_owner or receiver_id)) or state != 'draft'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='request_date']" position="attributes">
+                <attribute name="readonly">(access_request_id and not is_owner) or state != 'draft'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='return_date']" position="attributes">
+                <attribute name="readonly">(access_request_id and not is_owner) or state != 'draft'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="attributes">
+                <attribute name="readonly">(access_request_id and not is_owner) or state != 'draft'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']" position="attributes">
+                <attribute name="readonly" separator=" or " add="(access_request_id and not is_owner and state == 'draft')"></attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="xb_document_storage.action_document_transfer_lend" model="ir.actions.act_window">
+        <field name="context">{'only_lend_return': 1, 'default_type':'lend', 'readonly_type': 1, 'create': False}</field>
+    </record>
+
+    <record id="xb_document_storage.action_document_transfer_return" model="ir.actions.act_window">
+        <field name="context">{'only_lend_return': 1, 'default_type':'return', 'readonly_type': 1, 'create': False}</field>
+    </record>
+
+</odoo>

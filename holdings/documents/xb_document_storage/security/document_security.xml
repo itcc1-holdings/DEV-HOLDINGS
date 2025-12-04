@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.module.category" id="module_category_document_storage">
+        <field name="name">Document Storage</field>
+        <field name="sequence">30</field>
+        <field name="visible" eval="1"/>
+    </record>
+
+    <record id="group_document_storage_dest_location" model="res.groups">
+        <field name="name">Document Transfers: Display Destination Location</field>
+        <field name="category_id" ref="base.module_category_productivity_documents_storage"/>
+        <field name="implied_ids" eval="[(5,), (4, ref('xb_document_base.document_group_view_all_user'))]"/>
+    </record>
+
+    <record id="group_document_storage_user" model="res.groups">
+        <field name="name">Storage User</field>
+        <field name="category_id" ref="base.module_category_productivity_documents_storage"/>
+        <field name="implied_ids" eval="[(5,), (4, ref('xb_document_storage.group_document_storage_dest_location'))]"/>
+    </record>
+
+    <record id="group_document_storage_manager" model="res.groups">
+        <field name="name">Storage Manager</field>
+        <field name="category_id" ref="base.module_category_productivity_documents_storage"/>
+        <field name="implied_ids" eval="[(4, ref('xb_document_storage.group_document_storage_user'))]"/>
+    </record>
+
+    <record id="group_document_storage_admin" model="res.groups">
+        <field name="name">Storage Administrator</field>
+        <field name="category_id" ref="base.module_category_productivity_documents_storage"/>
+        <field name="implied_ids" eval="[(4, ref('xb_document_storage.group_document_storage_manager')),(4, ref('xb_document_base.document_group_manager'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    
+    <!-- LOCATIONS -->
+    
+    <record id="document_location_rule_multi_company" model="ir.rule">
+        <field name="name">Document Location: Multi Company</field>
+        <field name="model_id" ref="model_document_location"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- DOCUMENTS BY LOCATION -->
+
+    <record id="documents_document_storage_user_rule" model="ir.rule">
+        <field name="name">Documents.document: storage user rule</field>
+        <field name="model_id" ref="model_document_document"/>
+        <field name="groups" eval="[(4, ref('xb_document_storage.group_document_storage_user'))]"/>
+        <field name="domain_force">[
+                '|',
+                    ('location_id.control_group_ids', 'in', [g.id for g in user.groups_id]),
+                    ('location_id.user_id', '=', user.id)
+            ]
+        </field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="documents_document_storage_manager_rule" model="ir.rule">
+        <field name="name">Documents.document: storage manager rule</field>
+        <field name="model_id" ref="model_document_document"/>
+        <field name="groups" eval="[(4, ref('xb_document_storage.group_document_storage_manager'))]"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <!-- TRANSFERS -->
+
+    <record id="document_transfer_rule_multi_company" model="ir.rule">
+        <field name="name">Document Transfer: Multi Company</field>
+        <field name="model_id" ref="model_document_transfer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="documents_transfer_own_user_rule" model="ir.rule">
+        <field name="name">Documents.transfer: document user rule</field>
+        <field name="model_id" ref="model_document_transfer"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">[
+                '|',
+                '|',
+                ('create_uid', '=', user.id),
+                ('sender_id', '=', user.partner_id.id),
+                ('receiver_id', '=', user.partner_id.id),
+            ]
+        </field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="documents_transfer_manager_rule" model="ir.rule">
+        <field name="name">Documents.transfer: storage user rule</field>
+        <field name="model_id" ref="model_document_transfer"/>
+        <field name="groups" eval="[(4, ref('xb_document_storage.group_document_storage_user'))]"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+</odoo>

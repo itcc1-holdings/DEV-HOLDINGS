@@ -1,0 +1,666 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_office
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-08 09:54+0000\n"
+"PO-Revision-Date: 2024-11-08 16:55+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.5\n"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_needaction
+msgid "Action Needed"
+msgstr "Hành động cần thiết"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_ids
+msgid "Activities"
+msgstr "Hoạt động"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Hoạt động ngoại lệ"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_state
+msgid "Activity State"
+msgstr "Trạng thái hoạt động"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Biểu tượng loại hoạt động"
+
+#. module: xb_office
+#: model:ir.actions.act_window,name:xb_office.office_documentary_all_action
+#: model:ir.ui.menu,name:xb_office.office_documentary_all_menu
+msgid "All Documentary"
+msgstr "Tất cả công văn"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Approve"
+msgstr "Duyệt"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__state__approved
+msgid "Approved"
+msgstr "Đã duyệt"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__approval_id
+msgid "Approver"
+msgstr "Người duyệt"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số tệp đính kèm"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__attachment_ids
+msgid "Attachments"
+msgstr "Đính kèm"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__can_refuse
+msgid "Can Refuse"
+msgstr "Được từ chối"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__state__cancel
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Cancel"
+msgstr "Đã hủy"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__code
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_search
+msgid "Code"
+msgstr "Mã phát hành"
+
+#. module: xb_office
+#. odoo-python
+#: code:addons/xb_office/models/office_documentary.py:0
+#, python-format
+msgid "Code %(vehicle_name)s code already exists"
+msgstr "Mã %(vehicle_name)s đã tồn tại"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__company_id
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__company_id
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__receive_type__company
+msgid "Company"
+msgstr "Công ty"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__content
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Content"
+msgstr "Nội dung"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__count_document
+msgid "Count Document"
+msgstr "Số lượng tài liệu"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__create_uid
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__create_date
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__create_user_id
+msgid "Creator"
+msgstr "Người tạo"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__date_deadline
+msgid "Date Deadline"
+msgstr "Ngày hạn chót"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__date_issued
+msgid "Date Issued"
+msgstr "Ngày phát hành"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__receive_type__department
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__display_name
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: xb_office
+#: model:ir.model,name:xb_office.model_document_document
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__document_ids
+msgid "Document"
+msgstr "Tài liệu"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_document_document__document_type
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__document_type
+msgid "Document Type"
+msgstr "Loại công văn"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_search
+msgid "Document name"
+msgstr "Tên tài liệu"
+
+#. module: xb_office
+#: model:document.workspace,name:xb_office.document_workspace_documentary
+#: model:ir.ui.menu,name:xb_office.office_documentary_menu_root
+msgid "Documentary"
+msgstr "Công văn"
+
+#. module: xb_office
+#: model:res.groups,name:xb_office.document_group_approval
+msgid "Documentary Approvals"
+msgstr "Phê duyệt công văn"
+
+#. module: xb_office
+#: model:res.groups,name:xb_office.document_group_office_user
+msgid "Documentary Officer"
+msgstr "Văn thư"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_outgoing_list
+msgid "Documentary code"
+msgstr "Mã công văn"
+
+#. module: xb_office
+#: model:ir.actions.act_window,name:xb_office.office_documentary_type_action
+#: model:ir.ui.menu,name:xb_office.office_documentary_type_config_menu
+msgid "Documentary type"
+msgstr "Loại công văn"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Documents"
+msgstr "Các tài liệu"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__state__done
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_search
+msgid "Done"
+msgstr "Đã hoàn thành"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__state__draft
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "E.g. Documentary"
+msgstr "Ví dụ. Công văn"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_list
+msgid "Effective Date"
+msgstr "Ngày hiệu lực"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__receive_type__employee
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__stop_date
+msgid "End Date"
+msgstr "Ngày kết thúc"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_list
+msgid "Expiration Date"
+msgstr "Ngày hết hạn"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__priority__express
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_search
+msgid "Express"
+msgstr "Khẩn cấp"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font biểu tượng, ví dụ: fa-tasks"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__id
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_exception_icon
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Biểu tượng cho thấy một hoạt động ngoại lệ."
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu chọn, bạn cần chú ý tới các tin nhắn mới."
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__message_has_error
+#: model:ir.model.fields,help:xb_office.field_office_documentary__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu chọn, một số tin nhắn sẽ có lỗi gửi."
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__type__incoming
+msgid "Incoming"
+msgstr "Nhập về"
+
+#. module: xb_office
+#: model:document.workspace,name:xb_office.document_workspace_incoming_documentary
+#: model:ir.actions.act_window,name:xb_office.office_documentary_imcoming_action
+#: model:ir.ui.menu,name:xb_office.office_document_imcoming_menu
+msgid "Incoming Documentary"
+msgstr "Công văn đến"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__type__internal
+msgid "Internal"
+msgstr "Nội bộ"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__internal_code
+msgid "Internal Code"
+msgstr "Số công văn đến"
+
+#. module: xb_office
+#: model:document.workspace,name:xb_office.document_workspace_internal_documentary
+#: model:ir.actions.act_window,name:xb_office.office_documentary_internal_action
+msgid "Internal Documentary"
+msgstr "Công văn nội bộ"
+
+#. module: xb_office
+#: model:ir.ui.menu,name:xb_office.official_notification_menu
+msgid "Internal Notification"
+msgstr "Công văn nội bộ"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Internal code"
+msgstr "Số công văn đến"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__is_documentary_admin
+msgid "Is Documentary Admin"
+msgstr "Là người quản trị công văn"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__is_responsible
+msgid "Is Responsible"
+msgstr "Là người phụ trách"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__write_uid
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__write_date
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Tệp đính kèm chính"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Mark as Done"
+msgstr "Đánh dấu hoàn thành"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Hạn chót hoạt động của tôi"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_search
+msgid "My Reponsive"
+msgstr "Phản hồi của tôi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__name
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__name
+msgid "Name"
+msgstr "Trích Yếu"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện theo lịch cho hoạt động tiếp theo"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Hạn chót cho hoạt động tiếp theo"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_summary
+msgid "Next Activity Summary"
+msgstr "Tóm tắt hoạt động tiếp theo"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_type_id
+msgid "Next Activity Type"
+msgstr "Loại hoạt động tiếp theo"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__priority__normal
+msgid "Normal"
+msgstr "Bình thường"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_document_document__number_of_copy
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__number_of_copy
+msgid "Number Of Copy"
+msgstr "Số lượng bản sao"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_document_document__number_of_page
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__number_of_page
+msgid "Number Of Page"
+msgstr "Số trang"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng hành động"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lượng lỗi"
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn cần xử lý"
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn bị gửi lỗi"
+
+#. module: xb_office
+#: model:ir.model,name:xb_office.model_office_documentary_type
+msgid "Office Document Type"
+msgstr "Loại tài liệu văn phòng"
+
+#. module: xb_office
+#: model:ir.model,name:xb_office.model_office_documentary
+#: model:ir.model.fields,field_description:xb_office.field_document_document__office_documentary_id
+msgid "Office Documentary"
+msgstr "Công văn"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_search
+msgid "Office document"
+msgstr "Tài liệu"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__type__outgoing
+msgid "Outgoing"
+msgstr "Xuất đi"
+
+#. module: xb_office
+#: model:document.workspace,name:xb_office.document_workspace_outgoing_documentary
+#: model:ir.actions.act_window,name:xb_office.office_documentary_outgoing_action
+#: model:ir.ui.menu,name:xb_office.office_document_outgoing_menu
+msgid "Outgoing Documentary"
+msgstr "Công văn đi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__priority
+msgid "Priority"
+msgstr "Độ ưu tiên"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__sent_date
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Sent Date"
+msgstr "Ngày gửi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__receipt_date
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Receipt Date"
+msgstr "Ngày nhận"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__receive_type
+msgid "Receive Type"
+msgstr "Hình thức nhận"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__receiver_ids
+msgid "Receiver"
+msgstr "Người tiếp nhận"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__receiver_department_ids
+msgid "Receiver Department"
+msgstr "Phòng/ban tiếp nhận"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__receiver_employee_ids
+msgid "Receiver Employee"
+msgstr "Nhân viên tiếp nhận"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__receiver_team_ids
+msgid "Receiver Team"
+msgstr "Đội/nhóm tiếp nhận"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__state__refuse
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Refuse"
+msgstr "Từ chối"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__user_id
+msgid "Reponsive"
+msgstr "Phản hồi"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__activity_user_id
+msgid "Responsible User"
+msgstr "Người phụ trách"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__root_workspace_id
+msgid "Root Workspace"
+msgstr "Thu mục gốc"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__sender_id
+msgid "Sender"
+msgstr "Đơn vị phát hành"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary_type__sequence_id
+msgid "Sequence"
+msgstr "Trình tự"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Set to Draft"
+msgstr "Trả về nháp"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__start_date
+msgid "Start Date"
+msgstr "Ngày bắt đầu"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__state
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Trạng thái dựa trên hoạt động\n"
+"Quá hạn: Hạn chót hạn đã qua\n"
+"Hôm nay: Hôm nay là ngày phải thực hiện\n"
+"Kế hoạch: Cần thực hiện trong tương lai."
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__location_id
+msgid "Storage Location"
+msgstr "Vị trí lưu trữ"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__state__submit
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Submit"
+msgstr "Trình"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_document_document__summary
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__summary
+msgid "Summary"
+msgstr "Tóm tắt"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__tag_ids
+msgid "Tag"
+msgstr "Thẻ phân loại"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__receive_type__team
+msgid "Team"
+msgstr "Đội ngũ"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__type
+msgid "Type"
+msgstr "Loại"
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Loại hoạt động ngoại lệ trong tập dữ liệu."
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__priority__urgent
+msgid "Urgent"
+msgstr "Rất khẩn cấp"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__website_message_ids
+msgid "Website Messages"
+msgstr "Thông báo trên trang web"
+
+#. module: xb_office
+#: model:ir.model.fields,help:xb_office.field_office_documentary__website_message_ids
+msgid "Website communication history"
+msgstr "Lịch sử trao đổi qua trang web"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__workspace_id
+msgid "Workspace"
+msgstr "Thư mục lưu trữ"
+
+#. module: xb_office
+#. odoo-python
+#: code:addons/xb_office/models/office_documentary.py:0
+#, python-format
+msgid "You can only remove a draft documentary"
+msgstr "Chỉ được phép xóa tài liệu nháp"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "express"
+msgstr "Khẩn cấp"

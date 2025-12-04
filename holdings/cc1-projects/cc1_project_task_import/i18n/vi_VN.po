@@ -1,0 +1,111 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cc1_project_task_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20241017\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-18 06:35+0000\n"
+"PO-Revision-Date: 2024-11-18 06:35\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+"X-Generator: Odoo Auto Translate Core\n"
+
+#. module: cc1_project_task_import
+#: model_terms:ir.ui.view,arch_db:cc1_project_task_import.project_task_import_wizard_form_view
+msgid ""
+"<i class=\"fa fa-download\"/>\n"
+"                        Excel file"
+msgstr ""
+"<i class=\"fa fa-download\"/>\n"
+"Tệp Excel"
+
+#. module: cc1_project_task_import
+#: model_terms:ir.ui.view,arch_db:cc1_project_task_import.project_task_import_wizard_form_view
+msgid "<strong>Download Sample:</strong>"
+msgstr "<strong>Tải xuống mẫu:</strong>"
+
+#. module: cc1_project_task_import
+#: model_terms:ir.ui.view,arch_db:cc1_project_task_import.project_task_import_wizard_form_view
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__create_date
+msgid "Created on"
+msgstr "Được tạo ra vào"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: cc1_project_task_import
+#: model:ir.actions.server,name:cc1_project_task_import.action_export_tasks_excel
+msgid "Export to Excel"
+msgstr "Xuất sang Excel"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__id
+msgid "ID"
+msgstr "NHẬN DẠNG"
+
+#. module: cc1_project_task_import
+#: model_terms:ir.ui.view,arch_db:cc1_project_task_import.project_task_import_wizard_form_view
+msgid "Import"
+msgstr "Nhập tác vụ"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__files
+msgid "Import Excel File"
+msgstr "Nhập tệp Excel"
+
+#. module: cc1_project_task_import
+#: model:ir.model,name:cc1_project_task_import.model_multiple_task_import
+msgid "Import Task Wizard"
+msgstr "Trình nhập tác vụ"
+
+#. module: cc1_project_task_import
+#: model:ir.ui.menu,name:cc1_project_task_import.import_multiple_project_task_excel
+msgid "Import Task"
+msgstr "Nhập tác vụ từ tệp tin"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: cc1_project_task_import
+#: model:ir.model.fields,field_description:cc1_project_task_import.field_multiple_task_import__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: cc1_project_task_import
+#: model:ir.actions.act_window,name:cc1_project_task_import.action_multiple_project_task_import_wizard
+msgid "Tasks Import"
+msgstr "Nhập tác vụ"
+
+#. module: cc1_project_task_import
+#: model_terms:ir.ui.view,arch_db:cc1_project_task_import.project_task_import_wizard_form_view
+msgid "Tasks Import Wizard"
+msgstr "Trình nhập tác vụ"
+
+#. module: cc1_project_task_import
+#: model_terms:ir.ui.view,arch_db:cc1_project_task_import.project_task_import_wizard_form_view
+msgid "or"
+msgstr "hoặc"

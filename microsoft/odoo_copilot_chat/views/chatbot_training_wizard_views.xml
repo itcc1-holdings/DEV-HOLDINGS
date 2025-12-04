@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_chatbot_training_wizard_form" model="ir.ui.view">
+        <field name="name">chatbot.training.wizard.form</field>
+        <field name="model">chatbot.training.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="config_id"/>
+                        <field name="training_type"/>
+                        <field name="training_data" widget="text" 
+                               placeholder='Ví dụ FAQ:
+[
+    {
+        "question": "Giờ làm việc của công ty?",
+        "answer": "Chúng tôi làm việc từ 8:00-17:00, thứ 2 đến thứ 6"
+    },
+    {
+        "question": "Làm thế nào để liên hệ?",
+        "answer": "Bạn có thể gọi 1900-xxxx hoặc email support@company.com"
+    }
+]'/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_train_bot" string="Đào tạo Bot" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_chatbot_training_wizard" model="ir.actions.act_window">
+        <field name="name">Đào tạo Chatbot</field>
+        <field name="res_model">chatbot.training.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

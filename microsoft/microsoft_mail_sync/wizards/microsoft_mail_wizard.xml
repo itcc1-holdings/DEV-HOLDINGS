@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- View microsoft.mail.wizard form -->
+    <record id="view_microsoft_mail_wizard_form" model="ir.ui.view">
+        <field name="name">view.microsoft.mail.wizard.form</field>
+        <field name="model">microsoft.mail.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group name="base_information">
+                    <group name="user_config" string="Configuration">
+                        <field name="user_config_id" />
+                    </group>
+                    <group name="sync_information" string="Time Range">
+                        <field name="sync_type" />
+                        <field name="date_from" invisible="sync_type != 'sync_date_range'" />
+                        <field name="date_to" invisible="sync_type != 'sync_date_range'" />
+                    </group>
+                </group>
+                <group name="quick_select" string="Quick Select" invisible="sync_type">
+                    <button name="action_select_all_available" string="Select All" type="object" />
+                </group>
+                <field name="email_ids" widget="many2many_list" mode="tree"
+                    invisible="sync_type">
+                    <tree string="Messages" can_create="False" can_write="False">
+                        <field name="date" />
+                        <field name="subject" />
+                        <field name="microsoft_message_id" optional="show" on_change="1" />
+                        <field name="microsoft_sync_status" optional="hide" />
+                        <field name="author_id" optional="hide" />
+                        <field name="model" optional="hide" />
+                        <field name="res_id" optional="hide" />
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Push" name="action_push_selected_emails" type="object"
+                        class="oe_highlight" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action microsoft.mail.wizard -->
+    <record id="action_microsoft_mail_wizard" model="ir.actions.act_window">
+        <field name="name">Microsoft Mail Wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">microsoft.mail.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,157 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_project_task_assign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20240513\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-07-30 02:01+0000\n"
+"PO-Revision-Date: 2024-07-30 16:49+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.4.1\n"
+
+#. module: xb_project_task_assign
+#: model_terms:ir.ui.view,arch_db:xb_project_task_assign.add_assign_to_kanban_view
+msgid "<span class=\"fa fa-paper-plane fa-lg fa-fw\" title=\"Next stage\"/>"
+msgstr ""
+
+#. module: xb_project_task_assign
+#: model:res.groups,name:xb_project_task_assign.group_project_next_assign_to
+msgid "Allow Transfer Assigned User On Next Stage"
+msgstr "Cho phép chuyển giao người dùng được phân công ở giai đoạn tiếp theo"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__new_user_id
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__new_user_id
+msgid "Assign to"
+msgstr "Phân công cho"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__user_id
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__user_id
+msgid "Assignee"
+msgstr "Người được giao nhiệm vụ"
+
+#. module: xb_project_task_assign
+#: model_terms:ir.ui.view,arch_db:xb_project_task_assign.task_assign_to_next_stage_view
+msgid "Cancel"
+msgstr "Đã hủy"
+
+#. module: xb_project_task_assign
+#: model_terms:ir.ui.view,arch_db:xb_project_task_assign.task_assign_to_next_stage_view
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__create_uid
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__create_date
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__display_name
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__date_finished
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__date_finished
+msgid "Done Date"
+msgstr "Ngày hoàn tất"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__id
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__write_uid
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__write_date
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_project_project__log_assignee
+msgid "Log assignee"
+msgstr "Ghi log người được giao nhiệm vụ"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__members
+msgid "Members"
+msgstr "Thành viên"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__new_stage_id
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__new_stage_id
+msgid "Move to"
+msgstr "Chuyển đến"
+
+#. module: xb_project_task_assign
+#. odoo-python
+#: code:addons/xb_project_task_assign/models/project_task.py:0
+#: model_terms:ir.ui.view,arch_db:xb_project_task_assign.task_assign_to_next_stage_view
+#: model_terms:ir.ui.view,arch_db:xb_project_task_assign.view_task_assign_move
+#, python-format
+msgid "Next Stage"
+msgstr "Giai đoạn tiếp theo"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__next_stage_domain
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__next_stage_domain
+msgid "Next Stage Domain"
+msgstr "Domain giai đoạn tiếp theo"
+
+#. module: xb_project_task_assign
+#: model:ir.model,name:xb_project_task_assign.model_next_stage_mixin
+msgid "Next Stage Mixin"
+msgstr "Mixin giai đoạn tiếp theo"
+
+#. module: xb_project_task_assign
+#: model:ir.model,name:xb_project_task_assign.model_project_project
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__project_id
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__project_id
+msgid "Project"
+msgstr "Dự án"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_next_stage_mixin__stage_id
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__stage_id
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: xb_project_task_assign
+#: model:ir.model.fields.selection,name:xb_project_task_assign.selection__project_project__log_assignee__supp
+msgid "Supporters"
+msgstr "Người hỗ trợ"
+
+#. module: xb_project_task_assign
+#: model:ir.model,name:xb_project_task_assign.model_project_task
+#: model:ir.model.fields,field_description:xb_project_task_assign.field_task_next_stage__task_id
+msgid "Task"
+msgstr "Nhiệm vụ"
+
+#. module: xb_project_task_assign
+#: model:ir.model,name:xb_project_task_assign.model_task_next_stage
+msgid "Task Next Stage"
+msgstr "Giai đoạn tiếp theo"

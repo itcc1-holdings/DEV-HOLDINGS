@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_calendar_permissions_user,calendar.permissions user,model_calendar_permissions,base.group_user,1,1,1,1
+access_microsoft_calendar_user,microsoft.calendar user,model_microsoft_calendar,base.group_user,1,1,1,1
+access_calendar_permissions_manager,calendar.permissions manager,model_calendar_permissions,base.group_system,1,1,1,1
+access_microsoft_calendar_manager,microsoft.calendar manager,model_microsoft_calendar,base.group_system,1,1,1,1

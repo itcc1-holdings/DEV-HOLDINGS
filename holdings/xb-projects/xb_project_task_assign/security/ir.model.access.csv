@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_next_stage_mixin,next.stage.mixin,model_next_stage_mixin,,1,1,1,1
+access_task_next_stage_wizard,task.next.stage.wizard,model_task_next_stage,,1,1,1,1

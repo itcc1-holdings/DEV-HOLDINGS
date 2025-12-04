@@ -1,0 +1,63 @@
+<odoo>
+
+    <record id="project.action_project_task_user_tree" model="ir.actions.act_window">
+        <field name="view_mode">pivot,graph</field>
+    </record>
+
+    <record id="project.action_view_task" model="ir.actions.act_window">
+        <field name="name">All Other Tasks</field>
+        <field name="view_mode">kanban,tree,form,calendar,pivot,graph,activity</field>
+        <field name="context">{'default_project_type': 'other_task'}</field>
+        <field name="domain">[('project_type', '=', 'other_task')]</field>
+        <field name="search_view_id" ref="cc1_project.cc1_all_in_one_project_task_search_view"/>
+        <field name="view_ids" eval="[(5, 0),
+                    (0, 0, {'view_mode': 'kanban', 'view_id': ref('project.view_task_kanban')}),
+                    (0, 0, {'view_mode': 'tree', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_tree_view')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_form_view')})]"/>
+    </record>
+
+    <record id="action_view_project_task" model="ir.actions.act_window">
+        <field name="name">All Project Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,tree,form,calendar,pivot,graph,activity</field>
+        <field name="context">{'default_project_type': 'project_task','create': False}</field>
+        <field name="domain">[('project_type', '=', 'project_task')]</field>
+        <field name="search_view_id" ref="cc1_project.cc1_all_in_one_project_task_search_view"/>
+        <field name="view_ids" eval="[(5, 0),
+                    (0, 0, {'view_mode': 'kanban', 'view_id': ref('project.view_task_kanban')}),
+                    (0, 0, {'view_mode': 'tree', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_tree_view')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_form_view')})]"/>
+    </record>
+
+    <record id="project.dblc_proj" model="ir.actions.act_window">
+        <field name="view_mode">tree,form,calendar,graph,kanban,activity</field>
+        <field name="search_view_id" ref="cc1_project.cc1_all_in_one_project_task_search_view"/>
+        <field name="view_ids" eval="[(5, 0),
+                    (0, 0, {'view_mode': 'tree', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_tree_view')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_form_view')})]"/>
+    </record>
+
+    <record id="project.project_task_action_sub_task" model="ir.actions.act_window">
+        <field name="view_ids" eval="[(5, 0), 
+                    (0, 0, {'view_mode': 'kanban', 'view_id': ref('project.view_task_kanban')}),
+                    (0, 0, {'view_mode': 'tree', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_tree_view')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_form_view')})]"/>
+    </record>
+
+    <record id="project.act_project_project_2_project_task_all" model="ir.actions.act_window">
+        <field name="view_mode">kanban,tree,form,calendar,pivot,graph,activity</field>
+        <field name="context">{
+                'active_model': 'project.project',
+                'default_project_id': active_id, 
+                'show_project_update': True,
+                'search_default_open_tasks': 1,
+                'search_default_my_related_tasks': 1,
+            }</field>
+        <field name="search_view_id" ref="cc1_project.cc1_all_in_one_project_task_search_view"/>
+        <field name="view_ids" eval="[(5, 0),
+                    (0, 0, {'view_mode': 'kanban', 'view_id': ref('project.view_task_kanban')}),
+                    (0, 0, {'view_mode': 'tree', 'view_id': ref('cc1_project.project_task_tree_view_for_my_planning_task')}),
+                    (0, 0, {'view_mode': 'form', 'view_id': ref('cc1_project.cc1_all_in_one_project_task_form_view')})]"/>
+    </record>
+
+</odoo>

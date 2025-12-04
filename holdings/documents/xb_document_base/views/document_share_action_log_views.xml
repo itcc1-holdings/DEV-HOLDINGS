@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="document_share_action_log_view_tree" model="ir.ui.view">
+        <field name="name">document.share.action.log.view.tree</field>
+        <field name="model">document.share.action.log</field>
+        <field name="arch" type="xml">
+            <tree string="Document Share Action Logs" sample="1">
+                <field name="document_share_id"/>
+                <field name="action_type" column_invisible="context.get('hide_action_type')"/>
+                <field name="ip"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="document_share_action_log_view_form" model="ir.ui.view">
+        <field name="name">document.share.action.log.view.form</field>
+        <field name="model">document.share.action.log</field>
+        <field name="arch" type="xml">
+            <form string="Document Share Action Log">
+                <sheet>
+                    <group>
+                        <field name="document_share_id"/>
+                        <field name="action_type"/>
+                        <field name="ip"/>
+                        <field name="create_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="document_share_action_log_view_search" model="ir.ui.view">
+        <field name="name">document.share.action.log.view.search</field>
+        <field name="model">document.share.action.log</field>
+        <field name="arch" type="xml">
+            <search string="Search Document Share Logs">
+                <field name="document_share_id"/>
+                <field name="ip"/>
+                <separator/>
+                <filter string="View Action" name="view_action" domain="[('action_type', '=', 'view')]"/>
+                <filter string="Download Action" name="download_action" domain="[('action_type', '=', 'download')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Document Share" name="group_by_document_share" context="{'group_by': 'document_share_id'}"/>
+                    <filter string="Action Type" name="group_by_action_type" context="{'group_by': 'action_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="document_share_action_log_action" model="ir.actions.act_window">
+        <field name="name">Share Action Logs</field>
+        <field name="res_model">document.share.action.log</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_group_by_document_share': True, 'search_default_group_by_action_type': True, 'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <record id="document_share_action_log_view_action" model="ir.actions.act_window">
+        <field name="name">View Statistics</field>
+        <field name="res_model">document.share.action.log</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('document_share_id', '=', active_id), ('action_type', '=', 'view')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'hide_action_type': True}</field>
+    </record>
+
+    <record id="document_share_action_log_download_action" model="ir.actions.act_window">
+        <field name="name">Download Statistics</field>
+        <field name="res_model">document.share.action.log</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('document_share_id', '=', active_id), ('action_type', '=', 'download')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'hide_action_type': True}</field>
+    </record>
+</odoo> 

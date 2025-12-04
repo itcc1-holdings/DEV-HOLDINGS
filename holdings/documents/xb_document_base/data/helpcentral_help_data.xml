@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record forcecreate="True" id="helpcentral_documents_general" model="helpcentral.help">
+        <field name="name">Documents Help</field>
+    </record>
+
+</odoo>

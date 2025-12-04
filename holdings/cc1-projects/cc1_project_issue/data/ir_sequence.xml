@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sequence_project_issue_default_number" model="ir.sequence">
+        <field name="name">Project issue default sequence</field>
+        <field name="code">project.issue</field>
+        <field name="prefix">ISSUE/%(y)s.</field>
+        <field eval="1" name="number_next"/>
+        <field eval="1" name="number_increment"/>
+        <field eval="True" name="use_date_range"/>
+        <field eval="False" name="company_id"/>
+        <field name="padding">4</field>
+    </record>
+
+</odoo>

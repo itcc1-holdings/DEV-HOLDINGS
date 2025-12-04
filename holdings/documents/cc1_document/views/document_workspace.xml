@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="xb_document_base.document_workspace_action" model="ir.actions.act_window">
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="document_workspace_view_tree_extend_info" model="ir.ui.view">
+        <field name="name">document.workspace.view.tree.extend.info</field>
+        <field name="model">document.workspace</field>
+        <field name="inherit_id" ref="xb_document_base.document_workspace_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="before">
+                <field name="name" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="document_workspace_view_form_extend_info" model="ir.ui.view">
+        <field name="name">document.workspace.view.form.extend.info</field>
+        <field name="model">document.workspace</field>
+        <field name="inherit_id" ref="xb_document_base.document_workspace_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="after">
+                <button name="action_view_hash_qr_code" type="object" class="oe_avatar" icon="fa-qrcode">View QR</button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="document_workspace_view_form_quick_view" model="ir.ui.view">
+        <field name="name">document.workspace.view.form.quick.view</field>
+        <field name="model">document.workspace</field>
+        <field name="inherit_id" ref="xb_document_base.document_workspace_view_form"/>
+        <field name="priority" eval="100"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='actions']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='access_right']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='childrent_workspace']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="document_workspace_action_quick_view" model="ir.actions.act_window">
+        <field name="name">Workspaces</field>
+        <field name="res_model">document.workspace</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': False}</field>
+        <field name="view_ids" eval="[[5],
+            [0, 0, {'view_mode': 'tree'}],
+            [0, 0, {'view_mode': 'form', 'view_id': ref('document_workspace_view_form_quick_view')}]]" />
+    </record>
+
+</odoo>

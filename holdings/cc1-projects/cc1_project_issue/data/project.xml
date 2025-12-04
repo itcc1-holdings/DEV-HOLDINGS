@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="project_project_issue" model="project.project">
+        <field name="name">Issue Project</field>
+    </record>
+
+</odoo>

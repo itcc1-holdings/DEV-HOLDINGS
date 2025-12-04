@@ -1,0 +1,13 @@
+<odoo>
+
+    <record id="project_task_type_inherit_view" model="ir.ui.view">
+        <field name="name">project.task.type.inherit.view.form</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <field name="auto_validation_state" position="after">
+                <field name="attach_report"/>
+            </field>
+        </field>
+    </record>
+</odoo>

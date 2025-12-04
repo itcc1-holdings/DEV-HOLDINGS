@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_project_view_form_cc1_operation" model="ir.ui.view">
+        <field name="name">project.project.view.form.cc1.operation</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="cc1_project.project_project_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options_active']/div" position="after">
+                <div name="is_manage_with_gantt">
+                    <field class="oe_inline" name="is_manage_with_gantt"/>
+                    <label class="oe_inline" for="is_manage_with_gantt"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

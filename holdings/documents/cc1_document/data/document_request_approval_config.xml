@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="document_request_approval_with_configuration" model="approval.request.type">
+            <field name="name">Document Request Approval</field>
+            <field name="apply_for_model" eval="True"></field>
+            <field name="display_request_post_creation" eval="False"></field>
+            <field name="model_id">document.user.access.request</field>
+            <field name="constraint_field_ids" eval="[(4, ref('cc1_document.field_document_user_access_request__state')
+            )]"></field>
+            <field name="domain">[('state', 'not in', ('draft', 'canceled'))]</field>
+            <field name="approve_python_code">
+if record.state != 'approved':
+    if record.need_transfer:
+        record._generate_request_transfer()
+    if record.need_access:
+        record._generate_request_access()
+    record.write({'state':  'approved'})
+            </field>
+            <field name="refuse_python_code">
+record.write({'state':  'rejected'})
+            </field>
+            <field name="cancel_python_code">
+record._restore_or_rollback_approved_request()
+            </field>
+            <field name="pending_python_code">
+record._restore_or_rollback_approved_request()
+            </field>
+
+        </record>
+
+    </data>
+
+</odoo>

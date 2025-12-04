@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-inherit="xb_document_base.DocumentRightSideBarComponent" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('document_info')]/div[@name='workspace']" position="after">
+            <div t-if="state.displayDetail" class="mb-3 d-flex my-1 flex-column" name='storage_status'>
+                <label class="col-12 col-form-label">Storage Status</label>
+                <div class="col-12">
+                    <span t-if="state.storage_status == 'no'" class="badge text-white bg-info">
+                        Not in storage
+                    </span>
+                    <span t-if="state.storage_status == 'in_storage'" class="badge text-white bg-info">
+                        In storage
+                    </span>
+                    <span  t-if="state.storage_status == 'lend'" class="badge text-white bg-info">
+                        Lend
+                    </span>
+                </div>
+            </div>
+            <div t-if="state.displayDetail"  class="mb-3 d-flex flex-column my-1 flex-column" name='location'>
+                <label class="col-12 col-form-label">Location</label>
+                <div class="col-12">
+                    <input t-att-value="state.storage_location" type="text" class="v_classic_input" readonly="True"/>
+                </div>
+            </div>
+            <div t-if="state.displayDetail" class="mb-3 d-flex my-1 flex-column" name='holder'>
+                <label class="col-12 col-form-label">Holder</label>
+                <div class="col-12">
+                    <input t-att-value="state.holder" type="text" class="v_classic_input" readonly="True"/>
+                </div>
+            </div>
+            <div t-if="state.displayDetail" class="mb-3 d-flex my-1 flex-column" name='root_location'>
+                <label class="col-12 col-form-label">Storage Root Location</label>
+                <div class="col-12">
+                    <input t-att-value="state.root_location" type="text" class="v_classic_input" readonly="True"/>
+                </div>
+            </div>
+            <div t-if="state.displayDetail" class="mb-3 d-flex my-1 flex-column" name='storage_owner'>
+                <label class="col-12 col-form-label">Storage Owner</label>
+                <div class="col-12">
+                    <input t-att-value="state.storage_owner" type="text" class="v_classic_input" readonly="True"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('document_info')]/div[@name='note']" position="after">
+            <div t-if="state.displayDetail"  class="mb-3 d-flex my-1 flex-column" name='expiry_date'>
+                <label class="col-12 col-form-label">
+                    <i class="fa fa-calendar me-2"></i>Expiry date</label>
+                <div class="col-12">
+                    <input t-att-value="state.expiry_date" type="text" class="v_classic_input"
+                        readonly="True"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//button[@t-on-click='_onGrantDocumentAccess']" position="after">
+            <button t-if="state.canShare" t-on-click="_onShowDocumentTransferHistory" type="button"
+                    class="btn btn-outline-secondary" title="Location History">
+                <i class="fa fa-retweet"></i>
+            </button>
+        </xpath>
+    </t>
+</templates>

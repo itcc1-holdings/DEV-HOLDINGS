@@ -1,0 +1,26 @@
+<odoo>
+
+    <record id="project_task_view_form" model="ir.ui.view">
+        <field name="name">project.task.inherit.form</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <field name="user_ids" position="before">
+                <field name="team_id"/>
+            </field>
+
+        </field>
+    </record>
+
+    <record id="xb_quick_create_task_form" model="ir.ui.view">
+        <field name="name">project.task.form.quick_create.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="xb_project.xb_quick_create_task_form"/>
+        <field name="arch" type="xml">
+            <field name="project_id" position="after">
+                <field name="team_id"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>
