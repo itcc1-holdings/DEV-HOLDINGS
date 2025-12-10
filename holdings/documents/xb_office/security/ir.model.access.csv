@@ -4,3 +4,5 @@ access_office_documentary_internal_user,access.office.documentary.internal.user,
 access_office_documentary_manager,access.office.documentary.manager,xb_office.model_office_documentary,xb_document_base.document_group_manager,1,1,1,1
 access_office_documentary_type_user,access.office.documentary.type.user,xb_office.model_office_documentary_type,xb_document_base.document_group_user,1,0,0,0
 access_office_documentary_type_manager,access.office.documentary.type.manager,xb_office.model_office_documentary_type,xb_document_base.document_group_manager,1,1,1,1
+access_send_email_wizard_internal_user,access.send.email.wizard.internal.user,xb_office.model_send_email_wizard,base.group_user,1,1,1,0
+access_send_email_wizard_manager,access.send.email.wizard.manager,xb_office.model_send_email_wizard,xb_document_base.document_group_manager,1,1,1,1

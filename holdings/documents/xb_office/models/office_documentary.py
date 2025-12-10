@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
+from pkg_resources import require
 
 from odoo import api, fields, models, _, Command
 from odoo.exceptions import ValidationError, UserError
-from datetime import datetime
+from datetime import datetime, date
 import logging
+import pytz
+
+
+from odoo.tools.populate import compute
+
 _logger = logging.getLogger(__name__)
 
 class OfficeDocumentary(models.Model):
@@ -14,7 +20,8 @@ class OfficeDocumentary(models.Model):
     _check_company_auto = True
     _order = "start_date desc, id"
 
-    code = fields.Char(string="Code")
+
+    code = fields.Char(string="Code", compute='_compute_code', copy=False, store=True)
     internal_code = fields.Char(string="Internal Code", tracking=5)
     name = fields.Char(string="Name", required=True, tracking=1)
     receipt_date = fields.Date(string="Receipt Date", required=True, tracking=2, default=datetime.today())
@@ -24,6 +31,7 @@ class OfficeDocumentary(models.Model):
     date_issued = fields.Date(string="Date Issued", tracking=4)
     user_id = fields.Many2one("res.users", string="Reponsive", check_company=True, tracking=5,  default=lambda self: self.env.user.id)
     create_user_id = fields.Many2one("res.users", string="Creator", check_company=True, tracking=5,  default=lambda self: self.env.user.id)
+    creator_department_ids = fields.Many2one('hr.department', string="Department", related='create_user_id.employee_id.department_id', store=True, check_company=True)
     approval_id = fields.Many2one("res.users", string="Approver", check_company=True, tracking=6)
     number_of_copy = fields.Integer()
     summary = fields.Char()
@@ -37,7 +45,7 @@ class OfficeDocumentary(models.Model):
         ('outgoing', 'Outgoing'),
         ('internal', 'Internal')
     ])
-    document_type = fields.Many2one('office.documentary.type', required=True)
+    document_type = fields.Many2one('office.documentary.type')
     tag_ids = fields.Many2many('document.tag')
     workspace_id = fields.Many2one('document.workspace', string='Workspace', required=True, tracking=8, check_company=True)
     root_workspace_id = fields.Many2one('document.workspace', string="Root Workspace", compute="_compute_root_workspace", store=True, compute_sudo=True)
@@ -84,6 +92,79 @@ class OfficeDocumentary(models.Model):
     can_refuse = fields.Boolean(compute='_compute_can_refuse')
     is_documentary_admin = fields.Boolean(compute='_compute_is_documentary_admin')
 
+    process = fields.Selection(selection=[
+        ('overdue', 'Overdue'),
+        ('need_process', 'Need to be processed today'),
+        ('done', 'Done'),
+      ('cancelled', "Cancelled")
+    ], string="Process",readonly=True, copy=False)
+
+    process_compute = fields.Selection(selection=[
+        ('overdue', 'Overdue'),
+        ('need_process', 'Need to be processed today'),
+        ('done', 'Done'),
+        ('cancelled', "Cancelled")
+    ], string="Process Compute", compute='_compute_process_state', readonly=True, copy=False)
+
+    user_html = fields.Html(string="Handler", compute="_compute_user_html", sanitize=False)
+    deadline_html = fields.Html(string="Date Deadline", compute="_compute_user_html", sanitize=False)
+    resend = fields.Boolean('Resend')
+
+    user_job_id = fields.Many2one(
+        related='user_id.employee_id.job_id',
+        string="User Job",
+        store=True
+    )
+    approval_job_id = fields.Many2one(
+        related='approval_id.employee_id.job_id',
+        string="Approval Job",
+        store=True
+    )
+
+    @api.depends('date_deadline')
+    def _compute_process_state(self):
+        for record in self:
+            tz = record.user_id.sudo().tz
+            date_deadline = record.date_deadline
+            record.process = ''
+            if record.state != 'done':
+                process_tz = self._compute_process_from_date(date_deadline, tz)
+                record.process = process_tz
+            elif record.state == 'done':
+                record.process = 'done'
+            elif record.state == 'cancel':
+                record.process = 'cancelled'
+            record.process_compute = record.process
+
+    @api.model
+    def _compute_process_from_date(self, date_deadline, tz=False):
+        date_deadline = fields.Date.from_string(date_deadline)
+        today_default = date.today()
+        today = today_default
+        if tz:
+            today_utc = pytz.utc.localize(datetime.utcnow())
+            today_tz = today_utc.astimezone(pytz.timezone(tz))
+            today = date(year=today_tz.year, month=today_tz.month, day=today_tz.day)
+        if date_deadline:
+            diff = (date_deadline - today)
+            if diff.days == 0:
+                return 'need_process'
+            elif diff.days < 0:
+                return 'overdue'
+        return ''
+
+    @api.depends('date_issued')
+    def _compute_code(self):
+        for doc in self:
+            if doc.date_issued:
+                documentarys = self.env['office.documentary'].search([('date_issued', '=', doc.date_issued)],
+                                                              order='date_issued desc')
+                date_issued = doc.date_issued.strftime('%Y%m%d')
+                code = date_issued
+                if len(documentarys) > 1:
+                    code = f'{date_issued}' + f'.{len(documentarys) - 1}'
+                doc.code = code
+
     @api.constrains("code", "internal_code")
     def _check_unique_code(self):
         starting_day_of_current_year = datetime.now().date().replace(month=1, day=1)    
@@ -123,6 +204,18 @@ class OfficeDocumentary(models.Model):
             res['workspace_id'] = self.env.ref("xb_office.document_workspace_outgoing_documentary")
         return res
 
+    @api.depends('user_id', 'process')
+    def _compute_user_html(self):
+        for rec in self:
+            color = {
+                'overdue': 'red',
+                'need_process': 'orange',
+                'done': 'green',
+                'cancelled': 'black'
+            }.get(rec.process, 'purple')
+            rec.user_html = f'<span style="color:{color}">{rec.user_id.name or ""}</span>'
+            rec.deadline_html = f'<span style="color:{color}">{rec.date_deadline or ""}</span>'
+
     @api.depends('state', 'is_responsible', 'is_documentary_admin')
     def _compute_can_refuse(self):
         for rec in self:
@@ -147,6 +240,7 @@ class OfficeDocumentary(models.Model):
             if miss_match_attachments:
                 miss_match_attachments.write({'res_id': doc.id})
         return new_documentaries
+
 
     def _compute_count_document(self):
         for rec in self:
@@ -268,3 +362,53 @@ class OfficeDocumentary(models.Model):
     def action_set_to_draft(self):
         self.clean_scheduled_activities()
         self.write({'state': 'draft'})
+
+    def action_send_email(self):
+        self.ensure_one()
+        attachments = self.env['ir.attachment'].search([
+            ('res_model', '=', 'office.documentary'),
+            ('res_id', '=', self.id),
+        ])
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Gửi Email',
+            'res_model': 'send.email.wizard',
+            'view_mode': 'form',
+            'view_id': self.env.ref('xb_office.view_send_email_wizard_form').id,
+            'target': 'new',
+            'context': {
+                'default_res_id': self.id,
+                'default_res_model': 'office.documentary',
+                'default_subject': " ".join(filter(None, [self.code, self.internal_code])),
+                'default_body': self.name,
+                'default_attachment_ids': attachments.ids,
+                'default_email_to': self.email_to if hasattr(self, 'email_to') else '',
+            }
+        }
+
+
+    """ def action_send_email(self):
+        self.ensure_one()
+        if self.resend == False:
+            self.resend = True
+        compose_form = self.env.ref('mail.email_compose_message_wizard_form')
+        ctx = {
+            'default_model': 'office.documentary',
+            'default_res_ids': [self.id],
+            'default_use_template': True,
+            'default_template_id': False,
+            'default_composition_mode': 'mass_mail',
+            'force_email': True,
+            'default_subtype_id': self.env.ref('mail.mt_comment').id,
+            'mark_so_as_sent': True,
+        }
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Gửi Email',
+            'res_model': 'mail.compose.message',
+            'view_mode': 'form',
+            'view_id': compose_form.id,
+            'target': 'new',
+            'context': ctx,
+        } """

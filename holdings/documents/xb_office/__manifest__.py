@@ -24,6 +24,8 @@
         'data/office_document_type_data.xml',
         'data/document_workspace_data.xml',
         'data/action_approval_rule_data.xml',
+        'data/cron.xml',
+        'wizards/send_email_wizard_views.xml',
     ],
     'installable': True,
     'license': 'Other proprietary'

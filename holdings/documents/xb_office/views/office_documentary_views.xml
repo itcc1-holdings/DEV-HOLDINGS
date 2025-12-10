@@ -13,10 +13,34 @@
                 <field name="document_type"/>
                 <field name="workspace_id"/>
                 <field name="sender_id"/>
-                <filter name="express" string="Express" domain="[('priority', '=', 'express')]"/>
-                <filter name="my_reponsive" string="My Reponsive" domain="[('user_id', '=', uid)]"/>
-                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
-                <filter name="group_by_user_id" context="{'group_by': 'user_id'}"/>
+                <!-- <filter name="express" string="Express" domain="[('priority', '=', 'express')]"/> -->
+                <!-- <filter name="my_reponsive" string="My Reponsive" domain="[('user_id', '=', uid)]"/> -->
+                <!-- <filter name="done" string="Done" domain="[('state', '=', 'done')]"/> -->
+
+                <!-- Filter theo priority -->
+                <filter name="priority_normal" string="Normal" domain="[('priority','=', 'normal')]"/>
+                <filter name="priority_express" string="Express" domain="[('priority','=', 'express')]"/>
+
+                <separator string="Process Filters"/>
+                <!-- Filter theo process -->
+                <filter name="process_overdue" string="Overdue" domain="[('process','=', 'overdue')]"/>
+                <filter name="process_need_process" string="Need Process Today" domain="[('process','=', 'need_process')]"/>
+                <filter name="process_done" string="Done" domain="[('process','=', 'done')]"/>
+                <filter name="status_refuse" string="Refused" domain="[('state','=', 'refuse')]"/>
+<!--                <filter name="process_cancelled" string="Cancelled" domain="[('process','=', 'cancelled')]"/>-->
+
+                <separator string="Combined Filters"/>
+                <!-- Filter kết hợp nhiều điều kiện -->
+                <filter name="priority_express_process_overdue" string="Express + Overdue" domain="[('priority','=', 'express'),('process','=', 'overdue')]"/>
+                
+                <!-- Group theo fields -->
+                <group expand="1" string="Group by">
+                    <filter name="group_by_user_id" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_by_deadline" context="{'group_by':'date_deadline'}"/>
+                    <filter name="group_by_process" context="{'group_by':'process'}"/>
+                    <filter name="group_by_location" context="{'group_by':'location_id'}"/>
+                    <filter name="group_by_tags" context="{'group_by':'tag_ids'}"/>
+                </group>
             </search>
         </field>
     </record>
@@ -27,18 +51,32 @@
         <field name="model">office.documentary</field>
         <field name="arch" type="xml">
             <tree duplicate="0" default_order="receipt_date desc, internal_code desc">
-                <field name="internal_code" column_invisible="context.get('default_type', '') != 'incoming'"/>
-                <field name="code"/>
+                <!-- <field name="internal_code" column_invisible="context.get('default_type', '') != 'incoming'"/> -->
+                <field name="internal_code"/>
                 <field name="name" class="text-wrap"/>
                 <field name="type" column_invisible="True"/>
                 <field name="date_issued"/>
                 <field name="receipt_date" column_invisible="context.get('default_type', '') != 'incoming'"/>
-                <field name="sent_date" column_invisible="context.get('default_type', '') != 'outgoing'"/>
-                <field name="start_date" optional="hidden" string="Effective Date" />
-                <field name="stop_date" optional="hidden" string="Expiration Date"/>
-                <field name="tag_ids"/>
-                <field name="workspace_id" optional="hidden" />
-                <field name="state" optional="show"/>
+                <field name="user_id" decoration-danger="process == 'overdue'"
+                    decoration-warning="process == 'need_process'"
+                    decoration-success="process == 'done' or state == 'approved'"
+                    decoration-muted="process == 'cancelled'"/>
+                <field name="date_deadline" decoration-danger="process == 'overdue'"
+                    decoration-warning="process == 'need_process'"
+                    decoration-success="process == 'done' or state == 'approved'"
+                    decoration-muted="process == 'cancelled'"/>
+                <!-- <field name="date_deadline"/> -->
+                <field name="process" decoration-danger="process == 'overdue'"
+                    decoration-warning="process == 'need_process'"
+                    decoration-success="process == 'done' or state == 'approved'"
+                    decoration-muted="process == 'cancelled'"/>
+                <field name="state"/>
+                <!-- <field name="sent_date" column_invisible="context.get('default_type', '') != 'outgoing'"/> -->
+                <!-- <field name="start_date" optional="hidden" string="Effective Date" /> -->
+                <!-- <field name="stop_date" optional="hidden" string="Expiration Date"/> -->
+                <!-- <field name="tag_ids"/> -->
+                <!-- <field name="workspace_id" optional="hidden" /> -->
+                <!-- <field name="state" optional="show"/> -->
             </tree>
         </field>
     </record>
@@ -66,8 +104,17 @@
             <xpath expr="/tree" position="attributes">
                 <attribute name="default_order">sent_date desc, internal_code desc, date_issued desc</attribute>
             </xpath>
-            <xpath expr="//field[@name='code']" position="before">
-                <field name="internal_code" string="Documentary code" column_invisible="context.get('default_type', '') != 'outgoing'"/>
+            <xpath expr="//field[@name='internal_code']" position="replace">
+                <field name="code" string="Documentary code" column_invisible="context.get('default_type', '') != 'outgoing'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='user_id']" position="replace">
+                <field name="sent_date" string="Sent Date" column_invisible="context.get('default_type', '') != 'outgoing'"/>
+                <field name="approval_id" string="Approver" column_invisible="context.get('default_type', '') != 'outgoing'"
+                    decoration-danger="process == 'overdue'"
+                    decoration-warning="process == 'need_process'"
+                    decoration-success="process == 'done' or state == 'approved'"
+                    decoration-muted="process == 'cancelled'"/>
             </xpath>
         </field>
     </record>
@@ -85,6 +132,20 @@
                     <button string="Mark as Done" web_approval="True" name="action_done" class="btn-primary" type="object" invisible="state not in ('draft', 'approved') or (type != 'incoming' and state == 'draft')"/>
                     <button string="Set to Draft" name="action_set_to_draft" type="object" invisible="state != 'cancel'"/>
                     <field name="state" widget="statusbar" options="{'clickable': '0'}"/>
+                    <field name="resend" invisible="1"/>
+                    <button name="action_send_email"
+                            type="object"
+                            string="Gửi Email"
+                            class="btn btn-primary"
+                            icon="fa-envelope"
+                            invisible="state == 'done' or resend"/>
+                    <button name="action_send_email"
+                            type="object"
+                            string="Gửi Lại Email"
+                            confirm="Bạn có chắc muốn gửi lại email không?"
+                            class="btn btn-primary"
+                            icon="fa-envelope"
+                            invisible="state == 'done' or not resend"/>
                 </header>
                 <sheet>
                     <div class="o_not_full oe_button_box" name="button_box">
@@ -94,12 +155,6 @@
                     </div>
                     <widget name="web_ribbon" title="express" bg_color="text-bg-danger" invisible="priority != 'express'"/>
                     <div class="oe_title mb-3">
-                        <label for="code"/>
-                        <field name="code" readonly="state != 'draft'"/>
-                        <label for="internal_code" invisible="type != 'incoming'" />
-                        <label for="internal_code" string="Documentary code" invisible="type != 'outgoing'" />
-                        <field name="internal_code" placeholder="Internal code" invisible="type != 'incoming'" readonly="state != 'draft'"/>
-                        <field name="internal_code" placeholder="Documentary code" invisible="type != 'outgoing'" readonly="state != 'draft'"/>
                         <label for="name"/>
                         <h2>
                             <field name="name" placeholder="E.g. Documentary" widget="text" />
@@ -110,45 +165,75 @@
                     <field name="can_refuse" invisible="1"/>
                     <field name="root_workspace_id" invisible="1"/>
                     <group>
-                        <group>
-                            <field name="priority" widget='radio' readonly="not is_responsible" options="{'horizontal': true}"/>
-                            <field name="document_type" readonly="state != 'draft'"/>
-                            <field name="type" invisible="1"/>
+                        <group string="Document Information" invisible="type == 'outgoing'">
+                            <field name="internal_code" placeholder="Documentary code" readonly="state != 'draft'"/>
                             <field name="sender_id" readonly="state != 'draft'"/>
-                            <field name="number_of_copy" readonly="state != 'draft'"/>
-                            <field name="number_of_page" readonly="state != 'draft'"/>
-                            <field name="receive_type" readonly="state != 'draft'"/>
-                            <field name="receiver_ids" readonly="state != 'draft'" widget="many2many_tags" options="{'no_open': True, 'no_create': True}" invisible="receive_type != False"/>
-                            <field name="receiver_team_ids" readonly="state != 'draft'" widget="many2many_tags" options="{'no_open': True, 'no_create': True}" invisible="receive_type != 'team'"/>
-                            <field name="receiver_employee_ids" options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'" widget="many2many_tags" invisible="receive_type != 'employee'"/>
-                            <field name="receiver_department_ids" options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'" widget="many2many_tags" invisible="receive_type != 'department'"/>
-                        </group>
-                        <group>
-                            <field name="create_user_id" readonly="state != 'draft'"/>
-                            <field name="user_id" readonly="state != 'draft'" widget="many2one_avatar_user"/>
-                            <field name="approval_id" widget="many2one_avatar_user" readonly="state != 'draft'"/>
-                            <field name="receipt_date" readonly="state != 'draft'" string="Receipt Date" invisible="type != 'incoming'" />
-                            <field name="sent_date" readonly="state != 'draft'" invisible="type != 'outgoing'" />
-                            <field name="start_date" readonly="state != 'draft'" string="Effective Date" invisible="type != 'outgoing'"/>
-                            <field name="stop_date" readonly="state != 'draft'" string="Expiration Date" invisible="type != 'outgoing'"/>
                             <field name="date_issued" required="1"/>
-                            <field name="date_deadline" readonly="state != 'draft' and not is_responsible" invisible="1" />
-                            <field name="tag_ids" widget="many2many_tags"/>
-                            <field name="workspace_id" domain="[('id', 'child_of', root_workspace_id)]" readonly="state != 'draft'" options="{'no_open': True, 'no_create': True}" />
-                            <field name="location_id" readonly="state != 'draft'" options="{'no_quick_create': True}" />
-                            <field name="company_id" readonly="state != 'draft'"/>
+                            <field name="code" readonly="1"/>
+                            <field name="receipt_date" readonly="state != 'draft'" string="Receipt Date"/>
+                        </group>
+                        <group string="Processing Information" invisible="type == 'outgoing'">
+                            <field name="user_id" readonly="state != 'draft'" widget="many2one_avatar_user"/>
+                            <field name="date_deadline" readonly="state != 'draft' and not is_responsible" required="state != 'draft'"/>
+                            <field name="state"/>
+                        </group>
+                        <group string="Document information" invisible="type != 'outgoing'">
+                            <field name="type" invisible="1"/>
+                            <field name="internal_code" placeholder="Documentary code" readonly="state != 'draft'"/>
+                            <field name="tag_ids" widget="many2many_tags" invisible="type != 'outgoing'"/>
+                            <field name="process" invisible="type != 'outgoing'"/>
+                            <field name="create_user_id" readonly="state != 'draft'"/>
+                            <field name="creator_department_ids" readonly="state != 'draft'" invisible="type != 'outgoing'"/>
+                            <field name="receiver_department_ids" options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'" widget="many2many_tags" invisible="1"/>
+                            <field name="approval_id" widget="many2one_avatar_user" readonly="state != 'draft'" invisible="type != 'outgoing'"/>
+                            <field name="number_of_copy" readonly="state != 'draft'" invisible="1"/>
+                            <field name="number_of_page" readonly="state != 'draft'" invisible="1"/>
+                            <field name="receive_type" readonly="state != 'draft'" invisible="1"/>
+                            <field name="receiver_employee_ids" options="{'no_open': True, 'no_create': True}" readonly="state != 'draft'" widget="many2many_tags" invisible="receive_type != 'employee'"/>
+                        </group>
+                        <group string="Release information" invisible="type != 'outgoing'">
+                            <field name="priority" widget='radio' readonly="not is_responsible" options="{'horizontal': true}"/>
+                            <field name="document_type" readonly="state != 'draft'" invisible="1" required="0"/>
+                            <field name="date_issued" required="1" invisible="type != 'outgoing'"/>
+                            <field name="code" readonly="1"/>
+                            <field name="user_id" readonly="state != 'draft'" widget="many2one_avatar_user" invisible="1"/>
+                            <field name="receipt_date" readonly="state != 'draft'" string="Receipt Date" invisible="1" />
+                            <field name="sent_date" readonly="state != 'draft'" invisible="type != 'outgoing'" />
+                            <field name="start_date" readonly="state != 'draft'" string="Effective Date" invisible="1"/>
+                            <field name="stop_date" readonly="state != 'draft'" string="Expiration Date" invisible="1"/>
+                            <field name="date_deadline" readonly="state != 'draft' and not is_responsible" invisible="type != 'outgoing'" required="state != 'draft'"/>
+                            <field name="workspace_id" domain="[('id', 'child_of', root_workspace_id)]" readonly="state != 'draft'" options="{'no_open': True, 'no_create': True}"  invisible="1"/>
+                            <field name="location_id" readonly="state != 'draft'" options="{'no_quick_create': True}" invisible="1"/>
+                            <field name="receiver_team_ids" readonly="state != 'draft'" widget="many2many_tags" options="{'no_open': True, 'no_create': True}" invisible="receive_type != 'team'"/>
+                            <field name="receiver_ids" readonly="state != 'draft'" widget="many2many_tags" options="{'no_open': True, 'no_create': True}" invisible="0" required="type == 'outgoing'" />
+                            <field name="company_id" readonly="state != 'draft'" invisible="1"/>
                         </group>
                         <notebook>
                             <page id="content" string="Content">
-                                <field readonly="not is_responsible" name="content" widget="html"/>
+                                <!-- <field readonly="not is_responsible" name="content" widget="html"/> -->
+                                <div class="o_attachment_preview o_center_attachment" style="width:100%; height:700px; display:block; margin:auto;"/>
+                            </page>
+                            <page string="Other Information" invisible="type == 'outgoing'">
+                                <group>
+                                  <group>
+                                    <field name="location_id" readonly="state != 'draft'" options="{'no_quick_create': True}"/>
+                                    <field name="tag_ids" widget="many2many_tags"/>
+                                  </group>
+                                  <group>
+                                    <field name="workspace_id" domain="[('id', 'child_of', root_workspace_id)]" readonly="state != 'draft'" options="{'no_open': True, 'no_create': True}"/>
+                                    <field name="priority" widget='radio' readonly="not is_responsible" options="{'horizontal': true}"/>
+                                    <field name="create_user_id" readonly="state != 'draft'"/>
+                                  </group>  
+                                </group>
                             </page>
                         </notebook>
+                        <!-- <div class="o_attachment_preview o_center_attachment" style="width:100%; height:500px; display:block; margin:auto;"/> -->
                         <group string="Documents" invisible="count_document > 0 and state != 'draft'">
                             <field name="attachment_ids" readonly="state != 'draft'" nolable="1" widget="many2many_binary"/>
                         </group>
                     </group>
                 </sheet>
-                <div class="o_attachment_preview o_center_attachment"/>
+                <!-- <div class="o_attachment_preview o_center_attachment"/> -->
                 <div class="oe_chatter">
                     <field name="message_follower_ids" groups="base.group_user"/>
                     <field name="activity_ids"/>
@@ -162,9 +247,9 @@
         <field name="name">office.documentary.view.kanban</field>
         <field name="model">office.documentary</field>
         <field name="arch" type="xml">
-            <kanban default_order="receipt_date desc, internal_code desc">
+            <kanban default_group_by="user_job_id" default_order="date_issued desc">
                 <field name="name" />
-                <field name="code" />
+                <field name="sender_id" />
                 <field name="internal_code" />
                 <field name="date_issued" />
                 <field name="receipt_date" />
@@ -178,10 +263,8 @@
                             <div class="oe_kanban_content">
                                 <div class="d-flex justify-content-between o_row">
                                     <div>
-                                        <field name="code"/>
-                                    </div>
-                                    <div>
-                                        <field name="internal_code"/>
+                                        <strong>Sender: </strong>
+                                        <field name="sender_id"/>
                                     </div>
                                 </div>
                                 <div class="o_kanban_record_top mb-4">
@@ -191,9 +274,32 @@
                                         </strong>
                                     </div>
                                 </div>
-                                <div class="o_kanban_record_bottom position-absolute bottom-0 start-0 end-0 p-2">
-                                    <span name="priority" t-attf-class="badge #{record.priority.raw_value == 'express' ? 'bg-warning text-dark' : 'bg-info text-white'}">
-                                        <field name="priority"/>
+                                <div class="o_kanban_record_bottom d-flex flex-wrap">
+                                    <span class="badge bg-info text-white w-50 mb-1 m-0">
+                                        <strong>Internal code: </strong>
+                                        <field name="internal_code"/>
+                                    </span>
+                                    <span class="badge bg-info text-white w-50 mb-1 m-0">
+                                        <strong>Issued date: </strong>
+                                        <field name="date_issued"/>
+                                    </span>
+
+                                    <span class="badge bg-info text-white w-50 mb-1 m-0">
+                                        <strong>Receipt date: </strong>
+                                        <field name="receipt_date"/>
+                                    </span>
+                                    <span class="badge bg-info text-white w-50 mb-1 m-0">
+                                        <strong>Handler: </strong>
+                                        <field name="user_id"/>
+                                    </span>
+
+                                    <span class="badge bg-warning text-dark w-50 mb-1 m-0">
+                                        <strong>Process: </strong>
+                                        <field name="process"/>
+                                    </span>
+                                    <span class="badge bg-warning text-white w-50 mb-1 m-0">
+                                        <strong>Date deadline: </strong>
+                                        <field name="date_deadline"/>
                                     </span>
                                 </div>
                             </div>
@@ -212,7 +318,7 @@
         <field name="mode">primary</field>
         <field name="arch" type="xml">
             <xpath expr="/kanban" position="attributes">
-                <attribute name="default_order">sent_date desc, date_issued desc</attribute>
+                <attribute name="default_group_by">approval_job_id desc</attribute>
             </xpath>
         </field>
     </record>
