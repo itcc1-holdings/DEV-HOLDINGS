@@ -319,7 +319,7 @@ msgstr "Nội bộ"
 #. module: xb_office
 #: model:ir.model.fields,field_description:xb_office.field_office_documentary__internal_code
 msgid "Internal Code"
-msgstr "Số công văn đến"
+msgstr "Số công văn"
 
 #. module: xb_office
 #: model:document.workspace,name:xb_office.document_workspace_internal_documentary
@@ -335,7 +335,7 @@ msgstr "Công văn nội bộ"
 #. module: xb_office
 #: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
 msgid "Internal code"
-msgstr "Số công văn đến"
+msgstr "Số công văn"
 
 #. module: xb_office
 #: model:ir.model.fields,field_description:xb_office.field_office_documentary__is_documentary_admin
@@ -664,3 +664,49 @@ msgstr "Chỉ được phép xóa tài liệu nháp"
 #: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
 msgid "express"
 msgstr "Khẩn cấp"
+
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__process
+msgid "Process"
+msgstr "Tiến độ"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__process__overdue
+msgid "Overdue"
+msgstr "Quá hạn xử lý"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__process__need_process
+msgid "Need to be processed today"
+msgstr "Cần xử lý hôm nay"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__process__done
+msgid "Done"
+msgstr "Đã xử lý xong"
+
+#. module: xb_office
+#: model:ir.model.fields.selection,name:xb_office.selection__office_documentary__process__cancelled
+msgid "Cancelled"
+msgstr "Hủy bỏ"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Document Information"
+msgstr "Thông tin văn bản"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Release information"
+msgstr "Thông tin phát hành"
+
+#. module: xb_office
+#: model_terms:ir.ui.view,arch_db:xb_office.office_documentary_view_form
+msgid "Processing Information"
+msgstr "Tình trạng xử lý"
+
+#. module: xb_office
+#: model:ir.model.fields,field_description:xb_office.field_office_documentary__creator_department_ids
+msgid "Department"
+msgstr "Phòng ban"

@@ -55,6 +55,7 @@
                 <field name="internal_code"/>
                 <field name="name" class="text-wrap"/>
                 <field name="type" column_invisible="True"/>
+                <field name="process_compute" column_invisible="True"/>
                 <field name="date_issued"/>
                 <field name="receipt_date" column_invisible="context.get('default_type', '') != 'incoming'"/>
                 <field name="user_id" decoration-danger="process == 'overdue'"
@@ -164,6 +165,7 @@
                     <field name="is_responsible" invisible="1"/>
                     <field name="can_refuse" invisible="1"/>
                     <field name="root_workspace_id" invisible="1"/>
+                    <field name="process_compute" invisible="1"/>
                     <group>
                         <group string="Document Information" invisible="type == 'outgoing'">
                             <field name="internal_code" placeholder="Documentary code" readonly="state != 'draft'"/>
@@ -173,9 +175,9 @@
                             <field name="receipt_date" readonly="state != 'draft'" string="Receipt Date"/>
                         </group>
                         <group string="Processing Information" invisible="type == 'outgoing'">
-                            <field name="user_id" readonly="state != 'draft'" widget="many2one_avatar_user"/>
-                            <field name="date_deadline" readonly="state != 'draft' and not is_responsible" required="state != 'draft'"/>
-                            <field name="state"/>
+                            <field name="user_id" required="state != 'draft'" widget="many2one_avatar_user"/>
+                            <field name="date_deadline" required="state != 'draft'"/>
+                            <field name="process"/>
                         </group>
                         <group string="Document information" invisible="type != 'outgoing'">
                             <field name="type" invisible="1"/>
@@ -201,7 +203,7 @@
                             <field name="sent_date" readonly="state != 'draft'" invisible="type != 'outgoing'" />
                             <field name="start_date" readonly="state != 'draft'" string="Effective Date" invisible="1"/>
                             <field name="stop_date" readonly="state != 'draft'" string="Expiration Date" invisible="1"/>
-                            <field name="date_deadline" readonly="state != 'draft' and not is_responsible" invisible="type != 'outgoing'" required="state != 'draft'"/>
+                            <field name="date_deadline" required="state != 'draft'"/>
                             <field name="workspace_id" domain="[('id', 'child_of', root_workspace_id)]" readonly="state != 'draft'" options="{'no_open': True, 'no_create': True}"  invisible="1"/>
                             <field name="location_id" readonly="state != 'draft'" options="{'no_quick_create': True}" invisible="1"/>
                             <field name="receiver_team_ids" readonly="state != 'draft'" widget="many2many_tags" options="{'no_open': True, 'no_create': True}" invisible="receive_type != 'team'"/>
@@ -318,7 +320,7 @@
         <field name="mode">primary</field>
         <field name="arch" type="xml">
             <xpath expr="/kanban" position="attributes">
-                <attribute name="default_group_by">approval_job_id desc</attribute>
+                <attribute name="default_group_by">approval_job_id</attribute>
             </xpath>
         </field>
     </record>
