@@ -1,0 +1,3031 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_document_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-04-02 07:08+0000\n"
+"PO-Revision-Date: 2025-04-02 14:34+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_access_mixin.py:0
+#, python-format
+msgid "\tDocument: "
+msgstr "\tTài liệu: "
+
+#. module: xb_document_base
+#: model:ir.actions.report,print_report_name:xb_document_base.action_report_document_document_qr_code
+msgid "'Document - %s' % (object.name)"
+msgstr "'Tài liệu - %s' % (object.name)"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_template_view_kanban
+msgid "<i class=\"fa fa-calendar\" role=\"img\" aria-label=\"Date\"/>"
+msgstr ""
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_layout
+msgid "<i class=\"fa fa-download\"/> Download All"
+msgstr "<i class=\"fa fa-download\"/> Tải xuống tất cả"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_kanban
+msgid "<i class=\"fa fa-globe\" aria-label=\"Document url\"/>"
+msgstr "<i class=\"fa fa-globe\" aria-label=\"URL của Tài liệu\"/>"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_template_view_kanban
+msgid "<i class=\"fa fa-globe\" role=\"img\" aria-label=\"Url\"/>"
+msgstr ""
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+msgid "<span class=\"o_stat_text\"><i>Documents</i></span>"
+msgstr "<span class=\"o_stat_text\"><i>Các tài liệu</i></span>"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+msgid "<span class=\"o_stat_text\"><i>Folders</i></span>"
+msgstr "<span class=\"o_stat_text\"><i>Các thư mục</i></span>"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_user_access_view_form
+msgid "<span class=\"text-bg-danger\">Revoked</span>"
+msgstr "<span class=\"text-bg-danger\">Đã thu hồi</span>"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_template_view_kanban
+msgid ""
+"<span>\n"
+"                                                <b>Requested Document</b>\n"
+"                                            </span>"
+msgstr ""
+"<span>\n"
+"                                                <b>Tài liệu đã yêu cầu</b>\n"
+"                                            </span>"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_document__mimetype
+msgid ""
+"A media type (also known as a Multipurpose Internet Mail Extensions or MIME type) indicates the nature and "
+"format of a document, file, or assortment of bytes (e.g. audio/aac, application/x-bzip, etc)"
+msgstr ""
+"Kiểu phương tiện (MIME, viết tắt của Multipurpose Internet Mail Extensions) là định danh hai phần (vd: audio/"
+"aac, application/x-bzip, v.v.) cho định dạng tập tin và nội dung định dạng được truyền trên Internet. "
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#, python-format
+msgid "Access"
+msgstr ""
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+msgid "Access Right"
+msgstr "Quyền truy cập"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_form
+msgid "Access Workspaces"
+msgstr "Truy cập thư mục"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__action_id
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_form
+msgid "Action"
+msgstr "Hành động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_needaction
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_needaction
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_needaction
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_needaction
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_needaction
+msgid "Action Needed"
+msgstr "Hành động cần thiết"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__action_type
+msgid "Action Type"
+msgstr "Kiểu hành động"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.actions.act_window,name:xb_document_base.document_action_action
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_action_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__action_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__action_ids
+#: model:ir.ui.menu,name:xb_document_base.document_action_menu
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+#, python-format
+msgid "Actions"
+msgstr "Hành động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__active
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__active
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__active
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__active
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__active
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__active
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__active
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__active
+msgid "Active"
+msgstr "Hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__document_log_ids
+msgid "Active logs"
+msgstr "Nhật ký hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_active_trash
+msgid "Active trash"
+msgstr "Thùng rác đang hoạt động"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_share.py:0
+#, python-format
+msgid "Actived"
+msgstr "Đang hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_ids
+msgid "Activities"
+msgstr "Hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_mail_activity
+msgid "Activity"
+msgstr "Hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__document_activity_user_id
+msgid "Activity Assigned To"
+msgstr "Phân công cho"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__document_activity_due_date_type
+msgid "Activity Due Date Type"
+msgstr "Kiểu thời hạn hạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_exception_decoration
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_exception_decoration
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_exception_decoration
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_exception_decoration
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Ngoại lệ hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__document_activity_note
+msgid "Activity Note"
+msgstr "Ghi chú hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_state
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_state
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_state
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_state
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_state
+msgid "Activity State"
+msgstr "Trạng thái hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__document_activity_summary
+msgid "Activity Summary"
+msgstr "Tóm tắt hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_mail_activity_type
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__document_activity_type_id
+msgid "Activity Type"
+msgstr "Kiểu hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_type_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_type_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_type_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_type_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Biểu tượng kiểu hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__activity_type_id
+msgid "Activity type"
+msgstr "Kiểu hoạt động"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_add_link_view_form
+msgid "Add A Link"
+msgstr "Thêm Link"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/properties_panel/properties_panel.xml:0
+#, python-format
+msgid "Add Property Fields"
+msgstr "Thêm thuộc tính"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action_set_tag__action_type__add
+msgid "Add Tags"
+msgstr "Gắn thẻ"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_document_add_link_action
+msgid "Add a Link"
+msgstr "Thêm Link"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_kanban_controller.xml:0
+#, python-format
+msgid "Add a link"
+msgstr "Liên kết mới"
+
+#. module: xb_document_base
+#: model:res.groups,name:xb_document_base.document_group_manager
+msgid "Administrator"
+msgstr "Quản trị viên"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/commands/document_providers.js:0
+#, python-format
+msgid "Advanced Search"
+msgstr "Tìm kiếm nâng cao"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__all_attachment_ids
+msgid "All Attachments (include trashed)"
+msgstr "Tất cả các tệp đính kèm (bao gồm cả thùng rác)"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__all_readable_group_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__all_readable_group_ids
+msgid "All Readable Groups"
+msgstr "Tất cả nhóm có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__all_readable_team_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__all_readable_team_ids
+msgid "All Readable Teams"
+msgstr "Tất cả các nhóm có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__all_readable_user_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__all_readable_user_ids
+msgid "All Readable Users"
+msgstr "Tất cả người dùng có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__share_ids
+msgid "All Sharing"
+msgstr "Tất cả chia sẻ"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/controller/main.py:0
+#, python-format
+msgid "All files uploaded"
+msgstr "Tất cả tiệp tin đã tải lên"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_specific_team_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__specific_team_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__specific_team_ids
+msgid "All members of teams can read, upload and edit its documents of which they are owner"
+msgstr "Tất cả thành viên của đội/nhóm có thể đọc, tải lên và chỉnh sửa tài liệu mà họ là chủ sở hữu"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/hooks.js:0
+#, python-format
+msgid "An error occured while uploading."
+msgstr "Có lỗi xảy ra trong quá trình tải lên."
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_workspace_privacy_status_wizard_view_form
+msgid "Apply"
+msgstr "Áp dụng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__apply_recursively
+msgid "Apply Recursively"
+msgstr "Áp dụng cho toàn bộ thư mục/tài liệu bên trong"
+
+#. module: xb_document_base
+#: model:document.action,name:xb_document_base.document_action_approve
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_user_access_view_form
+msgid "Approve"
+msgstr "Phê duyệt"
+
+#. module: xb_document_base
+#: model:document.tag,name:xb_document_base.document_tag_approve
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_user_access__state__approved
+msgid "Approved"
+msgstr "Đã duyệt"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__approved_date
+msgid "Approved Date"
+msgstr "Ngày duyệt"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_filter
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_filter
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_category_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_search
+msgid "Archived"
+msgstr "Được lưu trữ"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#, python-format
+msgid "Are you sure you want to remove the document(s)?"
+msgstr "Bạn có chắc chắn muốn xóa tài liệu này không?"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#, python-format
+msgid "Are you sure you want to restore the document(s)?"
+msgstr "Khôi phục lại tài liệu?"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_workspace_privacy_status_wizard_view_form
+msgid "Are you sure?"
+msgstr "Xác nhận"
+
+#. module: xb_document_base
+#: model:document.action,name:xb_document_base.document_action_ask_to_review
+msgid "Ask to Review"
+msgstr "Yêu cầu Phê duyệt"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_ir_attachment
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__attachment_id
+msgid "Attachment"
+msgstr "Tệp đính kèm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_attachment_count
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_attachment_count
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_attachment_count
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_attachment_count
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số lượng tệp đính kèm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__attachment_ids
+msgid "Attachments"
+msgstr "Tệp đính kèm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__automated
+msgid "Automated"
+msgstr "Tự động"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_form
+msgid "Avatar"
+msgstr "Ảnh đại diện"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/views/kanban/document_kanban_controller.xml:0
+#, python-format
+msgid "BACK"
+msgstr ""
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#, python-format
+msgid "Basic example"
+msgstr "Ví dụ cơ bản"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__show_create_model
+msgid ""
+"Be default, create_model field is abstract, it created for other module inherit.\n"
+"So, we need invisible it if has not any module use it.\n"
+"This is a technical field to compute and show or disable 'create_model' field on views"
+msgstr ""
+"Theo mặc đinh, tạo trường create_model là trừu tượng, được tạo ra cho những module khác kế thừa.\n"
+"Bởi vậy, bởi vậy ta cần ẩn nó nếu không có module nào sử dụng nó."
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_mail_activity_type__workspace_id
+msgid "By defining a workspace, the upload activities will generate a document"
+msgstr "Bằng cách xác định không gian làm việc, các hoạt động tải lên sẽ tạo ra một tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__user_can_write
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__user_can_write
+msgid "Can Edit"
+msgstr "Có thể chỉnh sửa"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__user_can_read_data
+msgid "Can Read Data"
+msgstr "Chỉ xem dữ liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__description
+#: model:ir.model.fields,help:xb_document_base.field_document_tag__description
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__description
+msgid "Can be used to show tooltip on some views"
+msgstr "Có thể được sử dụng để hiện thị hướng dẫn cho một số view"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_create_from_template_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_add_link_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_run_manual_rule_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_wizard_view_form_update_owner
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_auto_generate_rule.py:0
+#, python-format
+msgid ""
+"Cannot create document auto generate rule for model because Workspace Field "
+"'%s'                                            does not belong to model '%s'"
+msgstr ""
+"Cơ chế tự động tạo tài liệu cho model tạo không thành công bởi vì "
+"trường'%s'                                            không thuộc về model'%s'"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_action_set_tag.py:0
+#, python-format
+msgid "Cannot set tags for action '%s' because category and tags does not match."
+msgstr "Không thể gắn thẻ cho hành động '%s' bởi vì loại thẻ và thẻ không khớp"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__category_ids
+msgid "Categories"
+msgstr "Loại thẻ"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#, python-format
+msgid "Categorize, share and keep track of all your internal documents."
+msgstr "Phân loại, chia sẻ và theo dõi tất cả các tài liệu nội bộ của bạn."
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__category_id
+msgid "Category"
+msgstr "Loại thẻ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__checksum
+msgid "Checksum/SHA1"
+msgstr "Checksum/SHA1"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__child_ids
+msgid "Child Workspaces"
+msgstr "Thư mục con"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__children_folder_count
+msgid "Children Folder Count"
+msgstr "Số lượng thư mục con"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__code
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__code
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__code
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__code
+msgid "Code"
+msgstr "Mã"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__color
+msgid "Color Index"
+msgstr "Mã Màu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__company_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__company_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__company_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__company_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: xb_document_base
+#: model:document.tag,name:xb_document_base.document_tag_company_legal
+msgid "Company Legal"
+msgstr "Quy định Công ty"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__complete_name
+msgid "Complete Name"
+msgstr "Tên đầy đủ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__condition_type
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_search
+msgid "Condition Type"
+msgstr "Kiểu điều kiện"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__partner_id
+msgid "Contact"
+msgstr "Liên hệ"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Content"
+msgstr "Nội dung tài liệu"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/views/document_controller_mixin.xml:0
+#, python-format
+msgid "Control panel buttons"
+msgstr "Các nút trên bảng điều khiển"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__count_download
+msgid "Count Download"
+msgstr "Số lần tải xuống"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__count_file_size
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__count_file_size
+msgid "Count File Size"
+msgstr "Số kích thước tệp"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__create_model
+msgid "Create"
+msgstr "Tạo"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.action_document_create_from_template_wizard_view
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_create_from_template_wizard_view_form
+msgid "Create From Template"
+msgstr "Tạo từ mẫu"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_kanban_controller.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_create_from_template_wizard_view_form
+#, python-format
+msgid "Create from template"
+msgstr "Tạo từ mẫu"
+
+#. module: xb_document_base
+#: model_terms:ir.actions.act_window,help:xb_document_base.document_tag_action
+msgid "Create new tag"
+msgstr "Tạo thẻ mới"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_run_manual_rule_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__create_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__create_uid
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_run_manual_rule_wizard__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__create_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__create_date
+msgid "Created on"
+msgstr "Được tạo lúc"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Creation Date"
+msgstr "Ngày tạo"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__date
+msgid "Date"
+msgstr "Ngày"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action__document_activity_due_date_type__day
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_request_wizard__activity_date_deadline_range_type__days
+msgid "Days"
+msgstr "Ngày"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_res_company__unique_doc_name
+#: model:ir.model.fields,help:xb_document_base.field_res_config_settings__unique_doc_name
+msgid "Default value for new workspaces for document name unique violation checking"
+msgstr "Giá trị mặc định để kiểm tra tên tài liệu duy nhất trong một thư mục"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__delete
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_template_view_kanban
+#, python-format
+msgid "Delete"
+msgstr "Xoá"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#, python-format
+msgid "Delete permanently"
+msgstr "Xóa vĩnh viễn"
+
+#. module: xb_document_base
+#: model:document.tag,name:xb_document_base.document_tag_deprecate
+msgid "Deprecated"
+msgstr "Lỗi thời"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__description
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__description
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__description
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__description
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__description
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__description
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_category_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_simple
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_request_form_view
+#, python-format
+msgid "Discard"
+msgstr "Huỷ bỏ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_run_manual_rule_wizard__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__display_name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_document.py:0
+#: model:ir.model,name:xb_document_base.model_document_document
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__document_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__document_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__document_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__document_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_ir_attachment__document_id
+#: model:ir.model.fields,field_description:xb_document_base.field_ir_attachment__document_version_id
+#: model:ir.model.fields,field_description:xb_document_base.field_product_document__document_id
+#: model:ir.model.fields,field_description:xb_document_base.field_product_document__document_version_id
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_create_from_template_wizard__type_template__document
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_template_view_kanban
+#, python-format
+msgid "Document"
+msgstr "Tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_action
+msgid "Document Action"
+msgstr "Hành động cho tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_action_set_tag
+msgid "Document Action Set Tag"
+msgstr "Hành động gắn thẻ cho tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_search
+msgid "Document Actions"
+msgstr "Hành động cho tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_auto_generate_rule
+msgid "Document Attachment Setting"
+msgstr "Cài đặt tập đính kèm cho tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__document_code_template
+msgid "Document Code Template"
+msgstr "Mẫu mã tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__document_count
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__document_count
+msgid "Document Count"
+msgstr "Số lượng tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_create_from_template_wizard
+msgid "Document Create From Template Wizard"
+msgstr "Tạo tài liệu từ màn hình chọn mẫu"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_auto_generate_rule_action
+#: model:ir.ui.menu,name:xb_document_base.document_auto_generate_rule_menu
+msgid "Document Generation Rule"
+msgstr "Cơ chế tự động tạo tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__document_properties_definition
+msgid "Document Item Properties"
+msgstr "Cấu trúc thuộc tính"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_log
+msgid "Document Log"
+msgstr "Nhật ký tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_request_form_view
+msgid "Document Name"
+msgstr "Tên tài liệu"
+
+#. module: xb_document_base
+#: model:ir.actions.report,name:xb_document_base.action_report_document_document_qr_code
+msgid "Document Report QR Code"
+msgstr "Mã QR báo cáo tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_request_wizard
+msgid "Document Request Wizard"
+msgstr "Màn hình yêu cầu tài liệu"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_document.py:0
+#: code:addons/xb_document_base/models/document_document.py:0
+#: code:addons/xb_document_base/models/mail_activity.py:0
+#, python-format
+msgid "Document Request: %s Uploaded by: %s"
+msgstr "Yêu cầu tài liệu: %s Được tải lên bởi: %s"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_run_manual_rule_wizard_view_form
+msgid "Document Run Manual Rule"
+msgstr "Quy tắc thủ công chạy tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_run_manual_rule_wizard
+msgid "Document Run Manual Rule Wizard"
+msgstr "Màn hình tài liệu chạy thủ công"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_source
+msgid "Document Source"
+msgstr "Nguồn tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_tag
+msgid "Document Tag"
+msgstr "Thẻ cho tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_tag_category
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_category_view_search
+msgid "Document Tag Category"
+msgstr "Loại thẻ tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_view_search
+msgid "Document Tags"
+msgstr "Thẻ cho tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_team
+msgid "Document Team"
+msgstr "Đội/Nhóm Tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_team_access
+msgid "Document Team Access"
+msgstr "Quyền thao tác của đội/nhóm tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_search
+msgid "Document Teams"
+msgstr "Đội/Nhóm Tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__document_template_id
+msgid "Document Template"
+msgstr "Mẫu Tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__unique_doc_name
+msgid "Document Unique Name"
+msgstr "Tên tài liệu duy nhất"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_update_wizard
+msgid "Document Update Wizard"
+msgstr "Cập nhật thông tin tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_update_workspace_privacy_status_wizard
+msgid "Document Update Workspace Privacy Status Wizard"
+msgstr "Cập nhật trạng thái bảo mật"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_user_access
+msgid "Document User Access"
+msgstr "Quyền truy cập của người dùng tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_workspace
+msgid "Document Workspace"
+msgstr "Thư mục Tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_search
+msgid "Document Workspaces"
+msgstr "Thư mục Tài liệu"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_document_action
+#: model:ir.actions.act_window,name:xb_document_base.document_document_action_with_search_compact
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__document_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__document_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__document_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_ir_attachment__document_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_product_document__document_ids
+#: model:ir.ui.menu,name:xb_document_base.document_document_menu
+#: model:ir.ui.menu,name:xb_document_base.document_menu_root
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_wizard_view_form_update_owner
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_user_access_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+msgid "Documents"
+msgstr "Tài liệu"
+
+#. module: xb_document_base
+#: model:ir.ui.menu,name:xb_document_base.document_document_template_menu
+msgid "Documents Template"
+msgstr "Tài liệu mẫu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__attachment_version_ids
+msgid "Documents for version"
+msgstr "Tài liệu cho phiên bản"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.action_document_document_template_view
+msgid "Documents template"
+msgstr "Tài liệu mẫu"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action__condition_type__domain
+msgid "Domain"
+msgstr "Miền"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_download
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__download
+#, python-format
+msgid "Download"
+msgstr "Tải xuống"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_user_access__state__draft
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__activity_date_deadline_range
+msgid "Due Date In"
+msgstr "Ngày đáo hạn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__document_activity_due_date
+msgid "Due Date in"
+msgstr "Hết hạn trong"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__activity_date_deadline_range_type
+msgid "Due type"
+msgstr "Loại thời hạn"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_access_mixin.py:0
+#: code:addons/xb_document_base/models/document_access_mixin.py:0
+#: code:addons/xb_document_base/models/document_access_mixin.py:0
+#: code:addons/xb_document_base/models/document_access_mixin.py:0
+#, python-format
+msgid "Duplicate share option"
+msgstr "Tùy chọn chia sẻ trùng lặp"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__edit
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_template_view_kanban
+msgid "Edit"
+msgstr "Chỉnh sửa"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_team_access__share_option__writer
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_user_access__share_option__writer
+msgid "Editor"
+msgstr "Trình chỉnh sửa"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__email
+msgid "Email"
+msgstr "Email"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/hooks.js:0
+#, python-format
+msgid "Error"
+msgstr "Lỗi"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Excel"
+msgstr "Excel"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__excluded_tag_ids
+msgid "Excluded Tags"
+msgstr "Thẻ không được bao gồm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__expire_date
+msgid "Expire Date"
+msgstr "Ngày hết hạn"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_share.py:0
+#, python-format
+msgid "Expired"
+msgstr "Đã hết hạn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__expiry_date
+msgid "Expiry Date"
+msgstr "Ngày hết hiệu lực"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__favorited_user_ids
+msgid "Favorited Users"
+msgstr "Người dùng ưa thích"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_field_id
+msgid ""
+"Field to create workspace. Ex. : With Project field of Project Task model. It will create document of task "
+"into Project workspace"
+msgstr ""
+"Trường dùng tạo thư mục. Ví dụ. :Với trường Dự án của model Tác vụ Dự ánsẽ tạo tài liệu của tác vụ theo thư "
+"mục được tổ chức theo Dự án"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_document__type__binary
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "File"
+msgstr "Tệp tin"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__datas
+msgid "File Content (base64)"
+msgstr "Nội dung tệp tin (base64)"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__file_size
+msgid "File Size"
+msgstr "Dung lượng Tệp"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/handle_upload.js:0
+#: code:addons/xb_document_base/static/src/js/hooks.js:0
+#, python-format
+msgid "File upload"
+msgstr "Tải tệp tin"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__domain
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_form
+msgid "Filter Domain"
+msgstr "Miền để lọc"
+
+#. module: xb_document_base
+#. odoo-javascript
+#. odoo-python
+#: code:addons/xb_document_base/models/document_workspace.py:0
+#: code:addons/xb_document_base/static/src/js/commands/document_command.xml:0
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__folder_id
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_create_from_template_wizard__type_template__folder
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_document__type__folder
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_kanban
+#, python-format
+msgid "Folder"
+msgstr "Thư mục"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+msgid "Folders"
+msgstr "Các thư mục"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_follower_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_follower_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_follower_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_follower_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_partner_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_partner_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_partner_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_partner_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__activity_type_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_document__activity_type_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_team__activity_type_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__activity_type_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Biểu tượng Font awesome v.d. fa-tasks"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_document__company_id
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__company_id
+msgid "For multi company"
+msgstr "Dành cho đa công ty"
+
+#. module: xb_document_base
+#: model:document.tag.category,name:xb_document_base.document_tag_category_general
+#: model:document.workspace,name:xb_document_base.document_workspace_general
+msgid "General"
+msgstr "Chung chung"
+
+#. module: xb_document_base
+#: model:document.tag,name:xb_document_base.document_tag_general_notification
+msgid "General Notification"
+msgstr "Thông báo Chung"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_form
+msgid "Generate URL"
+msgstr "Tạo đường dẫn chia sẻ"
+
+#. module: xb_document_base
+#: model:ir.actions.server,name:xb_document_base.document_document_action_server_grant_access
+msgid "Grant Access Permission"
+msgstr "Cấp quyền truy cập"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_document__type__group
+msgid "Group"
+msgstr "Nhóm"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_search
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__grouping_id
+msgid "Grouped Document"
+msgstr "Tài liệu được nhóm"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__grouping
+msgid "Grouping"
+msgstr "Đang nhóm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_grouping_document
+msgid "Grouping document"
+msgstr "Đang nhóm tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_access_permission
+msgid "Groups"
+msgstr "Nhóm quyền"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_specific_group_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__specific_group_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__specific_group_ids
+msgid "Groups Own Document Only"
+msgstr "Nhóm quyền Tài liệu của mình"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__has_message
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__has_message
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__has_message
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__has_message
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__has_message
+msgid "Has Message"
+msgstr "Có tin nhắn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__status
+msgid "Hidden Status"
+msgstr "Ẩn trạng thái"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_run_manual_rule_wizard__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__id
+msgid "ID"
+msgstr "ID"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_exception_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_exception_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_exception_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_exception_icon
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_exception_icon
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__activity_exception_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_document__activity_exception_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_team__activity_exception_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__activity_exception_icon
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Biểu tượng chỉ ra một ngoại lệ của hành động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__message_needaction
+#: model:ir.model.fields,help:xb_document_base.field_document_document__message_needaction
+#: model:ir.model.fields,help:xb_document_base.field_document_team__message_needaction
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__message_needaction
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu được tích chọn, Những thông điệp mới sẽ được thông báo cho bạn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__message_has_error
+#: model:ir.model.fields,help:xb_document_base.field_document_action__message_has_sms_error
+#: model:ir.model.fields,help:xb_document_base.field_document_document__message_has_error
+#: model:ir.model.fields,help:xb_document_base.field_document_document__message_has_sms_error
+#: model:ir.model.fields,help:xb_document_base.field_document_team__message_has_error
+#: model:ir.model.fields,help:xb_document_base.field_document_team__message_has_sms_error
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__message_has_error
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__message_has_sms_error
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__message_has_error
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu được tích chọn, một số thông điệp có lỗi gửi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__done_document_activity
+msgid "If checked, this action will be done all activities of a document as done"
+msgstr "Nếu được tích chọn, hành động này sẽ được đánh dấu là hoàn thành trên tài liệu được áp dụng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__create_document_activity
+msgid "If checked, this action will be schedule a activity"
+msgstr "Nếu được tích chọn, hành động này sẽ được lên lich thực hiện"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__unique_doc_name
+msgid ""
+"If enabled, a new document uploaded into this workspace will be checked if "
+"its name violates unique rule. In other words, documents in this workspace "
+"must have different names"
+msgstr ""
+"Nêu được chọn, một tài liệu mới được tải lên thư mục này sẽ được kiểm tra "
+"nếu tên của nó vi phạm quy tắc duy nhất. Nói các khác, tài liệu trong thư "
+"mục này phải có tên khác nhau"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_document__is_private
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__is_private
+msgid ""
+"If enabled, the workspace will be private and only the user/team access "
+"it(group will be ignored)"
+msgstr ""
+"Khi bật tài liệu sẽ chỉ cho người dùng/đội nhóm được cấp phép thao tác"
+"(bỏ qua nhóm hệ thống)"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__illusion_document_id
+msgid "Illusion Document"
+msgstr "Tài liệu ảo"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__illusion_folder_id
+msgid "Illusion folder"
+msgstr "Thư mục ảo"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Image"
+msgstr "Hình ảnh"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/commands/document_command.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_kanban
+#, python-format
+msgid "Image is a link"
+msgstr "Hình ảnh là một đường dẫn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__included_tag_ids
+msgid "Included Tags"
+msgstr "Thẻ được bao gồm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__sequence_id
+msgid "Index Sequence"
+msgstr "Sinh mã tự động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__index_content
+msgid "Indexed Content"
+msgstr "Nội dung được lập chỉ mục"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_is_follower
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_is_follower
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_is_follower
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_is_follower
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__is_owner
+msgid "Is Owner"
+msgstr ""
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__is_private
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__is_private
+#, python-format
+msgid "Is Private"
+msgstr "Tài liệu mật"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__is_template
+msgid "Is Template"
+msgstr "Là mẫu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__is_trash
+msgid "Is Trash"
+msgstr "Là thùng rác"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__is_illusion_folder
+msgid "Is illusion folder"
+msgstr "Là thư mục ảo"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__is_illusion_active
+msgid "Is illusion folder active"
+msgstr "Là thư mục ảo có hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_run_manual_rule_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__write_uid
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật cuối cùng bởi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_run_manual_rule_wizard__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__write_date
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật gần nhất lúc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__leader_id
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_kanban_view
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_search
+msgid "Leader"
+msgstr "Trưởng nhóm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_lock
+msgid "Lock"
+msgstr "Khóa"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__lock_uid
+msgid "Locked by"
+msgstr "Đã khóa bởi"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#, python-format
+msgid "MIME Type"
+msgstr "Kiểu MIME"
+
+#. module: xb_document_base
+#: model:document.action,name:xb_document_base.document_action_deprecated
+msgid "Mark As Deprecated"
+msgstr "Đánh dấu là lỗi thời"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__done_document_activity
+msgid "Mark all activities as done"
+msgstr "Đánh dấu tất cả hoạt động là hoàn thành"
+
+#. module: xb_document_base
+#: model:ir.ui.menu,name:xb_document_base.document_master_data_menu_root
+msgid "Master Data"
+msgstr "Cấu hình"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_kanban_view
+msgid "Member"
+msgstr "Thành viên"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__member_ids
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_form
+msgid "Members"
+msgstr "Thành viên"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__count_member
+msgid "Members Count"
+msgstr "SL Thành viên"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__activity_note
+msgid "Message"
+msgstr "Tin nhắn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_has_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_has_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_has_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_has_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_has_error
+msgid "Message Delivery error"
+msgstr "Lỗi gửi tin nhắn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_ids
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__mimetype
+msgid "Mime Type"
+msgstr "Kiểu MIME"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_document.py:0
+#, python-format
+msgid "Missing attachments: "
+msgstr "Tệp đính kèm bị thiếu:"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__res_model_id
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Model"
+msgstr "Mô hình"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__res_model_name
+msgid "Model Name"
+msgstr "Tên Model"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action__document_activity_due_date_type__month
+msgid "Month"
+msgstr "Tháng"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_request_wizard__activity_date_deadline_range_type__months
+msgid "Months"
+msgstr "Tháng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__move_to_workspace_id
+msgid "Move to Workspace"
+msgstr "Di chuyển tới thư mục"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#, python-format
+msgid "Move to trash"
+msgstr "Chuyển vào thùng rác"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_right_sidebar_component.js:0
+#: code:addons/xb_document_base/static/src/js/document_right_sidebar_component.js:0
+#, python-format
+msgid "Multiple values"
+msgstr "Nhiều giá trị"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__my_activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__my_activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__my_activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__my_activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Hạn cuối cho hoạt động của tôi"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "My Documents"
+msgstr "Tài liệu của tôi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_source__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__name
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_workspace.py:0
+#, python-format
+msgid "New Workspace"
+msgstr "Thư mục mới"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_kanban_controller.xml:0
+#, python-format
+msgid "New workspace"
+msgstr "Thư mục mới"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_calendar_event_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_calendar_event_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_calendar_event_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_calendar_event_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện theo lịch cho hoạt động tiếp theo"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_date_deadline
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Hạn tiếp theo cho hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_summary
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_summary
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_summary
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_summary
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_summary
+msgid "Next Activity Summary"
+msgstr "Tổng kế hành động tiếp theo"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_type_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_type_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_type_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_type_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_type_id
+msgid "Next Activity Type"
+msgstr "Kiểu hoạt động tiếp theo"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__no_download
+msgid "No download"
+msgstr "Không tải về"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_update_workspace_privacy_status_wizard__privacy_status__normal
+msgid "Normal"
+msgstr "Thường"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_access_permission
+msgid "Normal Document"
+msgstr "Tài liệu thông thường"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_form
+#, python-format
+msgid "Note"
+msgstr "Ghi chú"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/commands/document_providers.js:0
+#, python-format
+msgid "Nothing found"
+msgstr "Không tìm thấy gì"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_needaction_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_needaction_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_needaction_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_needaction_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số Hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_has_error_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_has_error_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_has_error_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_has_error_counter
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lỗi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__message_needaction_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_document__message_needaction_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_team__message_needaction_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__message_needaction_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số tin nhắn được yêu cầu một hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__message_has_error_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_document__message_has_error_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_team__message_has_error_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__message_has_error_counter
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số tin nhắn gửi lỗi"
+
+#. module: xb_document_base
+#: model:res.groups,name:xb_document_base.document_group_user
+msgid "Officer"
+msgstr "Cán bộ"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#, python-format
+msgid "Ok"
+msgstr ""
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_expired_layout
+msgid "Oops! This link is expired in"
+msgstr "Oops! Liên kết này đã bị hết hạn ngày"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_invalid_token
+msgid "Oops! Token is in invalid"
+msgstr "Oops! Mã bảo vệ không chính xác"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_tree
+msgid "Open Resource Record"
+msgstr "Bản ghi tài nguyên mở"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_kanban
+msgid "Open resource record"
+msgstr "Mở bản ghi nguồn"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/properties_panel/properties_panel.xml:0
+#, python-format
+msgid ""
+"Organize your database with custom fields\n"
+"                        (Text, Selection, ...)."
+msgstr ""
+"Sắp xếp cơ sở dữ liệu của bạn với các trường tùy chỉnh\n"
+"                        (Văn bản, Lựa chọn, ...)."
+
+#. module: xb_document_base
+#: model_terms:ir.actions.act_window,help:xb_document_base.document_share_action
+msgid "Organize your documentations and share for internal, personal or customer."
+msgstr "Tổ chức tài liệu của bạn và chia sẻ nội bộ, cá nhân hoặc cho khách hàng"
+
+#. module: xb_document_base
+#: model:document.tag,name:xb_document_base.document_tag_other
+msgid "Other"
+msgstr "Khác"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__owner_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__owner_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__requester_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_wizard__new_owner_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__owner_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__owner_id
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+#, python-format
+msgid "Owner"
+msgstr "Chủ sở hữu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "PDF"
+msgstr "PDF"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_pack_and_save_files
+msgid "Pack and save files"
+msgstr "Đóng gói và lưu tập tin"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_pack_and_send_files
+msgid "Pack and send files"
+msgstr "Đóng gói và lưu tập tin"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__packfile
+msgid "Packfile"
+msgstr "Tệp gói"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__parent_path
+msgid "Parent Path"
+msgstr "Đường dẫn thư mục cha"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__parent_workspace_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__parent_id
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_search
+msgid "Parent Workspace"
+msgstr "Thư mục cha"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__path
+msgid "Path"
+msgstr "Đường dẫn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_permission
+msgid "Permission"
+msgstr "Quyền"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_expired_layout
+msgid "Please contact the owner"
+msgstr "Hãy liên hệ với chủ sở hữu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__previewable_with_pdf
+msgid "Previewable With Pdf"
+msgstr "Có thể xem với kiểu PDF"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__previous_workspace_before_trash_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__previous_workspace_before_trash_id
+msgid "Previous Workspace Before Trash"
+msgstr "Thư mục trước khi xóa"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_print_qrcode
+#, python-format
+msgid "Print QrCode"
+msgstr "In Mã QRCode"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_update_workspace_privacy_status_wizard__privacy_status
+msgid "Privacy Status"
+msgstr "Trạng thái bảo mật"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_update_workspace_privacy_status_wizard__privacy_status__private
+msgid "Private"
+msgstr "Mật"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_access_permission
+msgid "Private Document"
+msgstr "Tài liệu mật"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_workspace_privacy_status_wizard_view_form
+msgid ""
+"Private status will update in the workspace and its children workspaces."
+msgstr ""
+"Cập nhật trạng thái bảo mật cho thư mục này và các thư mục con bên dưới."
+
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__document_properties
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__document_properties
+msgid "Properties"
+msgstr "Thuộc tính"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.report_document_document_qr_code
+msgid "QRcode image"
+msgstr "Hình QRCode"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__rating_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__rating_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__rating_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__rating_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_read_group_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__read_group_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__read_group_ids
+msgid "Readable Groups"
+msgstr "Nhóm quyền Đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_read_team_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__read_team_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__read_team_ids
+msgid "Readable Teams"
+msgstr "Đội/Nhóm có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_read_user_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__read_user_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__read_user_ids
+msgid "Readable users"
+msgstr "Người dùng có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__recursive_child_ids
+msgid "Recursive Child Workspaces"
+msgstr "Thư mục con đệ quy"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_user_access_view_form
+msgid "Reject"
+msgstr "Từ chối"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_user_access__state__rejected
+msgid "Rejected"
+msgstr "Từ chối"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action_set_tag__action_type__remove
+msgid "Remove Tags"
+msgstr "Loại bỏ thẻ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_replace
+msgid "Replace"
+msgstr "Thay thế"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action_set_tag__action_type__replace
+msgid "Replace Tags"
+msgstr "Thay thế thẻ"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_kanban_controller.xml:0
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_document__type__empty
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_request_form_view
+#, python-format
+msgid "Request"
+msgstr "Yêu cầu mới"
+
+#. module: xb_document_base
+#: model:ir.ui.menu,name:xb_document_base.document_user_access_menu_request_access
+msgid "Request Access"
+msgstr "Phân quyền truy cập"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__request_activity_id
+msgid "Request Activity"
+msgstr "Yêu cầu hoạt động"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__request_date_range
+msgid "Request Date Range"
+msgstr "Phạm vi ngày yêu cầu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_request_form_view
+msgid "Request To"
+msgstr "Yêu cầu đến"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__request_user_id
+msgid "Request User"
+msgstr "Người yêu cầu"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.action_request_document_form
+msgid "Request a file"
+msgstr "Yêu cầu một tệp tin"
+
+#. module: xb_document_base
+#: model:mail.activity.type,name:xb_document_base.mail_document_activity_data_request_upload
+msgid "Requested Document"
+msgstr "Đã yêu cầu tài liệu"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_user_access_action_view
+msgid "Requests"
+msgstr "Yêu cầu truy cập"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__res_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__res_id
+msgid "Resource ID"
+msgstr "ID nguồn lực"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__res_model
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__res_model
+msgid "Resource Model"
+msgstr "Mô hình nguồn lực"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__activity_user_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__activity_user_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__activity_user_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__activity_user_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__activity_user_id
+msgid "Responsible User"
+msgstr "Người dùng chịu trách nhiệm"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#, python-format
+msgid "Restore"
+msgstr "Khôi phục"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_kanban_controller.js:0
+#, python-format
+msgid "Restore documents"
+msgstr "Khôi phục"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_user_access_view_form
+msgid "Revoke"
+msgstr "Gỡ quyền"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_user_access__state__revoked
+msgid "Revoked"
+msgstr "Đã thu hồi"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__rotating_token_id
+msgid "Rotating Token"
+msgstr "Token luân chuyển"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_filter
+msgid "Rules"
+msgstr "Quy tắc"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_run_manual_rule_wizard_view_action
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_run_manual_rule_wizard_view_form
+msgid "Run Manual"
+msgstr "Thực hiện Thủ công"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__message_has_sms_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__message_has_sms_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__message_has_sms_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__message_has_sms_error
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__create_document_activity
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_form
+msgid "Schedule Activity"
+msgstr "Ấn định hành động"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/commands/document_providers.js:0
+#, python-format
+msgid "Search for a document..."
+msgstr "Tìm kiếm tài liệu"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/views/kanban/document_kanban_controller.xml:0
+#, python-format
+msgid "Search for documents..."
+msgstr "Tìm kiếm tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__access_token
+msgid "Security Token"
+msgstr "Mã bảo mật"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_kanban_record.xml:0
+#, python-format
+msgid "Selected Document"
+msgstr "Tài liệu được chọn"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__send
+msgid "Send"
+msgstr "Gửi"
+
+#. module: xb_document_base
+#: model:document.action,name:xb_document_base.document_action_send_to_legal
+msgid "Send to Legal"
+msgstr "Chuyển thành Quy định"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__set_owner_id
+msgid "Set Owner"
+msgstr "Thêm chủ sở hữu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__set_tag_ids
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_action_view_form
+msgid "Set Tags"
+msgstr "Thêm thẻ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__document_activity_due_date
+msgid "Set due date for activity during create it"
+msgstr "Thêm thời hạn cho hoạt động khi tạo"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_workspace_privacy_status_wizard_view_form
+msgid "Set the privacy status as normal."
+msgstr "Chuyển thành tài liệu bình thường"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_workspace_privacy_status_wizard_view_form
+msgid "Set the privacy status as private."
+msgstr "Chuyển thành tài liệu mật"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+msgid "Set this document as normal"
+msgstr "Chuyển thành tài liệu bình thường"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+msgid "Set this document as private"
+msgstr "Chuyển thành tài liệu mật"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_access_permission
+msgid "Set this workspace as normal"
+msgstr "Chuyển thành tài liệu bình thường"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_access_permission
+msgid "Set this workspace as private"
+msgstr "Chuyển thành tài liệu mật"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_share
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__share
+#, python-format
+msgid "Share"
+msgstr "Chia sẻ"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_share
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_form
+msgid "Share Document"
+msgstr "Chia sẻ tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_form
+msgid "Share Documents"
+msgstr "Chia sẻ tài liệu"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_right_sidebar_component.js:0
+#, python-format
+msgid "Share Documents URL"
+msgstr "URL tài liệu chia sẻ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__url
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_filter
+msgid "Share URL"
+msgstr "Chia sẻ URL"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__share_option
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__share_option
+msgid "Share as"
+msgstr "Chia sẻ dưới dạng"
+
+#. module: xb_document_base
+#: model_terms:ir.actions.act_window,help:xb_document_base.document_share_action
+msgid "Share documentations with everyone."
+msgstr "Chia sẻ tài liệu với mọi người"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_share_action
+#: model:ir.ui.menu,name:xb_document_base.document_share_menu
+msgid "Shared Links"
+msgstr "Link được chia sẻ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__show_create_model
+msgid "Show Create Model"
+msgstr "Hiển thị Model Khởi tạo"
+
+#. module: xb_document_base
+#: model:ir.actions.server,name:xb_document_base.ir_actions_server_show_document
+msgid "Show Document"
+msgstr "Xem tài liệu"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/hooks.js:0
+#, python-format
+msgid "Some files could not be uploaded (max size: %s)."
+msgstr "Một số tệp không thể được tải lên (kích thước tối đa: %s)."
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__source_ids
+msgid "Source"
+msgstr "Nguồn"
+
+#. module: xb_document_base
+#: model:ir.model.constraint,message:xb_document_base.constraint_document_source_unique_date
+msgid "Special source by date must be unique."
+msgstr "Nguồn đặc biệt theo ngày phải là duy nhất."
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action__condition_type__standard
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__condition_type
+msgid ""
+"Standard condition: this action will be run if some conditions are matched, ex. match included/exclued tags, "
+"owner.\n"
+"Domain condition: this action will be run if a domain is matched.\n"
+msgstr ""
+"Điều kiện tiêu chuẩn: hành động này sẽ được thực hiện nếu những điều kiện cơ bản thỏa mãn, ví dụ: thỏa mãn có/"
+"không có thẻ, người sở hữu.\n"
+"Điều kiện miền của tài liệu: Hành động này sẽ được thực hiện nếu một miền của tài liệu được thỏa mãn.\n"
+
+#. module: xb_document_base
+#: model:document.tag.category,name:xb_document_base.document_tag_category_status
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__show_status
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__activity_state
+#: model:ir.model.fields,help:xb_document_base.field_document_document__activity_state
+#: model:ir.model.fields,help:xb_document_base.field_document_team__activity_state
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__activity_state
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Trạng thái dựa trên hoạt động\n"
+"Quá hạn: Đã qua hạn chót\n"
+"Hôm nay: Ngày của hoạt động là hôm nay\n"
+"Kế hoạch: Hoạt động trong tương lai"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+msgid "Sub-Workspaces"
+msgstr "Thư mục con"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_document.py:0
+#: model:document.workspace,name:xb_document_base.document_workspace_trash
+#, python-format
+msgid "TRASH"
+msgstr "Thùng rác"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_tag_category_action
+#: model:ir.ui.menu,name:xb_document_base.document_tag_category_menu
+msgid "Tag Categories"
+msgstr "Loại Thẻ"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.actions.act_window,name:xb_document_base.document_tag_action
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action_set_tag__tag_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_tag_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__tag_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__tag_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_tag_category__tag_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__tag_ids
+#: model:ir.ui.menu,name:xb_document_base.document_tag_menu
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_tag_category_view_form
+#, python-format
+msgid "Tags"
+msgstr "Thẻ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action_set_tag__tag_ids
+msgid "Tags will be add or replace or remove"
+msgstr "Thẻ được thêm hoặc thay thế hoặc loại bỏ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__team_ids
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_access_permission
+msgid "Teams"
+msgstr "Đội/Nhóm"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_team_action
+#: model:ir.actions.act_window,name:xb_document_base.document_team_overview_action
+#: model:ir.ui.menu,name:xb_document_base.document_team_overview_menu
+msgid "Teams"
+msgstr "Thiết lập đội nhóm"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__document_team_access_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__document_team_access_ids
+msgid "Teams Access"
+msgstr "Đội nhóm truy cập"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_specific_team_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__specific_team_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__specific_team_ids
+msgid "Teams Own Document Only"
+msgstr "Chỉ Đội/Nhóm được sở hữu tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_read_team_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__read_team_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__read_team_ids
+msgid "Teams can read only its documents"
+msgstr "Đội/Nhóm chỉ có thể đọc tài liệu của họ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_write_team_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__write_team_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__write_team_ids
+msgid "Teams can read, upload and edit its documents"
+msgstr "Đội/Nhóm có thể đọc, tải lên hoặc chỉnh sửa tài liệu của họ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_share__rotating_token_id
+msgid "Technical field to store a rotating token record for access token computation"
+msgstr "Trường kỹ thuật lưu bản ghi token xoay vòng để tính toán token truy cập"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_document__all_readable_group_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__all_readable_group_ids
+msgid "Technical field to store all readable groups"
+msgstr "Trường kỹ thuật lưu trữ tất cả các nhóm có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_document__all_readable_team_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__all_readable_team_ids
+msgid "Technical field to store all readable teams"
+msgstr "Trường kỹ thuật lưu trữ tất cả các đội nhóm có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_document__all_readable_user_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__all_readable_user_ids
+msgid "Technical field to store all readable users"
+msgstr "Trường kỹ thuật lưu trữ tất cả người dùng có thể đọc"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__is_template
+msgid "Template"
+msgstr "Mẫu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_document__grouping_id
+msgid "The attachment(s) is transferred to grouped document. So it's archived for that reason."
+msgstr "Các tệp đính kèm được chuyển vào tài liệu được nhóm. Vì vậy, nó được lưu trữ vì lý do đó."
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_share__expire_date
+msgid "The date and time at which this token will become expired."
+msgstr "Ngày/giờ token sẽ hết hạn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__document_activity_due_date_type
+msgid "The due date of activity in day or week or month"
+msgstr "Hạn của hoạt động theo ngày, tuần hoặc tháng"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_workspace.py:0
+#, python-format
+msgid "The folder %s has been deleted by %s"
+msgstr "Thư mục %s đã bị xóa bởi %s"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_workspace.py:0
+#, python-format
+msgid "The folder %s has been edited by %s"
+msgstr "Thư mục %s đã được chỉnh sửa bởi %s"
+
+#. module: xb_document_base
+#: model:ir.model.constraint,message:xb_document_base.constraint_document_auto_generate_rule_res_model_id
+msgid "The resource model must be unique!"
+msgstr "Model nguồn phải là duy nhất!"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/handle_upload.js:0
+#: code:addons/xb_document_base/static/src/js/hooks.js:0
+#, python-format
+msgid "The selected file exceed the maximum file size of %s."
+msgstr "Tệp đã chọn vượt quá kích thước tệp tối đa là %s."
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_share__status
+msgid "The technical field used to set decoration on treeview"
+msgstr "Trường kỹ thuật được sử dụng để thiết lập decoration trên treeview"
+
+#. module: xb_document_base
+#: model:ir.model.constraint,message:xb_document_base.constraint_document_share_access_token
+msgid "The token must be unique!"
+msgstr "Mã token phải là duy nhất"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_invalid_token
+msgid "The token of this link is invalid"
+msgstr "Mã bảo vệ của link không đúng."
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_workspace.py:0
+#, python-format
+msgid "The upload folder %s done by %s"
+msgstr "Thư mục tải lên %s được thực hiện bởi %s"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_document.py:0
+#, python-format
+msgid "The workspace '%s' already contains a document named '%s'"
+msgstr "Thư mục  '%s' đã tồn tại một tài liệu có tên '%s'"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__excluded_tag_ids
+msgid "This action run only if document exclude these tag"
+msgstr "Hành động này chỉ được thực hiện với tài liệu không bao gồm những thẻ này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__included_tag_ids
+msgid "This action run only if document include these tag"
+msgstr "Hành động này chỉ được thực hiện với tài liệu bảo gồm những thẻ này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__owner_id
+msgid "This action run only if document owned by this owner"
+msgstr "Hành động này chỉ được thực hiện với tài liệu được sở hữu bởi người dùng này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__domain
+msgid "This action run only if the domains are matched"
+msgstr "Hành động này chỉ được thực hiện với những tài liệu có thông tin thỏa mãn bộ lọc của miền này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__create_model
+msgid "This action will be create a record of the model."
+msgstr "Hành động này tạo một bản ghi cho model"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__move_to_workspace_id
+msgid "This action will be move a document to the workspace after run."
+msgstr "Hành động này sẽ di chuyển tài liệu tới một thư mục khác khi thực hiện"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__document_activity_note
+msgid "This action will be set activity note during create it"
+msgstr "Thực hiện hành động sẽ tạo ra hoạt động với ghi chú này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__document_activity_summary
+msgid "This action will be set activity summary during create it"
+msgstr "Thực hiện hành động sẽ tại hoạt động với mô tả này."
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__document_activity_type_id
+msgid "This action will be set activity type during create it"
+msgstr "Thực hiện hành động sẽ tạo hoạt động với kiểu này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__document_activity_user_id
+msgid "This action will be set responsible of activity during create it"
+msgstr "Thực hiện hành động sẽ tạo hoạt động với người chịu trách nhiệm là người dùng này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__set_tag_ids
+msgid "This action will be set tags for a document after run."
+msgstr "Thực hiện hành động sẽ thêm những thẻ này cho tài liệu được áp dụng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__set_owner_id
+msgid "This action will be set the owner for a document after run."
+msgstr "Thực hiện hành động này sẽ thêm người sở hữu này cho các tài liệu được áp dụng"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_run_manual_rule_wizard_view_form
+msgid "This action will generate documents from missing attachments corresponding to this rule."
+msgstr "Hành động này sẽ tạo tài liệu từ các đính kèm mà chưa được tạo trước đó ứng với quy tắc này"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/properties_panel/properties_panel.xml:0
+#, python-format
+msgid ""
+"Those fields will be available on all items that share the same parent."
+msgstr ""
+"Tất cả cấu trúc thông tin sẽ được cập nhật xuống tài liệu bên trong."
+
+#. module: xb_document_base
+#: model:document.tag,name:xb_document_base.document_tag_to_review
+#: model:mail.activity.type,name:xb_document_base.mail_activity_type_data_to_review
+msgid "To Review"
+msgstr "Chờ Phê duyệt"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_kanban_controller.xml:0
+#, python-format
+msgid "Toggle Dropdown"
+msgstr "Chuyển đổi thả xuống"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__token
+msgid "Token"
+msgstr "Mã bảo vệ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__document_count
+msgid "Total shared documents"
+msgstr "Số tài liệu đã chia sẻ"
+
+#. module: xb_document_base
+#: model:ir.ui.menu,name:xb_document_base.document_config_menu_root
+msgid "Tracking & Control"
+msgstr "Theo dõi & kiểm soát"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__trash_count
+msgid "Trash Count"
+msgstr "Số lượng rác"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__type
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__ttype
+msgid "Type"
+msgstr "Kiểu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action_set_tag__action_type
+msgid ""
+"Type of action to set tags after run action\n"
+"Add Tags: Tags will be add to a document.\n"
+"Replace Tags: Tags of a document will be replaced.\n"
+"Remove Tags: Tags of a document will be remove.\n"
+msgstr ""
+"Hành động này sẽ thực hiện các kiểu hành động với thẻ của tài liệu được áp dụng\n"
+"Thêm thẻ: Những thẻ này sẽ được thêm với các tài liệu được áp dụng.\n"
+"Thay thế thẻ: Những thẻ này sẽ thay thế những thẻ của với những tài liệu được áp dụng.\n"
+"Loại bỏ thẻ: Những thẻ này sẽ bị loại bỏ với những tài liệu được áp dụng.\n"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__activity_exception_decoration
+#: model:ir.model.fields,help:xb_document_base.field_document_document__activity_exception_decoration
+#: model:ir.model.fields,help:xb_document_base.field_document_team__activity_exception_decoration
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__activity_exception_decoration
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kiểu ngoại lệ của hoạt động trên bản ghi"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__url
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_document__type__url
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+#, python-format
+msgid "URL"
+msgstr "Đường dẫn"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_res_company__unique_doc_name
+#: model:ir.model.fields,field_description:xb_document_base.field_res_config_settings__unique_doc_name
+msgid "Unique Document Name"
+msgstr "Tên tài liệu duy nhất"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/commands/document_command.xml:0
+#, python-format
+msgid "Untitled"
+msgstr "Chưa có tiêu đề"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__access_unzip_file
+msgid "Unzip file"
+msgstr "Giải nén tập tin"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_update_wizard_view_form_update_owner
+msgid "Update"
+msgstr "Cập nhật"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.actions.act_window,name:xb_document_base.document_update_wizard_action_update_owner
+#, python-format
+msgid "Update Owner"
+msgstr "Cập nhật người sở hữu"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_kanban_controller.xml:0
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_log__ttype__upload
+#, python-format
+msgid "Upload"
+msgstr "Tải lên"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_view_controller_mixin.js:0
+#: code:addons/xb_document_base/static/src/js/handle_upload.js:0
+#: code:addons/xb_document_base/static/src/js/hooks.js:0
+#, python-format
+msgid "Upload Error"
+msgstr "Lỗi tải lên"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__use_code_template
+msgid "Use Code Template"
+msgstr "Sử dụng mã mẫu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__type_template
+msgid "Use template type"
+msgstr "Sử dụng loại mẫu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_log__user_id
+msgid "User"
+msgstr "Người dùng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_read_group_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__read_group_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__read_group_ids
+msgid "User groups can read only its documents"
+msgstr "Nhóm người dùng chỉ đọc tài liệu của thư mục này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_write_group_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__write_group_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__write_group_ids
+msgid "User groups can read, upload and edit its documents"
+msgstr "Nhóm người dùng có thể đọc, upload và sửa tài liệu của thư mục này"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_specific_group_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__specific_group_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__specific_group_ids
+msgid "User groups can read, upload and edit its documents of which they are owner"
+msgstr "Nhóm người dùng có thể đọc, upload và sửa tài liệu của thư mục mà họ là chủ sở hữu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__user_ids
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_auto_generate_rule_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_form_access_permission
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_access_permission
+msgid "Users"
+msgstr "Người dùng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__document_user_access_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__document_user_access_ids
+msgid "Users Access"
+msgstr "Truy cập người dùng"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_specific_user_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__specific_user_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__specific_user_ids
+msgid "Users Own Document Only"
+msgstr "Chỉ người dùng có thể  là chủ sở hữu tài liệu"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_read_user_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__read_user_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__read_user_ids
+msgid "Users can read only its documents"
+msgstr "Người dùng có thể đọc trên tài liệu của họ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_write_user_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__write_user_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__write_user_ids
+msgid "Users can read, upload and edit its documents"
+msgstr "Người dùng có thể đọc, tải lên và chỉnh sửa tài liệu của họ"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_auto_generate_rule__workspace_specific_user_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__specific_user_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__specific_user_ids
+msgid "Users can read, upload and edit its documents of which they are owner"
+msgstr "Người dùng có thể đọc, tải lên và chỉnh sửa tài liệu mà họ là chủ sở hữu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Video"
+msgstr ""
+
+#. module: xb_document_base
+#: model:res.groups,name:xb_document_base.document_group_view_all_user
+msgid "View Only(All)"
+msgstr "Chỉ xem(Tất cả)"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_form
+msgid "Viewable"
+msgstr "Chỉ xem"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_team_access__share_option__reader
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_user_access__share_option__reader
+msgid "Viewer"
+msgstr "Người xem"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_action__website_message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__website_message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__website_message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__website_message_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__website_message_ids
+msgid "Website Messages"
+msgstr "Thông báo trên trang web"
+
+#. module: xb_document_base
+#: model:ir.model.fields,help:xb_document_base.field_document_action__website_message_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_document__website_message_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_team__website_message_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_user_access__website_message_ids
+#: model:ir.model.fields,help:xb_document_base.field_document_workspace__website_message_ids
+msgid "Website communication history"
+msgstr "Lịch sử trao đổi qua trang web"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_action__document_activity_due_date_type__week
+msgid "Week"
+msgstr "Tuần"
+
+#. module: xb_document_base
+#: model:ir.model.fields.selection,name:xb_document_base.selection__document_request_wizard__activity_date_deadline_range_type__weeks
+msgid "Weeks"
+msgstr "Tuần"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_search_compact
+msgid "Word"
+msgstr ""
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#: model:ir.actions.act_window,name:xb_document_base.document_workspace_action_view_create_edit
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__workspace_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__workspace_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_request_wizard__workspace_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team_access__workspace_id
+#: model:ir.model.fields,field_description:xb_document_base.field_document_user_access__workspace_id
+#: model:ir.model.fields,field_description:xb_document_base.field_mail_activity_type__workspace_id
+#, python-format
+msgid "Workspace"
+msgstr "Thư mục"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__workspace_access_read_ids
+msgid "Workspace Access Read"
+msgstr "Quyền đọc thư mục"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_team__workspace_access_write_ids
+msgid "Workspace Access Write"
+msgstr "Quyền ghi thư mục"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_field_id
+msgid "Workspace Field"
+msgstr "Trường tạo thư mục"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_auto_generate_rule.py:0
+#, python-format
+msgid ""
+"Workspace Field '%s' has type not supported.\n"
+"                                            Please select 'many2one', 'selection', 'date, or 'datetime' field"
+msgstr ""
+"Trường tạo thư mục '%s' có kiểu không được hỗ trợ.\n"
+"                                            Hãy chọn trường kiểu 'many2one', 'selection', 'date, hoặc datetime'"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_create_from_template_wizard__workspace_template_id
+msgid "Workspace Template"
+msgstr "Thư mục mẫu"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.document_workspace_action
+#: model:ir.model.fields,field_description:xb_document_base.field_document_share__workspace_ids
+msgid "Workspaces"
+msgstr "Thư mục"
+
+#. module: xb_document_base
+#: model:ir.ui.menu,name:xb_document_base.document_workspace_menu
+msgid "Workspaces"
+msgstr "Cấu trúc thư mục"
+
+#. module: xb_document_base
+#: model:ir.ui.menu,name:xb_document_base.document_workspace_template_menu
+msgid "Workspaces Template"
+msgstr "Thư mục mẫu"
+
+#. module: xb_document_base
+#: model:ir.actions.act_window,name:xb_document_base.action_document_workspace_template_view
+msgid "Workspaces template"
+msgstr "Thư mục mẫu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_team_view_form
+msgid "Writable"
+msgstr "Chỉnh sửa"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_write_group_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__write_group_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__write_group_ids
+msgid "Writable Groups"
+msgstr "Nhóm có thể sửa"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_write_team_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__write_team_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__write_team_ids
+msgid "Writable Teams"
+msgstr "Đội/Nhóm có thể sửa"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_auto_generate_rule__workspace_write_user_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__write_user_ids
+#: model:ir.model.fields,field_description:xb_document_base.field_document_workspace__write_user_ids
+msgid "Writable Users"
+msgstr "Người dùng có thể sửa"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_workspace.py:0
+#, python-format
+msgid "You are not allow to upload here"
+msgstr "Không thể tải lên ở đây"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_user_access.py:0
+#, python-format
+msgid "You are not allowed to approve this request."
+msgstr "Bạn không có quyền phê duyệt."
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_workspace.py:0
+#, python-format
+msgid "You cannot create recursive workspaces."
+msgstr "Bạn không thể tạọ thư mục con"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/views/document_controller_mixin.xml:0
+#, python-format
+msgid "You cannot upload content in this workspace"
+msgstr "Bạn không thể tải nội dung lên trong không gian làm việc này"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/document_view_controller_mixin.js:0
+#, python-format
+msgid "You cannot upload here. Please choice a specific folder before upload"
+msgstr "Không thể tải lên ở đây. Vui lòng đến thư mục khác."
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/document_access_mixin.py:0
+#, python-format
+msgid "You dont have permission to access permission\n"
+msgstr "Bạn không có quyền truy cập\n"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_template_view_kanban
+msgid "Youtube Video"
+msgstr "Youtube Video"
+
+#. module: xb_document_base
+#: model:ir.model.fields,field_description:xb_document_base.field_document_document__ytb_video_id
+msgid "Youtube Video ID"
+msgstr "ID của Video Youtube"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_simple
+msgid "code"
+msgstr "code"
+
+#. module: xb_document_base
+#: model:ir.model,name:xb_document_base.model_document_team_access
+msgid "document.team.access"
+msgstr "document.team.access"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/commands/document_providers.js:0
+#, python-format
+msgid "documents"
+msgstr "tài liệu"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_layout
+msgid "documents:"
+msgstr "tài liệu:"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_request_form_view
+msgid "e.g. Missing Expense"
+msgstr "vd Thiếu bảng phí"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/xml/document_templates.xml:0
+#, python-format
+msgid "files selected"
+msgstr "tập tin được chọn"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_kanban
+msgid "folder"
+msgstr "thư mục"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_expired_layout
+msgid "for more information."
+msgstr "để có thông tin chi tiết."
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/views/kanban/document_kanban_controller.xml:0
+#, python-format
+msgid "search"
+msgstr "tìm"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_share_layout
+msgid "shared"
+msgstr "chia sẻ"
+
+#. module: xb_document_base
+#. odoo-javascript
+#: code:addons/xb_document_base/static/src/js/hooks.js:0
+#, python-format
+msgid "status code: %s, message: %s"
+msgstr "mã trạng thái: %s, tin nhắn: %s"
+
+#. module: xb_document_base
+#. odoo-python
+#: code:addons/xb_document_base/models/mail_activity.py:0
+#, python-format
+msgid "upload file request"
+msgstr "yêu cầu tải lên tập tin"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_workspace_view_form_simple
+msgid "workspace"
+msgstr "không gian làm việc"
+
+#. module: xb_document_base
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_share_view_form
+#: model_terms:ir.ui.view,arch_db:xb_document_base.document_document_view_kanban
+msgid "youtube link"
+msgstr "Đường dẫn Youtube"

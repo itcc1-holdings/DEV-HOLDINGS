@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="document_update_workspace_privacy_status_wizard_view_form" model="ir.ui.view">
+        <field name="name">document.update.workspace.privacy.status.wizard.view.form</field>
+        <field name="model">document.update.workspace.privacy.status.wizard</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <div class="alert alert-warning">
+                        <p invisible="privacy_status != 'private'">
+                            Set the privacy status as private.
+                        </p>
+                        <p invisible="privacy_status != 'normal'">
+                            Set the privacy status as normal.
+                        </p>
+                    </div>
+                    <group>
+                        <field name="workspace_id" invisible="1" />
+                        <field name="privacy_status" invisible="1" />
+                        <field name="apply_recursively" />
+                    </group>
+                    <div role="alert" class="alert alert-info" invisible="not apply_recursively">
+                        <p>
+                            Private status will update in the workspace and its children workspaces.
+                        </p>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_apply" type="object" confirm="Are you sure?" string="Apply" class="btn-primary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

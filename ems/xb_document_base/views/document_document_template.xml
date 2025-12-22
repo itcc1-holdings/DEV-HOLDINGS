@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="document_document_template_view_kanban" model="ir.ui.view">
+        <field name="name">document.document.template.kanban</field>
+        <field name="model">document.document</field>
+        <field name="arch" type="xml">
+            <kanban create="true">
+                <field name="id"/>
+                <field name="mimetype"/>
+                <!-- <field name="favorited_ids"/> -->
+                <field name="owner_id"/>
+                <field name="lock_uid"/>
+                <field name="type"/>
+                <field name="create_uid"/>
+                <field name="url"/>
+                <field name="type"/>
+                <field name="create_date"/>
+                <field name="active"/>
+                <field name="checksum"/>
+                <field name="name"/>
+                <!-- <field name="res_model_name"/> -->
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <!-- <field name="res_name"/> -->
+                <field name="activity_ids"/>
+                <field name="activity_state"/>
+                <templates>
+                    <t t-name="kanban-menu">
+                        <t t-if="widget.editable"><a role="menuitem" type="edit" class="dropdown-item">Edit</a></t>
+                        <t t-if="widget.deletable"><a role="menuitem" type="delete" class="dropdown-item">Delete</a></t>
+                        <!-- <ul class="oe_kanban_colorpicker" data-field="color"/> -->
+                    </t>
+                    <t t-name="kanban-box">
+                        <t t-set="fileRequest" t-value="record.type.raw_value === 'empty'"/>
+                        <div draggable="true" t-attf-class="oe_kanban_global_area o_kanban_attachment #{fileRequest ? 'oe_file_request' : ''}" t-att-data-id="record.id.raw_value">
+                            <div t-attf-class="o_kanban_image #{fileRequest ? 'o_request_image' : ''}">
+                                <t t-set="webimage" t-value="new RegExp('image.*(gif|jpeg|jpg|png)').test(record.mimetype.value)"/>
+                                <t t-set="binaryPreviewable" t-value="new RegExp('(image|video|application/pdf|text)').test(record.mimetype.value) &amp;&amp; record.type.raw_value === 'binary'"/>
+                                <!-- should be made more generic if we support different websites for videos -->
+                                <t t-set="youtubeUrlMatch" t-value="record.url.raw_value ? record.url.raw_value.match('youtu(?:\.be|be\.com)/(?:.*v(?:/|=)|(?:.*/)?)([a-zA-Z0-9-_]{11})') : false"/>
+                                <t t-set="youtubeVideoToken" t-value="youtubeUrlMatch ? youtubeUrlMatch.length > 1 ? youtubeUrlMatch[1] : false : false"/>
+                                <div t-attf-class="o_kanban_image_wrapper #{(!fileRequest and (webimage or binaryPreviewable or youtubeVideoToken)) ? 'oe_kanban_previewer' : ''}" t-att-title="fileRequest ? 'Upload file' : ''">
+                                    <img t-if="youtubeVideoToken" width="100" height="100" alt="Document" class="o_attachment_image" t-attf-src="https://img.youtube.com/vi/{{youtubeVideoToken}}/0.jpg"/>
+                                    <div t-elif="record.type.raw_value == 'url'" class="o_url_image fa fa-link fa-3x text-muted"/>
+                                    <img t-elif="webimage" t-attf-src="/documents/image/#{record.id.raw_value}?field=thumbnail&amp;signature=#{record.checksum.value}" width="100" height="100" alt="Youtube Video" class="o_attachment_image"/>
+                                    <div t-elif="fileRequest" class="fa fa-upload fa-3x text-muted"/>
+                                    <div t-else="!webimage" class="o_image o_image_thumbnail" t-att-data-mimetype="record.mimetype.value"/>
+                                </div>
+                            </div>
+                            <div class="o_kanban_details">
+                                <!-- <div class="o_dropdown_kanban">
+                                    <a role="button" class="dropdown-toggle" data-toggle="dropdown" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.editable">
+                                            <a role="menuitem" type="edit" class="dropdown-item">Edit</a>
+                                        </t>
+                                        <t t-if="widget.deletable">
+                                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                                        </t>
+                                    </div>
+                                </div> -->
+                                <div class="o_kanban_details_wrapper">
+                                    <div t-att-title="record.name.raw_value" class="o_kanban_record_title">
+                                        <a name="open_file" type="object">
+                                            <div>
+                                                <t t-esc="record.name.value"/>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <!-- <t t-if="record.res_model.raw_value and record.res_model.raw_value != 'document.document'">
+                                            <strong>
+                                                <field name="res_model"/>
+                                            </strong>
+                                            <t t-if="record.res_name.raw_value">
+                                                <span t-att-title="record.res_name.raw_value">:                                                    <field name="res_name"/>
+                                                </span>
+                                            </t>
+                                            <t t-elif="fileRequest">
+                                                <span>
+                                                    <b> Request</b>
+                                                </span>
+                                            </t>
+                                        </t> -->
+                                        <!-- <t t-if="record.res_id.raw_value">
+                                            <strong>
+                                                <field name="res_id"/>
+                                            </strong>
+                                        </t> -->
+                                        <t t-if="record.type.raw_value == 'url'">
+                                            <span class="o_document_url">
+                                                <i class="fa fa-globe" role="img" aria-label="Url"/>
+                                                <field name="url" widget="url"/>
+                                            </span>
+                                        </t>
+                                        <t t-elif="fileRequest">
+                                            <span>
+                                                <b>Requested Document</b>
+                                            </span>
+                                        </t>
+                                        <samp t-else="" class="text-muted"></samp>
+                                        <field name="tag_ids" widget="documents_kanban_color_tags"/>
+                                    </div>
+                                    <div class="o_kanban_record_bottom flex-wrap">
+                                        <time class="oe_kanban_bottom_left">
+                                            <i class="fa fa-calendar" role="img" aria-label="Date"></i>
+                                            <field name="create_date" widget="date"/>
+                                        </time>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_document_document_template_view" model="ir.actions.act_window">
+        <field name="name">Documents template</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">document.document</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('active','=',False),('is_template','=',True)]</field>
+        <field name="context">{'default_is_template': True, 'default_active': False}</field>
+        <field name="search_view_id" ref="document_document_view_search_compact"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('xb_document_base.document_document_template_view_kanban')}),
+            (0, 0, {'view_mode': 'tree', 'view_id': False}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('xb_document_base.document_document_view_form')})]"/>
+    </record>
+
+    <menuitem name="Documents Template"
+        id="document_document_template_menu"
+        parent="xb_document_base.document_master_data_menu_root"
+        action="action_document_document_template_view"
+        groups="xb_document_base.document_group_manager"
+        sequence="220"/>
+</odoo>

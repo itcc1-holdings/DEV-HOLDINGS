@@ -1,0 +1,6 @@
+<odoo>
+
+  <function model="cl_link.drive" name="add_missing_drive_options"
+    eval="[None, 'cl_link.drive.sharepoint', 'sharepoint_id']" />
+
+</odoo>

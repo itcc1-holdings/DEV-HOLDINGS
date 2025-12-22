@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="DocumentKanbanView.Buttons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary" owl="1">
+        <div role="toolbar" position="inside">
+            <t t-set="folder" t-value="this.env.searchModel.getSelectedFolder()"/>
+            <t t-set="hasShareableWorkspace" t-value="env.searchModel.getFolders().some((workspaceFolder) => workspaceFolder.id and workspaceFolder.id !== 'TRASH')"/>
+            <input type="file" multiple="true" t-ref="uploadFileInput" class="o_input_file o_hidden"
+                   t-on-change.stop="onFileInputChange"/>
+            <button type="button" t-attf-class="btn btn-primary"
+                    t-att-disabled="!state.is_add_document or !folder.id"
+                    t-on-click.stop.prevent="() => this.uploadFileInputRef.el.click()">
+                Upload
+            </button>
+            <button type="button" class="btn btn-primary dropdown-toggle
+             dropdown-toggle-split"
+             t-att-disabled="!state.is_add_document or !folder.id or !hasShareableWorkspace or folder.id === 'TRASH'"
+             data-bs-toggle="dropdown" aria-expanded="false" data-hotkey="c">
+                    <span class="visually-hidden">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu">
+                <button type="button" class="btn btn-link dropdown-item o_document_kanban_create_workspace"
+                    t-att-disabled="!state.is_add_document or !folder.id"
+                    t-on-click.stop.prevent="() => this.onClickDocumentCreateWorkspace()" data-hotkey="f">
+                    New workspace
+                </button>
+                <button type="button" class="btn btn-link dropdown-item o_document_kanban_create_from_template"
+                    t-att-disabled="!state.is_add_document or !folder.id"
+                    t-on-click.stop.prevent="() => this.onClickDocumentCreateFromTemplate()" data-hotkey="t">
+                    Create from template
+                </button>
+                <button type="button" class="btn btn-link dropdown-item o_document_kanban_request"
+                    t-att-disabled="!state.is_add_document or !folder.id"
+                    t-on-click.stop.prevent="() => this.onClickDocumentRequest()" data-hotkey="r">
+                    Request
+                </button>
+                <button type="button" class="btn btn-link dropdown-item o_document_kanban_url"
+                    t-att-disabled="!state.is_add_document"
+                    t-on-click.stop.prevent="() => this.addLinkDocument" data-hotkey="l">
+                    Add a link
+                </button>
+            </ul>
+                <!-- <button type="button" class="btn btn-link dropdown-item o_documents_kanban_share_domain" title="Share this domain" t-att-disabled="isShareable" groups="documents.group_documents_user"
+                    t-on-click.stop.prevent="onClickShareDomain" data-hotkey="s">
+                    Share
+                </button> -->
+            <!-- <button type="button" class="btn btn-outline-secondary ms-2"
+                    t-att-disabled="!state.is_add_document"
+                    t-on-click.stop.prevent="() => this.addLinkDocument">
+                Add A Link
+            </button> -->
+        </div>
+    </t>
+</templates>

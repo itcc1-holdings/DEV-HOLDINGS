@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <data>
+    <record id="mail_sync_failed" model="mail.template">
+      <field name="name">Cloudlink: Sync Failed</field>
+      <field name="model_id" ref="cloud_link.model_cl_link_sync"></field>
+      <field name="subject">[Cloudlink] Sync Job failed: {{ object.name }}</field>
+      <field name="email_from">{{ user.email_formatted or object.create_uid.email_formatted }}</field>
+      <field name="email_to">{{ object.recipient.email_formatted or object.write_uid.email_formatted or object.create_uid.email_formatted }}</field>
+      <!-- <field name="description">Add Description</field> -->
+      <field name="body_html" type="html">
+        <div>
+          <p>
+            <a t-att-href="object.get_full_url()" target="_blank"> Sync Job "<t
+                t-out="object.name or 'Unknown'"></t>"</a> failed with the following error message: </p>
+          <p>
+            <code>
+              <t t-out="object.stacktrace or object.error or 'unknown error'" />
+            </code>
+          </p>
+        </div>
+      </field>
+    </record>
+  </data>
+
+</odoo>

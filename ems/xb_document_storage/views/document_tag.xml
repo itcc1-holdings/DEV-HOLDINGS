@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="document_tag_view_form_storage" model="ir.ui.view">
+        <field name="name">document.tag.view.form.storage</field>
+        <field name="model">document.tag</field>
+        <field name="inherit_id" ref="xb_document_base.document_tag_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="inside">
+                <group>
+                    <field name="document_retention_period" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

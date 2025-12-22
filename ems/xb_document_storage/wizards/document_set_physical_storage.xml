@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="document_wizard_set_physical_storage_form_view" model="ir.ui.view">
+        <field name="name">document.wizard.set.physical.storage.form</field>
+        <field name="model">document.wizard.set.physical.storage</field>
+        <field name="arch" type="xml">
+            <form no_storage_widget="1">
+                <sheet>
+                    <group>
+                        <field name="document_id" readonly="1" force_save="1"/>
+                        <field name="location_id" string="Storage Location" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}"/>
+                        <label for="store_term" string="Storage Term"/>
+                        <div class="o_row" name="store_term">
+                            <field name="store_term" class="oe_read_only oe_inline" nolabel="1" invisible="not store_term"/>
+                            <span class="oe_read_only" invisible="not store_term">years</span>
+                            <span class="oe_read_only" invisible="store_term != 0">Permanently</span>
+                            <field name="store_term" class="oe_edit_only oe_inline" nolabel="1"/>
+                            <span class="oe_edit_only">years</span>
+                        </div>
+                        <label for="location_id" string=" "/>
+                        <div class="o_row">
+                            <span>Set to 0 for permanent storage</span>
+                        </div>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Set Physical Storge" name="action_done" class="btn-primary" type="object"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_document_wizard_set_physical_storage" model="ir.actions.act_window">
+        <field name="res_model">document.wizard.set.physical.storage</field>
+        <field name="name">Set Document Physical Storage</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

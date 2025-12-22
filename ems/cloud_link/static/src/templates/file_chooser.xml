@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+  <t t-name="cloud_link.FileChooserField" t-inherit="web.TextField"
+    t-inherit-mode="primary">
+    <xpath expr="//textarea" position="replace">
+      <div class="d-flex cl_file_chooser_field">
+        <div class="flex-grow-1">$0</div>
+        <button name="choose_file" arial-label="Choose File"
+          class="btn btn-outline-secondary rounded-pill ms-2 border-2"
+          t-on-click="openFileChooser">
+          <i class="fa fa-folder-o" />
+        </button>
+      </div>
+    </xpath>
+  </t>
+
+  <t t-name="cloud_link.FileChooser">
+    <div class="cl_file_chooser_dialog">
+      <Dialog size="'md'" title="title" modalRef="modalRef">
+        <LazyVuefinder vuefinderProps="vuefinderProps" />
+        <t t-set-slot="footer">
+          <button class="btn btn-primary"
+            t-on-click="confirm" t-esc="props.confirmLabel" t-att-disabled="!itemSelected" />
+
+          <button class="btn btn-secondary" t-on-click="cancel"
+            t-esc="props.cancelLabel" />
+        </t>
+      </Dialog>
+    </div>
+  </t>
+
+</templates>

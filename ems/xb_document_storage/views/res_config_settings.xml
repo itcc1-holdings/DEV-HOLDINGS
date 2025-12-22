@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+    <record id="res_config_settings_inherit_qr_document_transfer" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.qr.document.transfer</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="inside">
+                <div id="company_qr_document_transfer_format_settings" groups="base.group_system">
+                    <div class="content-group">
+                        <label for="document_qr_tranfer_data_format" class="fw-bold"/>
+                        <p class="text-muted">
+                            # <br/>
+                            # record: the transfer record<br/>
+                            # datetime: datetime python lib<br/>
+                            # <br/>
+                            # e.g.<br/>
+                            # {<br/>
+                            #   "name": record.name<br/>
+                            # }<br/>
+                            # <br/>
+                        </p>
+                        <br/>
+                        <field name="document_qr_tranfer_data_format" nolabel="1" widget="ace" options="{'mode': 'python'}"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

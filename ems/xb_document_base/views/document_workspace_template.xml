@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_document_workspace_template_view" model="ir.actions.act_window">
+        <field name="name">Workspaces template</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">document.workspace</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('active', '=', False), ('is_template','=',True), ('parent_id', '=', False)]</field>
+        <field name="context">{'default_is_template': True, 'default_active': False}</field>
+    </record>
+
+    <menuitem name="Workspaces Template"
+        id="document_workspace_template_menu"
+        parent="xb_document_base.document_master_data_menu_root"
+        action="action_document_workspace_template_view"
+        groups="xb_document_base.document_group_manager"
+        sequence="200"/>
+
+</odoo>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Document Transfer -->
+    <record id="view_document_transfer_search" model="ir.ui.view">
+        <field name="name">document.transfer.search</field>
+        <field name="model">document.transfer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field filter_domain="['|', ('name','ilike',self), ('description','ilike',self)]" name="name" string="Transfer No. or Description"/>
+                <field filter_domain="[('line_ids.document_id','ilike',self)]" name="line_ids" string="Documents"/>
+                <field name="sender_id"/>
+                <field name="receiver_id"/>
+                <field name="description"/>
+                <group expand="0" name="groupby" string="Group By">
+                    <filter context="{'group_by': 'state'}" name="group_by_state" string="State"/>
+                    <filter context="{'group_by': 'request_date'}" name="group_by_request_date" string="Request Date"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_document_transfer_tree" model="ir.ui.view">
+        <field name="name">document.transfer.tree</field>
+        <field name="model">document.transfer</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="sender_id"/>
+                <field name="receiver_id"/>
+                <field invisible="state in ['done','cancel']" name="request_date" widget="remaining_days"/>
+                <field name="description"/>
+                <field name="document_name" string="Documents"/>
+                <field decoration-danger="state == 'cancel'" decoration-info="state == 'draft'" decoration-muted="state == 'submit'" decoration-success="state == 'done'" decoration-warning="state == 'process'" name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_document_transfer_form" model="ir.ui.view">
+        <field name="name">document.transfer.form</field>
+        <field name="model">document.transfer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button class="btn-primary" invisible="state != 'draft'" name="action_submit" string="Submit" type="object"/>
+                    <button class="btn-primary" invisible="not can_process or type not in ('transfer', 'request') or state != 'submit'" name="action_in_process" string="Set In Process" type="object"/>
+                    <button class="btn-primary" invisible="not can_done or state not in ('submit', 'process')" name="action_done" string="Done" type="object"/>
+                    <button class="btn-secondary" invisible="state in ('cancel', 'draft', 'submit', 'done')" confirm="Confirm cancellation?" name="action_cancel" string="Cancel" type="object"/>
+                    <button class="btn-primary" invisible="type != 'request' or state != 'done' or request_lend_transfer_id != False" name="action_make_or_open_lend_from_request" string="Create a lend" type="object"/>
+                    <button class="btn-secondary" invisible="state != 'submit'" name="action_set_to_draft" string="Set to Draft" type="object"/>
+                    <button class="btn-primary" invisible="type != 'lend' or state != 'done' or all_returned" name="action_create_return_transfer" string="Return Document" type="object"/>
+                    <field invisible="1" name="all_returned"/>
+                    <field name="is_transfer_admin" invisible="1" />
+                    <field name="can_done" invisible="1" />
+                    <field name="can_process" invisible="1" />
+                    <field name="state" statusbar_visible="draft,submit,done" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_make_or_open_lend_from_request" type="object" invisible="type != 'request' or state != 'done'" icon="fa-files-o">
+                            <field name="request_lend_transfer_id" widget="statinfo" />
+                        </button>
+                        <button class="oe_stat_button" name="action_open_transfer_request" type="object" invisible="type != 'lend' or not request_transfer_id" icon="fa-files-o">
+                            <field name="request_transfer_id" widget="statinfo" />
+                        </button>
+                    </div>
+                    <field  class="oe_avatar" name="qr_code_transfer" invisible="not id" nolabel="1" widget="image"/>
+                    <div class="oe_title" name="title">
+                        <h1 name="header_name">
+                            <field invisible="not name" name="name" readonly="state != 'draft'"/>
+                            <span invisible="name != False">
+                                Draft
+                            </span>
+                        </h1>
+                    </div>
+                    <group name="general">
+                        <group>
+                            <field force_save="1" invisible="1" name="type" readonly="context.get('readonly_type', 0)"/>
+                            <field name="lend_transfer_id"  readonly="state != 'draft'" domain="[('type','=','lend'),('state','=','done')]" invisible="type != 'return'"  options="{'no_create': true, 'no_quick_create': true}" required="type == 'return'"/>
+                            <field name="sender_id" required="type not in ('destroy', 'receive')" readonly="state != 'draft'"/>
+                            <field name="receiver_id" required="type not in ('destroy', 'request', 'transfer')" readonly="state != 'draft' and not (type == 'request' and state == 'submit')" invisible="type == 'destroy'" />
+                            <field name="company_id" invisible="1"/>
+                            <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company" readonly="state != 'draft'" />
+                        </group>
+                        <group>
+                            <label for="request_date" invisible="type == 'receive'" />
+                            <label for="request_date" string="Registration date" invisible="type != 'receive'" />
+                            <field name="request_date" nolabel="1" required="type in ('lend', 'transfer')" readonly="state != 'draft'" />
+                            <field name="return_date" required="type == 'lend'" invisible="type != 'lend'" readonly="state != 'draft'" />
+                            <field name="expiry_date" invisible="type != 'receive'" />
+                            <field name="tag_ids" widget="many2many_tags" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" readonly="state in ('done', 'cancel')" colspan="2"/>
+                    </group>
+                    <group name="document">
+                        <field colspan="2" name="line_ids" nolabel="1" force_save="1" readonly="type == 'return' or (state not in ('draft', 'process', 'submit') and not (state == 'submit' and type == 'request'))" invisible="state == 'draft' and type == 'request'">
+                            <tree editable="bottom">
+                                <!-- <control>
+                                    <create string="Add a document"/>
+                                    <multicreate domain="[('type','not in',['url', 'empty'])]" field="document_id" string="Add multi documents"/>
+                                </control> -->
+                                <field name="document_domain" column_invisible="1" />
+                                <field name="document_id" readonly="state not in ('draft', 'process') and not (state == 'submit' and type == 'request')" domain="document_domain" />
+                                <field name="location_src_id" force_save="1" readonly="state != 'draft'" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}" string="Location"/>
+                                <field name="location_dst_id" column_invisible="parent.type == 'request'" readonly="state not in ('draft', 'process', 'submit')" options="{'no_create': true, 'no_quick_create': true, 'no_open': true}"/>
+                                <field invisible="1" column_invisible="1" name="location_dst_domain"/>
+                                <field name="note"/>
+                                <field name="transfer_id" invisible="1" column_invisible="1" />
+                                <field name="type" invisible="1" column_invisible="1" />
+                                <field name="state" invisible="1" column_invisible="1" />
+                            </tree>
+                        </field>
+                        <field invisible="1" name="document_domain"/>
+                    </group>
+                    <group invisible="state != 'done'" name="done">
+                        <group>
+                            <field name="user_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_document_transfer_view_only" model="ir.actions.act_window">
+        <field name="name">Document transfer view</field>
+        <field name="res_model">document.transfer</field>
+        <field name="view_mode">form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'readonly_type': 1, 'create': False}</field>
+    </record>
+
+    <record id="action_document_transfer_request" model="ir.actions.act_window">
+        <field name="name">Document Request</field>
+        <field name="res_model">document.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type', '=', 'request')]</field>
+        <field name="context">{'default_type': 'request', 'readonly_type': 1}</field>
+    </record>
+
+    <record id="action_document_transfer_receive" model="ir.actions.act_window">
+        <field name="name">Document Receive</field>
+        <field name="res_model">document.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type', '=', 'receive')]</field>
+        <field name="context">{'default_type': 'receive', 'readonly_type': 1}</field>
+    </record>
+
+    <record id="action_document_transfer_transfer" model="ir.actions.act_window">
+        <field name="name">Transfer</field>
+        <field name="res_model">document.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type','=','transfer')]</field>
+        <field name="context">{'only_transfer': 1, 'default_type': 'transfer', 'readonly_type': 1}</field>
+    </record>
+
+    <record id="action_document_transfer_lend" model="ir.actions.act_window">
+        <field name="name">Lend</field>
+        <field name="res_model">document.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type','=','lend')]</field>
+        <field name="context">{'only_lend_return': 1, 'default_type':'lend', 'readonly_type': 1}</field>
+    </record>
+
+    <record id="action_document_transfer_return" model="ir.actions.act_window">
+        <field name="name">Return</field>
+        <field name="res_model">document.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type','=','return')]</field>
+        <field name="context">{'only_lend_return': 1, 'default_type':'return', 'readonly_type': 1, 'create': 1}</field>
+    </record>
+
+    <record id="action_document_transfer_destroy" model="ir.actions.act_window">
+        <field name="name">Destroy</field>
+        <field name="res_model">document.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type','=','destroy')]</field>
+        <field name="context">{'only_destroy': 1, 'default_type': 'destroy', 'readonly_type': 1}</field>
+    </record>
+
+    <menuitem id="menu_document_transfer" name="Document Transfers"
+        parent="xb_document_base.document_menu_root" sequence="20"/>
+
+    <menuitem action="action_document_transfer_request" id="menu_document_transfer_request"
+        name="Request" parent="menu_document_transfer" sequence="10"/>
+
+    <menuitem action="action_document_transfer_receive" id="menu_document_transfer_receive"
+        name="Receive" parent="menu_document_transfer" sequence="50"/>
+
+    <menuitem action="action_document_transfer_transfer" id="menu_document_transfer_transfer"
+        name="Transfer" parent="menu_document_transfer" sequence="100"/>
+
+    <menuitem action="action_document_transfer_lend" id="menu_document_transfer_lend"
+        name="Lend" parent="menu_document_transfer" sequence="150"/>
+
+    <menuitem action="action_document_transfer_return" id="menu_document_transfer_return"
+        name="Return" parent="menu_document_transfer" sequence="200"/>
+
+    <menuitem action="action_document_transfer_destroy" id="menu_document_transfer_destroy"
+        groups="xb_document_storage.group_document_storage_user"
+        name="Destroy" parent="menu_document_transfer" sequence="250"/>
+
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+        <template id="report_document_document_qr_code">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.basic_layout">
+                        <div style="text-align:center">
+                            <img t-att-src="image_data_uri(o._get_qr_code_value())" style="height:400px;width:400px " alt="QRcode image"/>
+                            <h3>
+                                <t t-esc="o.name"/> 
+                            </h3>
+                        </div>
+                        <hr/>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <!-- QWeb Reports -->
+
+        <record id="action_report_document_document_qr_code" model="ir.actions.report">
+            <field name="name">Document Report QR Code</field>
+            <field name="model">document.document</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">xb_document_base.report_document_document_qr_code</field>
+            <field name="report_file">xb_document_base.report_document_document_qr_code</field>
+            <field name="print_report_name">'Document - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_document_document"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+
+</odoo>

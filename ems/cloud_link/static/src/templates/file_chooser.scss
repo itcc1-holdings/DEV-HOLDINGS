@@ -1,0 +1,23 @@
+.cl_file_chooser_field textarea {
+  height: auto;
+  resize: none;
+  overflow-y: hidden;
+}
+
+.cl_file_chooser_dialog .modal-body {
+  padding: 0px;
+  // min-height: 400px !important;
+  // height: 400px;
+}
+
+.cl_file_chooser_dialog .vuefinder__status-bar__wrapper {
+  display: none !important;
+}
+
+.cl_file_chooser_dialog .vuefinder__treeview__container {
+  display: none !important;
+}
+
+.cl_file_chooser_dialog .vuefinder__breadcrumb__toggle-tree {
+  display: none !important;
+}

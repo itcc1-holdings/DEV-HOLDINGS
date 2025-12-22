@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="xb_document_base.DocumentKanbanRecord" owl="1" t-inherit-mode="primary" t-inherit="web.KanbanRecord">
+        <!-- Before the first t-foreach -->
+        <xpath expr="//div[@t-ref='root']" position="inside">
+            <span t-on-click="_onClickSelectedRecord" class="v_document_kanban_record_checked"
+                  title="Selected Document">
+                <i t-if="state.isSelected" class="fa fa-check-circle text-success"/>
+                <i t-else="state.isSelected" class="fa fa-circle-thin"/>
+            </span>
+        </xpath>
+    </t>
+</templates>

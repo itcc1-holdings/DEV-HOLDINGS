@@ -1,0 +1,42 @@
+{
+  "name": "cloud_link",
+  "type": "module",
+  "scripts": {
+    "dev": "run-p dev-backend dev-core",
+    "dev-backend": "npm run build-core -- -w -m development",
+    "dev-core": "npm run build-backend -- -w -m development",
+    "build": "run-p type-check build-only",
+    "build-only": "run-p build-backend build-core",
+    "build-backend": "LIB=backend vite build",
+    "build-core": "vite build",
+    "type-check": "vue-tsc --build --force",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore",
+    "lint-fix": "npm run lint -- --fix"
+  },
+  "devDependencies": {
+    "@rushstack/eslint-patch": "^1.8.0",
+    "@tsconfig/node20": "^20.1.4",
+    "@types/jsdom": "^21.1.6",
+    "@types/node": "^20.12.5",
+    "@typescript-eslint/eslint-plugin": "^7.14.1",
+    "@typescript-eslint/parser": "^7.14.1",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "@vue/eslint-config-prettier": "^9.0.0",
+    "@vue/eslint-config-typescript": "^13.0.0",
+    "@vue/test-utils": "^2.4.5",
+    "@vue/tsconfig": "^0.5.1",
+    "eslint": "^8.57.0",
+    "eslint-plugin-vue": "^9.23.0",
+    "npm-run-all2": "^6.1.2",
+    "prettier": "^3.2.5",
+    "typescript": "^5.5.2",
+    "vite": "^5.2.8",
+    "vitest": "^1.4.0",
+    "vue-tsc": "^2.0.21"
+  },
+  "dependencies": {
+    "odoo-typescript": "^1.0.1",
+    "vue": "^3.4.21",
+    "vuefinder": "file:../packages/vuefinder-2.5.15.tgz"
+  }
+}

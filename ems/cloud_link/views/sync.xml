@@ -1,0 +1,103 @@
+<odoo>
+
+  <!-- Tree -->
+  <record id="view_sync_tree" model="ir.ui.view">
+    <field name="name">sync.tree</field>
+    <field name="model">cl_link.sync</field>
+    <field name="arch" type="xml">
+      <tree string="Sync Jobs" decoration-muted="(not active)">
+        <field name="name"></field>
+        <field name="src_drive_id"></field>
+        <field name="src_path"></field>
+        <field name="dst_drive_id"></field>
+        <field name="dst_path"></field>
+        <!-- <field name="sync_date"></field> -->
+        <field name="active" column_invisible="1" />
+        <field name="status" widget="badge"
+          decoration-success="status == 'Enabled' or status == 'Running'"
+          decoration-danger="status == 'Error'" />
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_sync_search" model="ir.ui.view">
+    <field name="model">cl_link.sync</field>
+    <field name="arch" type="xml">
+      <search>
+        <filter string="All" name="all"
+          domain="['|', ('active', '=', False), ('active', '=', True)]" />
+        <separator />
+        <filter string="Archived" name="inactive" domain="[('active', '=', False)]" />
+      </search>
+    </field>
+  </record>
+
+  <!-- Form -->
+  <record id="view_sync_form" model="ir.ui.view">
+    <field name="name">sync.form</field>
+    <field name="model">cl_link.sync</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <field name="status" invisible="1" />
+          <field name="state" invisible="1" />
+          <div invisible="state != 'code' or not id">
+            <button name="method_direct_trigger" type="object" string="Run Manually"
+              class="oe_highlight" invisible="status == 'Running'" />
+            <button name="method_direct_trigger" type="object" string="Run Manually"
+              class="oe_highlight disabled" invisible="status != 'Running'" />
+            <span class="ms-3" invisible="status != 'Running'">Job is running ...</span>
+          </div>
+        </header>
+        <sheet name="sync_form">
+          <div class="oe_title">
+            <label for="name" string="Sync Job Name" />
+            <h1>
+              <div class="d-flex">
+                <field class="text-break" name="name"
+                  options="{'line_breaks': False}"
+                  widget="text" placeholder="e.g. Sync Attachments" />
+              </div>
+            </h1>
+            <group invisible="not id">
+              <field name="sync_date" readonly="1"></field>
+            </group>
+            <div class="alert alert-danger" role="alert" invisible="error == ''">
+              <field name="error" readonly="1" />
+            </div>
+            <!-- <div class="alert alert-success" role="alert"
+              invisible="error != ''">
+              Sync is working
+            </div> -->
+          </div>
+          <group name="src" string="Source">
+            <field name="src_drive_id" string="Drive" />
+            <field name="src_path" string="Path"
+              options="{'line_breaks': False, 'driveField': 'src_drive_id'}"
+              widget="cloud_link_file_chooser" placeholder="e.g. /attachments" />
+          </group>
+          <group name="dst" string="Destination">
+            <field name="dst_drive_id" string="Drive" />
+            <field name="dst_path" string="Path"
+              options="{'line_breaks': False, 'driveField': 'dst_drive_id'}"
+              widget="cloud_link_file_chooser" placeholder="e.g. /documents/attachments" />
+          </group>
+          <group name="cron" string="Scheduled Action">
+            <field name="active" widget="boolean_toggle" />
+            <label for="interval_number" string="Execute Every" />
+            <div>
+              <field name="interval_number" class="oe_inline" />
+              <field name="interval_type" class="oe_inline" />
+            </div>
+            <field name="nextcall" />
+          </group>
+          <group name="cron" string="Notification">
+            <field name="notification_type" />
+            <field name="recipient" invisible="notification_type == 'none'" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+</odoo>

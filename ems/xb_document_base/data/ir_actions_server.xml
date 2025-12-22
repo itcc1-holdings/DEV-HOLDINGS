@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    
+    <record id="document_document_action_server_grant_access" model="ir.actions.server">
+        <field name="name">Grant Access Permission</field>
+        <field name="model_id" ref="model_document_document"/>
+        <!-- <field name="binding_model_id" ref="model_document_document"/> -->
+        <field name="state">code</field>
+        <field name="code">
+active_document_id = env.context.get('document_id', 0)
+if active_document_id:
+    document = env['document.document'].browse(int(active_document_id))
+    if not document.illusion_folder_id:
+        # document.raise_document_allow_access('access_permission')
+        action = document.action_grant_access_permissions()
+    else:
+        # document.illusion_folder_id.raise_document_allow_access('access_permission')
+        action = document.illusion_folder_id.action_grant_access_permissions()
+        </field>
+    </record>
+
+    <record id="ir_actions_server_show_document" model="ir.actions.server">
+        <field name="name">Show Document</field>
+        <field name="model_id" ref="model_document_document"/>
+        <field name="state">code</field>
+        <field name="code">
+action = env['ir.actions.act_window']._for_xml_id('xb_document_base.document_document_action')
+action['domain'] = [('id', 'in', env.context.get('document_ids', -1)), '|','&amp;',('active', '=', True),('is_illusion_folder', '=', False),'&amp;','&amp;',('active', '=', False),('is_illusion_active', '=', True), ('is_illusion_folder', '=', True)]
+</field>
+    </record>
+
+</odoo>

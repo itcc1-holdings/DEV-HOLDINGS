@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="xb_document_base.DocumentKanbanRenderer" owl="1" t-inherit-mode="primary" t-inherit="web.KanbanRenderer">
+        <!-- Before the first t-foreach -->
+        <xpath expr="//div[@t-ref='root']" position="after">
+            <RightSideBar removeDocument="props.removeDocument" restoreDocument="props.restoreDocument" showDocumentProperties="state.showDocumentProperties" webRecord="state.webRecord" />
+            <ChatterContainer
+                    t-if="state.showChatter"
+                    hasActivities="true"
+                    hasFollowers="true"
+                    hasMessageList="true"
+                    isAttachmentBoxVisibleInitially="true"
+                    threadId="threadId"
+                    threadModel="threadModel"
+                    webRecord="state.webRecord"
+            />
+        </xpath>
+    </t>
+</templates>

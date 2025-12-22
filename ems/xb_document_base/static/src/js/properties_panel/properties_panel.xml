@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <div t-name="DocumentDataProperties" t-ref="root" class="o_document_properties_panel h-100">
+        <div class="o_document_properties_field" >
+            <div class="o_scroll_view_lg">
+                <div class="control d-flex justify-content-end d-none">
+                    <button class="btn btn-secondary btn-lg rounded-circle my-1"
+                            t-on-click="_onSaveDocumentProperties">
+                        <i class="fa fa-floppy-o"/>
+                    </button>
+                </div>
+                <div class='o_field_widget o_field_properties'>
+                    <PropertiesField
+                        columns="1"
+                        showAddButton="true"
+                        name="props.record.data.is_illusion_folder and 'workspace_properties' or 'document_properties'"
+                        record="props.record"
+                        readonly="!props.record.data.user_can_write"
+                        context="props.record.context"
+                    />
+                </div>
+            </div>
+        </div>
+    </div>
+</templates>

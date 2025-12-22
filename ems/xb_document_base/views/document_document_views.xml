@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="document_document_view_tree" model="ir.ui.view">
+        <field name="name">document.document.view.tree</field>
+        <field name="model">document.document</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" js_class="document_list" sample="1">
+                <field name="display_name"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="type"/>
+                <field name="owner_id"/>
+                <!-- pylint: disable=duplicate-xml-fields -->
+                <field name="res_model" column_invisible="True" />
+                <!-- pylint: disable=duplicate-xml-fields -->
+                <field name="res_id" column_invisible="True" />
+                <field name="res_model" groups="base.group_no_one" />
+                <field name="res_id" groups="base.group_no_one" />
+                <field name="create_date"/>
+                <button name="open_resource_record" title="Open Resource Record" type="object" icon="fa-external-link" invisible="not res_id and res_model in [False, 'document.document']"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="document_document_view_kanban" model="ir.ui.view">
+        <field name="name">document.document.kanban</field>
+        <field name="model">document.document</field>
+        <field name="arch" type="xml">
+            <kanban class="o_res_partner_kanban" create="0" edit="0" js_class="document_kanban" sample="1" default_order="is_illusion_folder desc, illusion_folder_id, name">
+                <field name="id" />
+                <field name="name" />
+                <field name="active"/>
+                <field name="is_private"/>
+                <field name="is_illusion_active"/>
+                <field name="owner_id" />
+                <field name="workspace_id" />
+                <field name="is_illusion_folder" />
+                <field name="illusion_folder_id" />
+                <field name="user_can_write" />
+                <field name="user_can_read_data" />
+                <field name="description" />
+                <field name="document_properties" />
+                <field name="workspace_properties" />
+                <field name="tag_ids"/>
+                <field name="create_date" />
+                <field name="url" />
+                <field name="type" />
+                <field name="mimetype"/>
+                <field name="attachment_id"/>
+                <field name="action_ids"/>
+                <field name="ytb_video_id"/>
+                <field name="previewable_with_pdf"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <templates>
+                    <!--
+                        Refer to Odoo CE (mrp)
+                        https://github.com/odoo/odoo/blob/14.0/addons/mrp/views/ir_attachment_view.xml#L16
+                    -->
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_area o_kanban_attachment v_document_kanban xb_document_kanban" t-att-data-document-id="record.id.value">
+                            <div name="document_preview" class="o_kanban_image h-100 d-flex align-items-center justify-content-center">
+                                <t t-set="fileRequest" t-value="record.type.raw_value === 'empty'"/>
+                                <t t-set="binaryPreviewable" t-value="new RegExp('(image|video|application/pdf|text)').test(record.mimetype.value) &amp;&amp; record.type.raw_value === 'binary'"/>
+                                <t t-set="binaryConvertPreviewable" t-value="record.previewable_with_pdf.raw_value &amp;&amp; record.type.raw_value === 'binary'"/>
+                                <t t-set="webimage" t-value="new RegExp('image.*(gif|jpeg|jpg|png)').test(record.mimetype.value)"/>
+                                <div t-attf-class="o_kanban_image_wrapper #{record.user_can_read_data.raw_value and (webimage or binaryPreviewable or binaryConvertPreviewable or record.ytb_video_id.value) ? 'o_kanban_previewer' : ''}">
+                                    <img t-if="(!record.is_illusion_folder.raw_value and !record.user_can_read_data.raw_value) or (fileRequest and !record.user_can_write.raw_value)" loading="lazy" src="/xb_document_base/static/img/no_access.png" width="100" height="100" t-att-alt="record.name.value" class="o_attachment_image"/>
+                                    <div t-elif="record.type.raw_value == 'url'">
+                                        <div t-if="record.ytb_video_id.value" aria-label="youtube link">
+                                            <img loading="lazy" t-attf-src="https://img.youtube.com/vi/#{record.ytb_video_id.value}/0.jpg" t-att-alt="record.name.value" width="100" height="100" class="o_attachment_image"/>
+                                        </div>
+                                        <div t-else="" class="o_url_image fa fa-link fa-3x text-muted" aria-label="Image is a link"/>
+                                    </div>
+                                    <div t-elif="record.is_illusion_folder.raw_value" class="fa fa-folder fa-3x text-warning" role="img" aria-label="Folder"/>
+                                    <div t-elif="fileRequest" class="fa fa-upload fa-3x text-muted">
+                                        <input type="file" class="o_input_file o_hidden o_kanban_replace_document"/>
+                                    </div>
+                                    <img t-elif="webimage" loading="lazy" t-attf-src="/web/image/#{record.attachment_id.raw_value}" width="100" height="100" t-att-alt="record.name.value" class="o_attachment_image"/>
+                                    <div t-else="" class="o_image o_image_thumbnail" t-att-data-mimetype="record.mimetype.value"/>
+                                </div>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <div class="o_kanban_details_wrapper">
+                                    <div t-att-title="record.name.raw_value" class="o_kanban_record_title">
+                                        <div class="label-limit-char">
+                                            <field t-if="record.is_illusion_folder.raw_value" name="illusion_folder_id"/>
+                                            <field t-else="" name="name"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <t t-if="record.type.raw_value == 'url'">
+                                            <span class="o_document_url document_url_inline">
+                                                <i class="fa fa-globe" aria-label="Document url"/>
+                                                <div name="url" class="ms-2 o_field_url o_field_widget o_quick_editable o_form_uri o_text_overflow">
+                                                    <a t-att-href="record.url.value" target="_blank"><field name="url"/></a>
+                                                </div>
+                                            </span>
+                                        </t>
+                                        <samp t-else="" class="text-muted"></samp>
+                                        <field name="tag_ids" options="{'color_field': 'color'}"/>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <time class="oe_kanban_bottom_left">
+                                            <field name="create_date" widget="date"/>
+                                        </time>
+                                        <button name="open_resource_record" type="object" class="fa fa-external-link o_kanban_button_link" title="Open resource record" invisible="not res_id or res_model in [False, 'document.document']"/>
+                                        <div class="oe_kanban_bottom_right">
+                                            <field name="activity_ids" widget="kanban_activity"/>
+                                            <field name="owner_id" widget="many2one_avatar_user"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="document_document_view_form_access_permission" model="ir.ui.view">
+        <field name="name">document.document.form.access.permission</field>
+        <field name="model">document.document</field>
+        <field name="priority">66</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <div class="mb-3 d-flex flex-end justify-content-end">
+                        <field name="is_private" widget="boolean_toggle" invisible="1" />
+                        <label class="badge bg-warning" for="is_private" invisible="not is_private" string="Private Document" />
+                        <label class="badge bg-light" for="is_private" invisible="is_private" string="Normal Document" />
+                        <button name="action_put_to_private_document" confirm="Are you sure?" help="Set this document as private" type="object" class="btn btn-sm btn-primary fa fa-eye-slash" string="" invisible="is_private">
+                        </button>
+                        <button name="action_put_to_normal_document" confirm="Are you sure?" help="Set this document as normal" type="object" class="btn btn-sm btn-primary fa fa-eye" string="" invisible="not is_private">
+                        </button>
+                    </div>
+                    <group>
+                        <group name="user_access_right" string="Users">
+                            <field name="read_user_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="write_user_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                        <group name="team_access_right" string="Teams">
+                            <field name="read_team_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="write_team_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                        <group name="group_access_right" string="Groups" groups="xb_document_base.document_group_manager">
+                            <field name="read_group_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="write_group_ids" widget="many2many_tags" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_document_view_form" model="ir.ui.view">
+        <field name="name">document.document.view.form</field>
+        <field name="model">document.document</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="url" widget="url" invisible="type != 'url'"/>
+                        <field name="mimetype"/>
+                        <field name="owner_id"/>
+                        <field name="workspace_id"/>
+                        <field name="is_template" invisible="1"/>
+                        <field name="type" invisible="1"/>
+                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <field name="action_ids" widget="many2many_tags"/>
+                        <field name="datas" widget="flexible_binary" invisible="not is_template and type != 'binary'"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_document_add_link_view_form" model="ir.ui.view">
+        <field name="name">document.document.add.link.view.form</field>
+        <field name="model">document.document</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="url" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Add A Link" class="btn btn-primary" special="save"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_document_view_search" model="ir.ui.view">
+        <field name="name">document.document.view.search</field>
+        <field name="model">document.document</field>
+        <field name="arch" type="xml">
+            <search string="Documents">
+                <field name="name" />
+                <field name="tag_ids"/>
+                <field name="mimetype"/>
+                <field name="owner_id"/>
+                <field name="document_properties" />
+                <field name="workspace_id" />
+                <field name="index_content" string="Content"/>
+                <field name="create_uid" string="Created by"/>
+                <filter name="ftr_my_document" string="My Documents" domain="[('owner_id','=',uid)]"/>
+                <separator />
+                <filter name="ftr_file" string="File" domain="[('type','=','binary')]"/>
+                <filter name="ftr_url" string="URL" domain="[('type','=','url')]"/>
+                <separator />
+                <filter name="ftr_pdf" string="PDF" domain="[('mimetype','ilike','pdf')]"/>
+                <filter name="ftr_img" string="Image" domain="[('mimetype','ilike','image')]"/>
+                <filter name="ftr_video" string="Video" domain="[('mimetype','ilike','video')]"/>
+                <filter name="ftr_word" string="Word" domain="[('mimetype','ilike','msword')]"/>
+                <filter name="ftr_excel" string="Excel" domain="[('mimetype','ilike','sheet')]"/>
+                <separator />
+                <filter name="ftr_archived" string="Archived" domain="[('active','=',False)]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Owner" name="grp_owner_id" domain="[]" context="{'group_by':'owner_id'}" />
+                    <filter name="creation_month" string="Creation Date" domain="[]" context="{'group_by':'create_date'}"/>
+                </group>
+                <searchpanel>
+                    <field name="workspace_id" expand="1" limit="0" enable_counters="1"/>
+                    <field name="tag_ids" select="multi" icon="fa-tag" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="document_document_view_search_compact" model="ir.ui.view">
+        <field name="name">document.document.view.search.compact</field>
+        <field name="model">document.document</field>
+        <field name="priority">66</field>
+        <field name="arch" type="xml">
+            <search string="Documents">
+                <field name="name" />
+                <field name="tag_ids"/>
+                <field name="mimetype"/>
+                <field name="owner_id"/>
+                <field name="workspace_id" />
+                <field name="index_content" string="Content"/>
+                <field name="create_uid" string="Created by"/>
+                <filter name="ftr_my_document" string="My Documents" domain="[('owner_id','=',uid)]"/>
+                <separator />
+                <filter name="ftr_file" string="File" domain="[('type','=','binary')]"/>
+                <filter name="ftr_url" string="URL" domain="[('type','=','url')]"/>
+                <separator />
+                <filter name="ftr_pdf" string="PDF" domain="[('mimetype','ilike','pdf')]"/>
+                <filter name="ftr_img" string="Image" domain="[('mimetype','ilike','image')]"/>
+                <filter name="ftr_video" string="Video" domain="[('mimetype','ilike','video')]"/>
+                <filter name="ftr_word" string="Word" domain="[('mimetype','ilike','msword')]"/>
+                <filter name="ftr_excel" string="Excel" domain="[('mimetype','ilike','sheet')]"/>
+                <separator />
+                <filter name="ftr_archived" string="Archived" domain="[('active','=',False)]"/>
+                <group expand="1" string="Group By">
+                    <filter name="grp_owner_id" string="Owner" domain="[]" context="{'group_by':'owner_id'}" />
+                    <filter name="creation_month" string="Creation Date" domain="[]" context="{'group_by':'create_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="document_document_action" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">document.document</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="context">{}</field>
+        <field name="domain">[
+            '|',
+            '&amp;',
+            ('active', '=', True),
+            ('is_illusion_folder', '=', False),
+            '&amp;',
+            '&amp;',
+            ('active', '=', False),
+            ('is_illusion_active', '=', True),
+            ('is_illusion_folder', '=', True)]
+        </field>
+    </record>
+
+    <record id="document_document_action_with_search_compact" model="ir.actions.act_window">
+        <field name="name">Documents</field>
+        <field name="res_model">document.document</field>
+        <field name="view_mode">kanban,tree</field>
+        <field name="context">{}</field>
+        <field name="search_view_id" ref="document_document_view_search_compact"/>
+        <field name="domain">[
+            '|',
+            '&amp;',
+            ('active', '=', True),
+            ('is_illusion_folder', '=', False),
+            '&amp;',
+            '&amp;',
+            ('active', '=', False),
+            ('is_illusion_active', '=', True),
+            ('is_illusion_folder', '=', True)]
+        </field>
+    </record>
+
+    <record id="document_document_add_link_action" model="ir.actions.act_window">
+        <field name="name">Add a Link</field>
+        <field name="res_model">document.document</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'form_view_ref': 'xb_document_base.document_document_add_link_view_form'}</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="document_document_menu"
+        parent="xb_document_base.document_menu_root"
+        action="xb_document_base.document_document_action"
+        name="Documents"
+        sequence="10"/>
+
+    <!-- <menuitem id="document_document_menu_document_explorer"
+        parent="xb_document_base.document_document_menu"
+        action="xb_document_base.document_document_action"
+        sequence="10"/> -->
+
+</odoo>

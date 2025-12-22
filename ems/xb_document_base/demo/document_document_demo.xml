@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="document_document_partnership_agreement_demo" model="document.document">
+        <field name="name">Partnership Agreement</field>
+        <field name="datas" type="base64" file="xb_document_base/demo/documents/partnership_agreement.pdf"/>
+        <field name="workspace_id" ref="document_workspace_general"/>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="tag_ids" eval="[
+            (4, ref('document_tag_company_legal')),
+            (4, ref('document_tag_approve'))]"/>
+    </record>
+
+    <record id="document_document_image001_demo" model="document.document">
+        <field name="name">Demo1</field>
+        <field name="datas" type="base64" file="xb_document_base/demo/documents/image001.jpg"/>
+        <field name="workspace_id" ref="document_workspace_general"/>
+        <field name="owner_id" ref="base.user_demo"/>
+        <field name="tag_ids" eval="[(4, ref('document_tag_other'))]"/>
+    </record>
+
+</odoo>

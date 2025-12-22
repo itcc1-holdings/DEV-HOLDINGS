@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <t t-name="xb_document_base.DocumentKanbanView" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <xpath expr="//Layout" position="attributes">
+            <attribute name="className">(model.useSampleModel ? 'o_view_sample_data' : '') + ' o_document_content o_document_kanban'</attribute>
+        </xpath>
+        <xpath expr="//t[@t-component='props.Renderer']" position="attributes">
+            <attribute name="removeDocument.bind">removeDocument</attribute>
+            <attribute name="restoreDocument.bind">restoreDocument</attribute>
+        </xpath>
+
+        <xpath expr="//t[@t-set-slot='layout-buttons']" position="after">
+            <t t-set-slot="document-custom-control-actions">
+                <div class="document-custom-control-actions">
+                    <button t-if="this.env.searchModel.workspaceHistory.length" class="btn btn-link" t-on-click.prevent="() => this.onBackToPreviousWorkspace()" >
+                        <i class="fa fa-fw fa-chevron-left me-1"/>
+                        <span class="d-inline-block">BACK</span>
+                    </button>
+                </div>
+            </t>
+            <t t-set-slot="document-custom-control-search">
+                <div class="document-custom-control-search" t-if="!this.searchBarToggler.state.showSearchBar">
+                    <div id="document_custom_search_bar" data-hotkey="f"
+                         class="d-flex align-items-center border bg-light rounded cursor-pointer flex-grow-1"
+                         t-on-click.prevent="() => this.doSearchDocument()">
+                        <div class="flex-grow-1 px-2 py-1">Search for documents...</div>
+                        <i class="oi oi-search pe-2" title="search"/>
+                    </div>
+
+                </div>
+            </t>
+        </xpath>
+
+        <!-- <xpath expr="//Layout" position="inside">
+            <t t-set-slot="control-panel-create-button">
+                <t t-call="xb_document_base.DocumentViews.ControlPanel"/>
+            </t>
+        </xpath> -->
+        <!-- <xpath expr="//Layout/t[@t-component='props.Renderer']" position="attributes">
+            <attribute name="inspectedDocuments">documentStates.inspectedDocuments</attribute>
+            <attribute name="previewStore">documentStates.previewStore</attribute>
+        </xpath> -->
+    </t>
+
+</templates>

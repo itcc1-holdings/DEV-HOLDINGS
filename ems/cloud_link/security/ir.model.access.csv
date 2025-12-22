@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cl_link_drive,access.cl_link.drive,model_cl_link_drive,cloud_link.group_admin,1,1,1,1
+access_cl_link_drive_local,access.cl_link.drive.local,model_cl_link_drive_local,cloud_link.group_admin,1,1,1,1
+access_cl_link_drive_attachment,access.cl_link.drive.attachment,model_cl_link_drive_attachment,cloud_link.group_admin,1,1,1,1
+access_cl_link_drive_attachment_folder,access.cl_link.drive.attachment.folder,model_cl_link_drive_attachment_folder,cloud_link.group_admin,1,1,1,1
+access_cl_link_sync,access.cl_link.sync,model_cl_link_sync,cloud_link.group_admin,1,1,1,1
+access_ir_cron_cloudlink,access.ir.cron.cloudlink,base.model_ir_cron,cloud_link.group_admin,1,1,1,1
+access_ir_actions_server_cloudlink,ir.actions.server.cloudlink,base.model_ir_actions_server,cloud_link.group_admin,1,1,1,1

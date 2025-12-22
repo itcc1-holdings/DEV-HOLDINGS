@@ -1,0 +1,38 @@
+{
+    "name": "Cloudlink - Storage & Attachments",
+    "summary": "Cloudlink - Storage & Attachments, Cloud Storage Solution, Cloud storage integrationm, Attachment Manager, File Manager, Document Manager, Google Drive sync, Share files, Backup files, Backup attachments, Attachment management, File Explorer, Cloud Services, Sync files, File Sharing, File synchronization application, Local drive integration, File management in Odoo, SharePoint integration, OneDrive integration, Odoo CloudLink, URL attachments, Odoo cloud module, Data synchronization",
+    "author": "Andreas Bichinger",
+    "support": "andreas.bichinger@gmail.com",
+    "currency": "EUR",
+    "price": 59.9,
+    "website": "https://abichinger.github.io/odoo_cloud_link_docs/17.0/",
+    "live_test_url": "https://odoo-demo.duckdns.org/web#action=cloud_link.action_drive",
+    "category": "Document Management",
+    "version": "17.0.2.4.2",
+    "license": "OPL-1",
+    "installable": True,
+    "auto_install": False,
+    "application": True,
+    "depends": ["web", "mail"],
+    "data": [
+        "security/storage_security.xml",
+        "security/ir.model.access.csv",
+        "views/drive.xml",
+        "views/sync.xml",
+        "views/menu.xml",
+        "views/templates.xml",
+        "data/mail_template_data.xml",
+    ],
+    "demo": [],
+    "images": ["static/description/assets/cloud_link.png"],
+    "assets": {
+        "web.assets_backend": [
+            "cloud_link/static/src/**/*",
+            "cloud_link/static/dist/backend.js",
+        ],
+        "cloud_link.assets": [
+            "cloud_link/static/dist/**/*",
+            ("remove", "cloud_link/static/dist/backend.js"),
+        ],
+    },
+}

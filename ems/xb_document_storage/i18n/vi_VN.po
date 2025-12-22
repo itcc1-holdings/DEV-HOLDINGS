@@ -1,0 +1,1366 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* xb_document_storage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-10 04:56+0000\n"
+"PO-Revision-Date: 2025-06-10 11:57+0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.6\n"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.res_config_settings_inherit_qr_document_transfer
+msgid ""
+"# <br/>\n"
+"                            # record: the transfer record<br/>\n"
+"                            # datetime: datetime python lib<br/>\n"
+"                            # <br/>\n"
+"                            # e.g.<br/>\n"
+"                            # {<br/>\n"
+"                            #   \"name\": record.name<br/>\n"
+"                            # }<br/>\n"
+"                            # <br/>"
+msgstr ""
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_physical_storage_form_view
+msgid "<span class=\"oe_edit_only\">years</span>"
+msgstr "<span class=\"oe_edit_only\">năm</span>"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_physical_storage_form_view
+msgid ""
+"<span class=\"oe_read_only\" invisible=\"not store_term\">years</span>\n"
+"                            <span class=\"oe_read_only\" "
+"invisible=\"store_term != 0\">Permanently</span>"
+msgstr ""
+"<span class=\"oe_read_only\" invisible=\"not store_term\">năm</span>\n"
+"                            <span class=\"oe_read_only\" "
+"invisible=\"store_term != 0\">Vĩnh viễn</span>"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_location_form
+msgid "<span class=\"oe_read_only\"> - </span>"
+msgstr ""
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid ""
+"<span invisible=\"name != False\">\n"
+"                                Draft\n"
+"                            </span>"
+msgstr ""
+"<span invisible=\"name != False\">\n"
+"                                Nháp\n"
+"                            </span>"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_physical_storage_form_view
+msgid "<span>Set to 0 for permanent storage</span>"
+msgstr "<span>Đặt thành 0 để lưu trữ vĩnh viễn</span>"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__access_warning
+msgid "Access warning"
+msgstr "Cảnh báo truy cập"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_needaction
+msgid "Action Needed"
+msgstr "Hành động cần thiết"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__active
+msgid "Active"
+msgstr "Có hiệu lực"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_ids
+msgid "Activities"
+msgstr "Các hoạt động"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_state
+msgid "Activity State"
+msgstr "Trạng thái hoạt động"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Biểu tượng loại hoạt động"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__all_returned
+msgid "All Documents Returned"
+msgstr "Tất cả tài liệu được trả lại"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "All document transfers must be in 'draft' or 'submitted' states !"
+msgstr "Tất cả các lần chuyển tài liệu phải ở trạng thái 'nháp' hoặc 'đã gửi'!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "All document transfers must be in 'draft' state !"
+msgstr "Tất cả các lần chuyển tài liệu phải ở trạng thái 'nháp'!"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_attachment_count
+msgid "Attachment Count"
+msgstr "Số lượng đính kèm"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__lend_transfer_id
+msgid "Call Card"
+msgstr "Phiếu mượn"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "Call card is required to create a return !"
+msgstr "Phải có phiếu mượn để tạo phiếu trả"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__can_done
+msgid "Can Done"
+msgstr "Có thể hoàn thành"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__can_process
+msgid "Can Process"
+msgstr "Có thể thực hiện"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_done_transfer_form_view
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_physical_storage_form_view
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__state__cancel
+#, python-format
+msgid "Canceled"
+msgstr "Đã hủy"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__child_count
+msgid "Child Count"
+msgstr "Số vị trí con"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__child_ids
+msgid "Child Locations"
+msgstr "Các vị trí con"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_location_form
+#, fuzzy
+#| msgid "Child Locations"
+msgid "Children Locations"
+msgstr "Các vị trí con"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_location.py:0
+#, python-format
+msgid "Children locations of %s"
+msgstr "Vị trí con của %s"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_document_view_form_transfer_history
+msgid "Close"
+msgstr "Đóng"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__code
+msgid "Code"
+msgstr "Mã"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_location_form
+msgid "Code..."
+msgstr "Mã..."
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__company_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__complete_code
+msgid "Complete Code"
+msgstr "Mã hoàn chỉnh"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__complete_name
+msgid "Complete Name"
+msgstr "Tên hoàn chỉnh"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Confirm cancellation?"
+msgstr "Xác nhận hủy?"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__control_group_ids
+msgid "Control Groups"
+msgstr "Nhóm kiểm soát"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Create a lend"
+msgstr "Tạo phiếu mượn"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__create_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__create_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__create_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__create_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__create_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__create_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__create_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__create_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__create_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__create_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__create_date
+msgid "Created on"
+msgstr "Thời điểm tạo"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__access_url
+msgid "Customer Portal URL"
+msgstr "Đường dẫn công thông tin của khách hàng"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__date
+msgid "Date"
+msgstr "Ngày"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_document__expiry_date
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__expiry_date
+msgid "Date at which a file could be removed from the system."
+msgstr "Ngày tài liệu có thể sẽ bị xoá khỏi hệ thống."
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__location_dst_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__location_dst_id
+msgid "Destination Location"
+msgstr "Vị trí đích"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer_line.py:0
+#, python-format
+msgid "Destination location is required !"
+msgstr "Vị trí đích là bắt buộc!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_transfer_destroy
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__state_transfer__destroy
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location_history__type__destroy
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__type__destroy
+#: model:ir.ui.menu,name:xb_document_storage.menu_document_transfer_destroy
+#, python-format
+msgid "Destroy"
+msgstr "Tiêu hủy"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__display_name
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__display_name
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__display_name
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__display_name
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__display_name
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_document
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__document_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__document_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__document_id
+msgid "Document"
+msgstr "Tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__document_count
+msgid "Document Count"
+msgstr "Số lượng tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__document_domain
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__document_domain
+msgid "Document Domain"
+msgstr "Miền lọc tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__document_name
+msgid "Document Name"
+msgstr "Tên tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_transfer_receive
+msgid "Document Receive"
+msgstr "Khai báo vị trí bản cứng"
+
+#. module: xb_document_storage
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_transfer_request
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__request_transfer_id
+msgid "Document Request"
+msgstr "Yêu cầu tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.module.category,name:xb_document_storage.module_category_document_storage
+msgid "Document Storage"
+msgstr "Kho chứa tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_location
+#: model:ir.model,name:xb_document_storage.model_document_location
+msgid "Document Storage Location"
+msgstr "Vị trí lưu trữ tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_location_history
+msgid "Document Storage Location History"
+msgstr "Lịch sử vị trí lưu trữ tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_tag
+msgid "Document Tag"
+msgstr "Thẻ cho tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_tag_category
+msgid "Document Tag Category"
+msgstr "Loại thẻ tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_transfer
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__transfer_id
+msgid "Document Transfer"
+msgstr "Phiếu điều chuyển"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_transfer_line
+msgid "Document Transfer Line"
+msgstr "Dòng chuyển tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.ui.menu,name:xb_document_storage.menu_document_transfer
+msgid "Document Transfers"
+msgstr "Tài liệu cứng"
+
+#. module: xb_document_storage
+#: model:res.groups,name:xb_document_storage.group_document_storage_dest_location
+msgid "Document Transfers: Display Destination Location"
+msgstr "Chuyển tài liệu: Hiển thị vị trí đích"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_wizard_set_done_transfer
+msgid "Document Wizard: Set Done Transfer"
+msgstr "Màn hình tài liệu: Đặt xong chuyển"
+
+#. module: xb_document_storage
+#: model:ir.model,name:xb_document_storage.model_document_wizard_set_physical_storage
+msgid "Document Wizard: Set Physical Storage"
+msgstr "Màn hình tài liệu: Đặt bộ nhớ vật lý"
+
+#. module: xb_document_storage
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_transfer_view_only
+msgid "Document transfer view"
+msgstr ""
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "Document transfers in 'done' state cannot be set to draft !"
+msgstr "Không thể chuyển tài liệu ở trạng thái 'hoàn thành' sang nháp!"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__document_ids
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_location_form
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_search
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_tree
+msgid "Documents"
+msgstr "Các tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_res_config_settings__document_qr_tranfer_data_format
+msgid "Documents have QR transfer data"
+msgstr "Tài liệu có dữ liệu QR"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_location.py:0
+#, python-format
+msgid "Documents of %s"
+msgstr "Tài liệu của %s"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__state__done
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_done_transfer_form_view
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+#, python-format
+msgid "Done"
+msgstr "Hoàn thành"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__state_transfer__draft
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__state__draft
+#, python-format
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: xb_document_storage
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__state_transfer__draft_lend
+msgid "Draft Lend"
+msgstr "Dự thảo cho mượn"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "Draft {}"
+msgstr "Dự thảo {}"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__control_excluded
+msgid "Exclude Control Access from Parent"
+msgstr "Loại trừ quyền truy cập kiểm soát từ cha"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_location_form
+msgid "Exclude from Parent Access"
+msgstr "Loại trừ quyền truy cập của cha"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__expiry_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__expiry_date
+msgid "Expiry Date"
+msgstr "Ngày hiệu lực"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#, python-format
+msgid "Expiry date"
+msgstr "Ngày hiệu lực"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location__type__external
+#, python-format
+msgid "External"
+msgstr "Bên ngoài"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/wizards/document_set_done_transfer.py:0
+#, python-format
+msgid ""
+"For document lend and destroy, you don't need to select destination location."
+msgstr "Đối với việc cho mượn và hủy tài liệu, bạn không cần chọn vị trí đích."
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_search
+msgid "Group By"
+msgstr "Nhóm theo"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__holder_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__user_id
+#, python-format
+msgid "Holder"
+msgstr "Người giữ"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__partner_id
+msgid "Holder (Partner)"
+msgstr "Chủ sở hữu (Đối tác)"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__id
+msgid "ID"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Nếu được chọn, các tin nhắn mới cần bạn chú ý."
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__message_has_error
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Nếu được chọn, một số tin nhắn có lỗi gửi."
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__state__process
+#, python-format
+msgid "In Process"
+msgstr "Đang thực hiện"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__storage_status__in_storage
+#, python-format
+msgid "In storage"
+msgstr "Trong kho lưu trữ"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location__type__internal
+#, python-format
+msgid "Internal"
+msgstr "Nội bộ"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_is_follower
+msgid "Is Follower"
+msgstr "Là người theo dõi"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__is_latest
+msgid "Is Latest"
+msgstr "Là mới nhất"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__write_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__write_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__write_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__write_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__write_uid
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__write_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__write_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__write_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__write_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__write_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_transfer_lend
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__state_transfer__lend
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__storage_status__lend
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location_history__type__lend
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__type__lend
+#: model:ir.ui.menu,name:xb_document_storage.menu_document_transfer_lend
+#, python-format
+msgid "Lend"
+msgstr "Cho mượn"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__request_lend_transfer_id
+msgid "Lend from request"
+msgstr "Phiếu mượn"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__request_lend_transfer_ids
+msgid "Lend from requests"
+msgstr "Các phiếu mượn"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_line_form
+#, python-format
+msgid "Location"
+msgstr "Vị trí"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__location_dst_domain
+msgid "Location Dst Domain"
+msgstr ""
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__location_history_ids
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__location_history_ids
+#, python-format
+msgid "Location History"
+msgstr "Lịch sử lưu trữ"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__location_readonly
+msgid "Location Readonly"
+msgstr "Vị trí chỉ đọc"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__location_required
+msgid "Location Required"
+msgstr "Vị trí bắt buộc"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__location_x
+msgid "Location X"
+msgstr "Tọa độ X"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__location_y
+msgid "Location Y"
+msgstr "Tọa độ Y"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__location_z
+msgid "Location Z"
+msgstr "Tọa độ Z"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__message
+msgid "Message"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__name
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_location_form
+msgid "Name..."
+msgstr "Tên..."
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__store_type__digital
+#, python-format
+msgid "Not Stored"
+msgstr "Không được lưu trữ"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__storage_status__no
+#, python-format
+msgid "Not in storage"
+msgstr "Không có khai báo lưu kho"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__note
+msgid "Note"
+msgstr "Ghi chú"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Số lượng hành động"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_has_error_counter
+msgid "Number of errors"
+msgstr "Số lượng lỗi"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Số lượng tin nhắn yêu cầu hành động"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Số lượng tin nhắn có lỗi gửi"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, fuzzy, python-format
+#| msgid "Only transfers is allowed to set to 'in process' state !"
+msgid "Only transfers and requests are allowed to set to 'in process' state !"
+msgstr "Chỉ được phép chuyển khi ở trạng thái 'đang xử lý'!"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__type
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__type
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__type
+msgid "Operation Type"
+msgstr "Loại vận hành"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__parent_domain
+msgid "Parent Domain"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__parent_id
+msgid "Parent Location"
+msgstr "Vị trí cha"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_location__partner_id
+msgid "Partner-related data of the user"
+msgstr "Dữ liệu liên quan đến đối tác của người dùng"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__store_type__physical
+#, python-format
+msgid "Physical Stored"
+msgstr "Lưu trữ vật lý"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__access_url
+msgid "Portal Access URL"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__qr_code_location
+msgid "QR Code Location"
+msgstr "Mã QR vị trí"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__qr_code_tranfer
+msgid "QR Code Value"
+msgstr "Giá trị mã QR"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_res_company__document_qr_tranfer_data_format
+msgid "Qr Tranfer Data Format"
+msgstr "Định dạng dữ liệu của mã QR điều chuyển"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location_history__type__receive
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__type__receive
+#: model:ir.ui.menu,name:xb_document_storage.menu_document_transfer_receive
+#, python-format
+msgid "Receive"
+msgstr "Khai báo vị trí bản cứng"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__receiver_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__receiver_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__receiver_id
+msgid "Receiver"
+msgstr "Người nhận"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Registration date"
+msgstr "Ngày khai báo"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location_history__type__request
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__type__request
+#: model:ir.ui.menu,name:xb_document_storage.menu_document_transfer_request
+#, python-format
+msgid "Request"
+msgstr "Yêu cầu"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__request_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__request_date
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_search
+msgid "Request Date"
+msgstr "Ngày yêu cầu"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__user_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__user_id
+msgid "Responsible"
+msgstr "Người chịu trách nhiệm"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__activity_user_id
+msgid "Responsible User"
+msgstr "Người dùng có trách nhiệm"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_tag__document_retention_period
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_tag_category__document_retention_period
+msgid "Retention period(years)"
+msgstr "Thời gian lưu trữ(năm)"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_transfer_return
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location_history__type__return
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__type__return
+#: model:ir.ui.menu,name:xb_document_storage.menu_document_transfer_return
+#, python-format
+msgid "Return"
+msgstr "Trả lại"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__return_date
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__return_date
+msgid "Return Date"
+msgstr "Ngày trả lại"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Return Document"
+msgstr "Trả lại tài liệu"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "Return date must be after or equal to request date !"
+msgstr "Ngày trả lại phải sau hoặc bằng ngày yêu cầu!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "Return for {}"
+msgstr "Trở về với {}"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__return_transfer_ids
+msgid "Returns"
+msgstr "Những lần trả lại"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__root_location_id
+msgid "Root storage location"
+msgstr "Vị trí lưu trữ gốc"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__access_token
+msgid "Security Token"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__sender_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__sender_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__sender_id
+msgid "Sender"
+msgstr "Người gửi"
+
+#. module: xb_document_storage
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_wizard_set_physical_storage
+msgid "Set Document Physical Storage"
+msgstr "Thiết lập bộ nhớ vật lý cho tài liệu"
+
+#. module: xb_document_storage
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_wizard_set_done_transfer
+msgid "Set Done Transfer"
+msgstr "Chuyển xong"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Set In Process"
+msgstr "Xử lý"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_document.py:0
+#, python-format
+msgid "Set Physical Storage for {}"
+msgstr "Thiết lập bộ nhớ vật lý cho {}"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_physical_storage_form_view
+msgid "Set Physical Storge"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_document__store_term
+#: model:ir.model.fields,help:xb_document_storage.field_document_wizard_set_physical_storage__store_term
+msgid "Set to 0 for permanent storage"
+msgstr "Thiết lập kho lưu trữ vật lý"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Set to Draft"
+msgstr "Trở về nháp"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/wizards/document_set_done_transfer.py:0
+#, python-format
+msgid ""
+"Some transfer lines have missing destination location, you need to select "
+"one."
+msgstr "Một số tuyến trung chuyển thiếu vị trí đích, bạn cần chọn một."
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__location_src_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__location_src_id
+msgid "Source Location"
+msgstr "Vị trí nguồn"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer_line.py:0
+#, python-format
+msgid ""
+"Source location on transfer line is different from location of document !"
+msgstr "Vị trí nguồn trên đường truyền khác với vị trí của tài liệu!"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__state
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer_line__state
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_search
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Trạng thái dựa trên hoạt động\n"
+"Quá hạn: Đã qua ngày đến hạn\n"
+"Hôm nay: Ngày hoạt động là hôm nay\n"
+"Đã lên kế hoạch: Các hoạt động trong tương lai."
+
+#. module: xb_document_storage
+#: model:res.groups,name:xb_document_storage.group_document_storage_admin
+msgid "Storage Administrator"
+msgstr "Quản trị viên lưu trữ"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__location_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__location_id
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__location_id
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_done_transfer_form_view
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_physical_storage_form_view
+msgid "Storage Location"
+msgstr "Vị trí lưu trữ"
+
+#. module: xb_document_storage
+#: model:ir.ui.menu,name:xb_document_storage.menu_config_document_location
+msgid "Storage Locations"
+msgstr "Vị trí lưu trữ"
+
+#. module: xb_document_storage
+#: model:res.groups,name:xb_document_storage.group_document_storage_manager
+msgid "Storage Manager"
+msgstr "Người quản lý lưu trữ"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__storage_owner_id
+#, python-format
+msgid "Storage Owner"
+msgstr "Phụ trách lưu trữ"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#, python-format
+msgid "Storage Root Location"
+msgstr "Vị trí lưu trữ gốc"
+
+#. module: xb_document_storage
+#. odoo-javascript
+#: code:addons/xb_document_storage/static/src/xml/document_sidebar.xml:0
+#, python-format
+msgid "Storage Status"
+msgstr "Trạng thái tài liệu"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.document_wizard_set_physical_storage_form_view
+msgid "Storage Term"
+msgstr "Thời hạn lưu trữ"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__store_term
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_physical_storage__store_term
+msgid "Storage Term (year)"
+msgstr "Thời hạn lưu trữ (năm)"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__store_type
+msgid "Storage Type"
+msgstr "Loại lưu trữ"
+
+#. module: xb_document_storage
+#: model:res.groups,name:xb_document_storage.group_document_storage_user
+msgid "Storage User"
+msgstr "Người dùng lưu trữ"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_document.py:0
+#, python-format
+msgid "Storage location is required to set physical storage !"
+msgstr "Cần có vị trí lưu trữ để đặt bộ nhớ vật lý!"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__storage_status
+msgid "Storage status"
+msgstr "Tình trạng lưu trữ"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_form
+msgid "Submit"
+msgstr "Trình"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__state__submit
+#, python-format
+msgid "Submitted"
+msgstr "Đã trình"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__tag_ids
+msgid "Tag"
+msgstr "Thẻ phân loại"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__location_temp_id
+msgid "Temp. Storage Location"
+msgstr "Nhiệt độ. Khu vực lưu trữ"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "The receipt cannot be canceled!"
+msgstr "Không được huỷ phiếu khai báo đã hoàn thành"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "There are documents added to the loan slip!"
+msgstr "Có tài liệu được thêm vào phiếu vay!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__store_type__to_be_store
+#, python-format
+msgid "To be Stored"
+msgstr "Được lưu trữ"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.actions.act_window,name:xb_document_storage.action_document_transfer_transfer
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location_history__transfer_id
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_document__state_transfer__transfer
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location_history__type__transfer
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_transfer__type__transfer
+#: model:ir.ui.menu,name:xb_document_storage.menu_document_transfer_transfer
+#, python-format
+msgid "Transfer"
+msgstr "Bàn giao"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__is_transfer_admin
+msgid "Transfer Admin"
+msgstr "Quản trị điều chuyển"
+
+#. module: xb_document_storage
+#: model:ir.actions.server,name:xb_document_storage.document_document_action_server_view_transfer_history
+msgid "Transfer History"
+msgstr "Lịch sử"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__transfer_line_ids
+msgid "Transfer Line"
+msgstr "Dòng điều chuyển"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__line_ids
+msgid "Transfer Lines"
+msgstr "Dòng điều chuyển"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__name
+msgid "Transfer No."
+msgstr "Mã số"
+
+#. module: xb_document_storage
+#: model_terms:ir.ui.view,arch_db:xb_document_storage.view_document_transfer_search
+msgid "Transfer No. or Description"
+msgstr "Số điều chuyển hoặc Mô tả"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_document__state_transfer
+msgid "Transfer State"
+msgstr "Trạng thái điều chuyển"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_wizard_set_done_transfer__transfer_ids
+msgid "Transfers"
+msgstr "Điều chuyển"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_location__type
+msgid "Type"
+msgstr "Loại"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Loại hoạt động ngoại lệ được ghi lại."
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/common.py:0
+#: model:ir.model.fields.selection,name:xb_document_storage.selection__document_location__type__virtual
+#, python-format
+msgid "Virtual"
+msgstr "Ảo"
+
+#. module: xb_document_storage
+#: model:ir.model.fields,field_description:xb_document_storage.field_document_transfer__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: xb_document_storage
+#: model:ir.model.fields,help:xb_document_storage.field_document_transfer__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/wizards/document_set_done_transfer.py:0
+#, python-format
+msgid ""
+"When you destroy documents, those will be archived and you can not see them "
+"on document library anymore.\n"
+"Click 'Done' to finish."
+msgstr ""
+"Khi bạn hủy tài liệu, chúng sẽ được lưu trữ và bạn không thể nhìn thấy chúng "
+"trên thư viện tài liệu nữa.\n"
+"Nhấp vào 'Xong' để hoàn tất."
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_document.py:0
+#, python-format
+msgid "You are not allowed to access to this storage location !"
+msgstr "Bạn không được phép truy cập vào vị trí lưu trữ này!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_location.py:0
+#, python-format
+msgid "You can not change type of location used in a transfer"
+msgstr "Bạn không thể thay đổi loại vị trí được sử dụng khi chuyển khoản"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_location.py:0
+#, python-format
+msgid "You can not change type of location used in a transferring history"
+msgstr ""
+"Bạn không thể thay đổi loại vị trí được sử dụng trong lịch sử chuyển giao"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "You can not return document that is not contained in call card !"
+msgstr "Bạn không thể trả lại tài liệu không có trong thẻ gọi!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_location.py:0
+#, python-format
+msgid "You can not select current location as parent location !"
+msgstr "Bạn không thể chọn vị trí hiện tại làm vị trí chính!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "You can only cancel the latest document transfer !"
+msgstr "Bạn chỉ có thể hủy việc chuyển tài liệu mới nhất !"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "You can only delete a draft transfer !"
+msgstr "Bạn chỉ có thể xóa điều chuyển nháp !"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_transfer.py:0
+#, python-format
+msgid "You must add a document before you can continue !"
+msgstr "Bạn phải thêm tài liệu trước khi có thể tiếp tục!"
+
+#. module: xb_document_storage
+#. odoo-python
+#: code:addons/xb_document_storage/models/document_location.py:0
+#, python-format
+msgid "nocode"
+msgstr ""
+
+#~ msgid "Children"
+#~ msgstr "Con"
+
+#~ msgid "Add a document"
+#~ msgstr "Thêm một tài liệu"
+
+#~ msgid "Add multi documents"
+#~ msgstr "Thêm nhiều tài liệu"
+
+#, python-format
+#~ msgid "Set Done Transfers"
+#~ msgstr "Chuyển xong"
+
+#~ msgid "Trash "
+#~ msgstr "Thùng rác"

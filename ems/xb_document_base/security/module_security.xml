@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="document_group_user" model="res.groups">
+        <field name="name">Officer</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="category_id" ref="base.module_category_productivity_documents_document"/>
+    </record>
+
+    <record id="document_group_view_all_user" model="res.groups">
+        <field name="name">View Only(All)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="category_id" ref="base.module_category_productivity_documents_document"/>
+    </record>
+
+	<!-- TODO: v17 rename me to document_group_admin -->
+    <record id="document_group_manager" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="base.module_category_productivity_documents_document"/>
+        <field name="implied_ids" eval="[(4, ref('document_group_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Record Rules -->
+
+    <!-- Document Team -->
+
+    <record id="document_team_rule_multi_company" model="ir.rule">
+        <field name="name">Document Team: Multi-company</field>
+        <field name="model_id" ref="xb_document_base.model_document_team"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="document_team_rule_leader" model="ir.rule">
+        <field name="name">Document Team: leader</field>
+        <field name="model_id" ref="xb_document_base.model_document_team"/>
+        <field name="domain_force">[('leader_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="False" />
+		<field name="perm_write" eval="True" />
+		<field name="perm_create" eval="False" />
+		<field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_team_rule_manager" model="ir.rule">
+        <field name="name">Document Team: manager</field>
+        <field name="model_id" ref="xb_document_base.model_document_team" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('xb_document_base.document_group_user'))]" />
+    </record>
+
+    <!-- Document Workspace -->
+
+    <record id="document_workspace_rule_multi_company" model="ir.rule">
+        <field name="name">Document Workspace: Multi-company</field>
+        <field name="model_id" ref="xb_document_base.model_document_workspace"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="document_workspace_rule_for_private_workspace" model="ir.rule">
+        <field name="name">Document Workspace: Private</field>
+        <field name="model_id" ref="xb_document_base.model_document_workspace"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[
+            '|',
+            ('is_private', '=', False),
+            '|',
+            '|',
+            ('owner_id', '=', user.id),
+            ('all_readable_team_ids.member_ids', 'in', [user.id]),
+            ('all_readable_user_ids', 'in', [user.id]),
+        ]</field>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_workspace_readable_rule_internal_user" model="ir.rule">
+        <field name="name">Document Workspace: internal readable</field>
+        <field name="model_id" ref="xb_document_base.model_document_workspace"/>
+        <field name="domain_force">['|', '|',
+            ('all_readable_team_ids.member_ids', 'in', [user.id]),
+            ('all_readable_user_ids', 'in', [user.id]),
+            ('all_readable_group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_workspace_writable_rule_internal_user" model="ir.rule">
+        <field name="name">Document Workspace: internal writable</field>
+        <field name="model_id" ref="xb_document_base.model_document_workspace"/>
+        <field name="domain_force">['|', '|', '|',
+            ('owner_id', '=', user.id),
+            ('write_team_ids.member_ids', 'in', [user.id]),
+            ('write_user_ids', 'in', [user.id]),
+            ('write_group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_workspace_rule_document_user" model="ir.rule">
+        <field name="name">Document Workspace: document user</field>
+        <field name="model_id" ref="xb_document_base.model_document_workspace"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('xb_document_base.document_group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_workspace_rule_document_view_all_user" model="ir.rule">
+        <field name="name">Document Workspace: Group View Only(All)</field>
+        <field name="model_id" ref="xb_document_base.model_document_workspace"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('xb_document_base.document_group_view_all_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <!-- <record id="document_workspace_rule_write_document_view_all_user" model="ir.rule">
+        <field name="name">Document Workspace: Write For Group View Only(All)</field>
+        <field name="model_id" ref="xb_document_base.model_document_workspace"/>
+        <field name="domain_force">['|', '|',
+            ('parent_id.write_team_ids.member_ids', 'in', [user.id]),
+            ('parent_id.write_user_ids', 'in', [user.id]),
+            ('parent_id.write_group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="groups" eval="[(4, ref('xb_document_base.document_group_view_all_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record> -->
+
+    <!-- Document -->
+
+    <record id="document_document_rule_multi_company" model="ir.rule">
+        <field name="name">Document: Multi-company</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+    <record id="document_document_rule_for_private_document" model="ir.rule">
+        <field name="name">Document: Private</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[
+            '|',
+            ('is_private', '=', False),
+            '|',
+            '|',
+            ('owner_id', '=', user.id),
+            ('all_readable_team_ids.member_ids', 'in', [user.id]),
+            ('all_readable_user_ids', 'in', [user.id]),
+        ]</field>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_document_rule_internal_write" model="ir.rule">
+        <field name="name">Document Document: internal user writable</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="domain_force">['|', '|', '|',
+            ('owner_id', '=', user.id),
+            ('write_team_ids.member_ids', 'in', [user.id]),
+            ('write_user_ids', 'in', [user.id]),
+            ('write_group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+    </record>
+
+    <record id="document_document_rule_internal_read" model="ir.rule">
+        <field name="name">Document Document: internal user readable</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="domain_force">['|', '|',
+            ('read_team_ids.member_ids', 'in', [user.id]),
+            ('read_user_ids', 'in', [user.id]),
+            ('read_group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_document_rule_internal_specific" model="ir.rule">
+        <field name="name">Document Document: internal user specific</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="domain_force">['|', '|', '|',
+            ('owner_id', '=', user.id),
+            ('specific_team_ids.member_ids', 'in', [user.id]),
+            ('specific_user_ids', 'in', [user.id]),
+            ('specific_group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+    </record>
+
+    <record id="document_document_rule_user" model="ir.rule">
+        <field name="name">Document Document: Document Officer</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('xb_document_base.document_group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+    </record>
+
+    <!-- <record id="document_document_rule_document_view_internal_user" model="ir.rule">
+        <field name="name">Document Document: Internal User</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="domain_force">[('is_illusion_folder', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record> -->
+
+    <record id="document_document_rule_document_view_all_user" model="ir.rule">
+        <field name="name">Document Document: Group View Only(All)</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('xb_document_base.document_group_view_all_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <record id="document_document_rule_write_document_view_all_user" model="ir.rule">
+        <field name="name">Document Document: Write For Group View Only(All)</field>
+        <field name="model_id" ref="xb_document_base.model_document_document"/>
+        <field name="domain_force">['|', '|',
+            ('workspace_id.write_team_ids.member_ids', 'in', [user.id]),
+            ('workspace_id.write_user_ids', 'in', [user.id]),
+            ('workspace_id.write_group_ids', 'in', user.groups_id.ids)]</field>
+        <field name="groups" eval="[(4, ref('xb_document_base.document_group_view_all_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <!-- ensure document-attachment has enought right -->
+    <record id="document_attachment_rule_internal_data" model="ir.rule">
+        <field name="name">Attachment: document data rule</field>
+        <field name="model_id" ref="xb_document_base.model_ir_attachment"/>
+        <field name="domain_force">['|',
+            ('res_model', '!=', 'document.document'),
+            '&amp;',
+            ('res_model', '=', 'document.document'),
+            '|',
+            '|',
+            '|',
+            '|',
+            '|',
+            '|',
+            '|',
+            '|',
+            ('document_id.owner_id', '=', user.id),
+            ('document_id.read_team_ids.member_ids', 'in', [user.id]),
+            ('document_id.read_user_ids', 'in', [user.id]),
+            ('document_id.write_team_ids.member_ids', 'in', [user.id]),
+            ('document_id.write_user_ids', 'in', [user.id]),
+            ('document_id.write_group_ids', 'in', user.groups_id.ids),
+            ('document_id.specific_team_ids.member_ids', 'in', [user.id]),
+            ('document_id.specific_user_ids', 'in', [user.id]),
+            ('document_id.specific_group_ids', 'in', user.groups_id.ids),
+]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <!-- ensure document-attachment has enought right -->
+    <record id="document_attachment_rule_document_user_data" model="ir.rule">
+        <field name="name">Attachment: document officer data rule</field>
+        <field name="model_id" ref="xb_document_base.model_ir_attachment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(5,), (4, ref('xb_document_base.document_group_user'))]"/>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <!-- Document Share-->
+
+    <record id="document_share_rule_multi_company" model="ir.rule">
+        <field name="name">Document Share: Multi-company</field>
+        <field name="model_id" ref="xb_document_base.model_document_share"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+	<!--  Document Attachment Setting -->
+    <record id="document_auto_generate_rule_rule_multi_company" model="ir.rule">
+        <field name="name">Document Auto Generate Rule: Multi-company</field>
+        <field name="model_id" ref="xb_document_base.model_document_auto_generate_rule"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+
+</odoo>

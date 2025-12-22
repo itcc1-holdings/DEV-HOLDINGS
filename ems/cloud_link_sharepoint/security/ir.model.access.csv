@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cl_link_drive_sharepoint,access.cl_link.drive.sharepoint,model_cl_link_drive_sharepoint,cloud_link.group_admin,1,1,1,1

@@ -1,0 +1,8 @@
+.vuefinder > .light, .vuefinder > .dark {
+    height: 100%;
+}
+
+#owlfinder .vuefinder__main__container {
+    height: 100%;
+    max-height: inherit !important;
+}

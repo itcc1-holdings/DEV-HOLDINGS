@@ -1,0 +1,57 @@
+<odoo>
+    <data>
+        <!-- Top menu item -->
+        <menuitem name="Cloudlink" id="menu_root" groups="base.group_user"
+            web_icon="cloud_link,static/description/icon.png" />
+
+        <!-- Explorer -->
+        <record model="ir.actions.client" id="action_explorer">
+            <field name="name">Cloudlink</field>
+            <field name="tag">cloud_link.file_explorer</field>
+        </record>
+
+        <menuitem name="File Explorer" id="menu_explorer"
+            parent="menu_root" action="action_explorer" sequence="10" />
+
+        <!-- Drives -->
+        <record id="action_drive" model="ir.actions.act_window">
+            <field name="name">Drives</field>
+            <field name="res_model">cl_link.drive</field>
+            <field name="context">{'search_default_all': 1}</field>
+            <field name="view_mode">kanban,form</field>
+        </record>
+
+        <menuitem name="Drives" id="menu_drives"
+            parent="menu_root" action="action_drive" sequence="20" />
+
+        <!-- Sync -->
+        <record id="action_sync" model="ir.actions.act_window">
+            <field name="name">Sync Jobs</field>
+            <field name="res_model">cl_link.sync</field>
+            <field name="context">{'search_default_all': 1}</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_sync_tree" />
+        </record>
+
+        <menuitem name="Sync Jobs" id="menu_sync"
+            parent="menu_root" action="action_sync" sequence="30" />
+
+        <!-- Configuration -->
+        <menuitem name="Configuration" id="menu_config"
+            parent="menu_root" sequence="35" />
+
+        <!-- Help -->
+        <menuitem name="Help" id="menu_help"
+            parent="menu_root" sequence="40" />
+
+        <record id="action_docs" model="ir.actions.act_url">
+            <field name="name">Open Documentation</field>
+            <field name="url">https://abichinger.github.io/odoo_cloud_link_docs/17.0</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem name="Documentation" id="menu_docs"
+            parent="menu_help" action="action_docs" sequence="40" />
+
+    </data>
+</odoo>

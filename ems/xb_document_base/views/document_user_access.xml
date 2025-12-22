@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="document_user_access_view_form" model="ir.ui.view">
+        <field name="name">document.user.access.view.form</field>
+        <field name="model">document.user.access</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <button string="Approve" invisible="state not in ('draft', 'revoked')" name="confirm_user_request_access" type="object" class="oe_highlight"/>
+                    <button string="Reject" invisible="state != 'draft'" name="reject_user_request_access" type="object" class="oe_highlight"/>
+                    <button string="Revoke" invisible="state != 'approved'" name="revoke_user_request_access" type="object" class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="ribbon ribbon-top-right" invisible="state != 'revoked'">
+                        <span class="text-bg-danger">Revoked</span>
+                    </div>
+                    <div class="oe_button_box" name="button_box">
+                        
+                    </div>
+                    <field name="is_owner" invisible="1" />
+                    <group name="title">
+                        <field name="code" readonly="1" />
+                    </group>
+                    <group name="info">
+                        <field name="request_user_id" readonly="not is_owner or state != 'draft'" options="{'no_open': True, 'no_create': True}" />
+                        <field name="owner_id" readonly="1" />
+                        <field name="share_option" widget="radio" readonly="not is_owner or state != 'draft'" />
+                        <field name="expiry_date" readonly="not is_owner" />
+                    </group>
+                    <group name="documents" string="Documents">
+                        <field name="document_ids" mode="kanban" nolabel="1" readonly="not is_owner or state != 'draft'" />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="message_ids" />
+                    <field name="activity_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="document_user_access_view_tree" model="ir.ui.view">
+        <field name="name">document.user.access.view.tree</field>
+        <field name="model">document.user.access</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="code" />
+                <field name="request_user_id" />
+                <field name="owner_id" />
+                <field name="expiry_date" />
+                <field name="document_ids" widget="many2many_tags" />
+                <field name="state" widget="badge" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="document_user_access_action_view" model="ir.actions.act_window">
+        <field name="name">Requests</field>
+        <field name="res_model">document.user.access</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <menuitem
+        id="document_user_access_menu_request_access"
+        name="Request Access"
+        action="document_user_access_action_view"
+        parent="xb_document_base.document_config_menu_root"
+        sequence="50"/>
+
+</odoo>

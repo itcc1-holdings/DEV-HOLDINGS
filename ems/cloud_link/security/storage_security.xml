@@ -1,0 +1,22 @@
+<odoo>
+  <data>
+    <record id="group_admin" model="res.groups">
+      <field name="name">Cloudlink Administrator</field>
+      <field name="category_id" ref="base.module_category_usability" />
+      <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" />
+    </record>
+
+    <record id="base.group_system" model="res.groups">
+      <field name="implied_ids" eval="[Command.link(ref('cloud_link.group_admin'))]" />
+    </record>
+
+    <record id="admin_rule" model="ir.rule">
+      <field name="name">Administrators can access all drives</field>
+      <field name="model_id" ref="model_cl_link_drive" />
+      <field name="domain_force">[(1, '=', 1)]</field>
+      <field name="groups"
+        eval="[Command.link(ref('cloud_link.group_admin'))]" />
+    </record>
+
+  </data>
+</odoo>

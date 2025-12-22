@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="document.ControlPanel" t-inherit="web.ControlPanel" t-inherit-mode="primary" xml:space="preserve">
+        <xpath expr="//div[hasclass('o_control_panel_breadcrumbs')]/span[hasclass('d-none')]" position="before">
+            <t t-slot="document-custom-control-actions" />
+        </xpath>
+        <xpath expr="//div[hasclass('o_control_panel_breadcrumbs')]" position="after">
+            <t t-slot="document-custom-control-search" />
+        </xpath>
+    </t>
+
+</templates>

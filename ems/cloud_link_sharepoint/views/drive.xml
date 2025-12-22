@@ -1,0 +1,47 @@
+<odoo>
+
+  <!-- Form -->
+  <record id="view_drive_form" model="ir.ui.view">
+    <field name="name">drive.form.inherit</field>
+    <field name="model">cl_link.drive</field>
+    <field name="inherit_id" ref="cloud_link.view_drive_form" />
+    <field name="arch" type="xml">
+
+      <xpath expr="//header" position="inside">
+        <field name="sp_auth_flow" invisible="True" />
+        <button name="sp_initiate_auth_code_flow" type="object"
+          string="Authorize"
+          class="oe_highlight"
+          invisible="type != 'sharepoint' or not id or not active or sp_auth_flow != 'auth_code'" />
+      </xpath>
+
+      <xpath expr="//group[@name='attachment_group']" position="after">
+        <group name="sharepoint_group" string="SharePoint/OneDrive Settings"
+          invisible="type != 'sharepoint'" groups="base.group_system,cloud_link.group_admin">
+
+          <field name="sp_resource" />
+          <field name="sp_auth_flow" />
+
+          <field name="sp_client_id" options="{'line_breaks': False}" />
+          <field name="sp_client_secret" options="{'line_breaks': False}" />
+          <field name="sp_tenant" options="{'line_breaks': False}" />
+          <field name="sp_redirct_uri" options="{'line_breaks': False}"
+            invisible="sp_auth_flow != 'auth_code'" />
+          <field name="sp_user_id" options="{'line_breaks': False}"
+            invisible="sp_resource != 'user' or sp_auth_flow != 'credentials'" />
+          <field name="sp_drive_res_id" options="{'line_breaks': False}"
+            invisible="sp_resource != 'drive'" />
+          <field name="sp_site_id" options="{'line_breaks': False}"
+            invisible="sp_resource != 'site'" />
+
+          <!-- only show in debug mode: groups="base.group_no_one" -->
+          <field name="sp_at" groups="base.group_no_one" options="{'line_breaks': False}"
+            readonly="True" />
+
+        </group>
+      </xpath>
+
+    </field>
+  </record>
+
+</odoo>
